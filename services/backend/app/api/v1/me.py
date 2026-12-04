@@ -1,0 +1,65 @@
+"""Current user profile, active role and driver profile."""
+
+from fastapi import APIRouter, Depends, Request
+from sqlalchemy.ext.asyncio import AsyncSession
+
+from app.api.deps import current_user, request_id
+from app.api.v1.schemas import DriverProfileInput, DriverProfileOut, UpdateMeRequest, UserOut, VehicleIO
+from app.core.db import get_session
+from app.core.envelope import AppError, ErrorCode, success_body
+from app.db.models import DriverProfile, User
+from app.services import accounts
+
+router = APIRouter(prefix="/me", tags=["profile"])
+
+
+async def user_out(session: AsyncSession, user: User) -> UserOut:
+    return UserOut(id=user.id, display_name=user.display_name, phone_verified=bool(user.phone_e164),
+                   roles=user.roles, active_role=user.active_role, is_new=not user.display_name,
+                   has_driver_profile=await accounts.has_driver_profile(session, user.id))
+
+
+@router.get("")
+async def get_me(request: Request, user: User = Depends(current_user), session: AsyncSession = Depends(get_session)):
+    return success_body((await user_out(session, user)).model_dump(mode="json"), request_id(request))
+
+
+@router.patch("")
+async def update_me(body: UpdateMeRequest, request: Request, user: User = Depends(current_user),
+                    session: AsyncSession = Depends(get_session)):
+    if body.display_name is not None:
+        user.display_name = body.display_name.strip()
+    if body.active_role is not None:
+        if body.active_role == "driver" and not await accounts.has_driver_profile(session, user.id):
+            raise AppError(ErrorCode.DRIVER_PROFILE_REQUIRED, "Add your vehicle before switching to driver mode.")
+        user.active_role = body.active_role
+    await session.flush()
+    data = (await user_out(session, user)).model_dump(mode="json")
+    await session.commit()
+    return success_body(data, request_id(request))
+
+
+def _profile_out(profile: DriverProfile, vehicle) -> dict:
+    return DriverProfileOut(user_id=profile.user_id, verification_status=profile.verification_status,
+                            vehicle=VehicleIO(make_model=vehicle.make_model, colour=vehicle.colour,
+                                              plate=vehicle.plate, seats=vehicle.seats)).model_dump(mode="json")
+
+
+@router.get("/driver-profile")
+async def get_driver_profile(request: Request, user: User = Depends(current_user),
+                             session: AsyncSession = Depends(get_session)):
+    profile = await session.get(DriverProfile, user.id)
+    vehicle = await accounts.active_vehicle(session, user.id)
+    if profile is None or vehicle is None:
+        raise AppError(ErrorCode.NOT_FOUND, "No driver profile yet.")
+    return success_body(_profile_out(profile, vehicle), request_id(request))
+
+
+@router.put("/driver-profile")
+async def put_driver_profile(body: DriverProfileInput, request: Request, user: User = Depends(current_user),
+                             session: AsyncSession = Depends(get_session)):
+    v = body.vehicle
+    profile, vehicle = await accounts.upsert_driver_profile(session, user, v.make_model, v.colour, v.plate, v.seats)
+    data = _profile_out(profile, vehicle)
+    await session.commit()
+    return success_body(data, request_id(request))
