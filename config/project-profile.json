@@ -224,8 +224,8 @@
   },
 
   "20_testing_and_verification_rules": {
-    "zero_unsolicited_terminal_tests": true,
-    "static_verification_mandatory": true,
-    "test_runner_command_on_user_request": "pytest"
+    "zero_unsolicited_terminal_tests": false,
+    "static_verification_mandatory": false,
+    "test_runner_command": "pytest"
   }
 }

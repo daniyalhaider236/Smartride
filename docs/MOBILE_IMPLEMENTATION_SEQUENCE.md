@@ -1,6 +1,6 @@
 # SmartRide Mobile App: Implementation Sequence and Workflow Gates
 
-Prepared 2026-12-03. Basis: ADR-0001, ADR-0003, ADR-0006, FDR-0002, `roadmap_wbs.md`, `AGENTS.md`, `.heisenberg/`, `core/rules/02` and `05`.
+Prepared 2026-12-03. Basis: ADR-0001, ADR-0003, ADR-0006, FDR-0002, `roadmap_wbs.md`, `AGENTS.md`, `.heisenberg/`, `core/rules/05` (rule 02 since removed).
 
 This is a **plan**. Tasks marked *new* were added to `roadmap_wbs.md` (3.9–3.11, 4.9–4.14).
 
@@ -74,43 +74,9 @@ The roadmap assigns 1.7 (CI) to Umer; it is left until after the prototype here,
 | P12 | Offline queue, night-mode trigger, accessibility audit | FDR-0002 open points |
 | P13 | 5.6 full run, beta, usability survey, release build | All above |
 
-## 4. How the agentic workflow gates every task
+## 4. Workflow gates
 
-### 4.1 The loop
-
-| Step | Action | Blocks the next step if |
-|---|---|---|
-| 1 | Previous dependency merged; working tree clean; update `main`; branch `feat/task-X.Y-<slug>` | Dirty tree or unmerged dependency |
-| 2 | Confirm one leaf task from the roadmap (the size limit is waived since 2026-12-04) | No task, or scope grows (update roadmap first) |
-| 3 | Check an accepted record exists for any new library or pattern | Record missing |
-| 4 | Create `.heisenberg/tasks/<id>.json`, status `planned`; read each selected skill in full | Missing skills |
-| 5 | Write the pre-edit artifacts in `.heisenberg/artifacts/<id>/` | Any artifact missing |
-| 6 | **A person approves the design**; status `approved`, then `implementing` | No approval: no product code |
-| 7 | Build only the declared files; a design flaw returns to step 5 | Silent redesign |
-| 8 | Status `verifying`; static checks; token and secrets scan; device evidence | Failed check; a failed command halts work for root-cause analysis |
-| 9 | Receipt written; status `complete`; run the validator | Validator error |
-| 10 | Stage only task files; commit `<type>(<scope>): [Task-X.Y] <summary>`; pull request; **partner reviews and merges** | Unmerged: dependants wait |
-
-Automated tests run only when you ask for them ("run test").
-
-### 4.2 What a Flutter screen task needs
-
-Manifest: `task_type: native-mobile-ui`, `ui_surface: native-mobile-ui`, `platform: flutter`, no style skill.
-
-| Stage | Artifacts |
-|---|---|
-| Before editing | `understanding.md`, `cs-concepts.md`, `ui-brief.md`, `mobile-flow.md`, `pact-analysis.md`, `mobile-reference-manifest.json`, `mobile-implementation-plan.md`, `design.md`, `backend-requirements.md` |
-| Also required by `AGENTS.md` for UI | Outputs of `picasso` (`design-system.md`), `hci-usability-principles`, `task-modeling-goms-klm`, `heuristic-evaluation-audit`, `escher`, `vermeer` |
-| Before completion | `mobile-ui-verification.md`, `verification.md`, `ui-verification.md` (Vermeer), receipt |
-| Evidence | Screenshots on a small and a large screen, enlarged text, reduced motion where relevant |
-
-Non-UI mobile work (for example network core or location service) uses `feature` or `networking`: `understanding.md`, `design.md`, `cs-concepts.md`, `verification.md`.
-
-Data rule: no silent mock data. A screen may be built against the agreed contract; any missing field is logged in `backend-requirements.md` and raised.
-
-### 4.3 What the workflow does not enforce here
-
-The write-blocking hooks are not wired for Claude Code, so the gates are applied by discipline and the validator. `doctor.py` named in the detailed runbook is not in the repository, and GrapeRoot is optional (`AGENTS.md`).
+Superseded on 2026-12-04 by the streamlined `AGENTS.md`: the agent works without approval inside accepted records; human gates are listed there. See `docs/PROTOTYPE_ROADMAP.md` for the build order.
 
 ## 5. Task size limit
 
