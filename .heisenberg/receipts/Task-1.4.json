@@ -1,0 +1,8 @@
+{
+  "task_id": "Task-1.4",
+  "selected_skills": ["codebase-design", "testing-verification"],
+  "artifacts": [".heisenberg/artifacts/Task-1.4/design.md", ".heisenberg/artifacts/Task-1.4/verification.md"],
+  "files_checked": ["packages/contracts/openapi.yaml", "packages/contracts/realtime.md", "packages/contracts/README.md"],
+  "verification": ["see .heisenberg/artifacts/Task-1.4/verification.md"],
+  "created_at": "2026-12-04"
+}

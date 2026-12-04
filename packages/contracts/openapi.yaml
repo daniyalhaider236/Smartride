@@ -1,0 +1,862 @@
+openapi: 3.0.3
+info:
+  title: SmartRide Prototype API
+  version: 0.1.0
+  description: >
+    Contract for the 30% prototype journey (ADR-0006). Every JSON response is
+    wrapped in SuccessEnvelope or ErrorEnvelope (ADR-0001). Real-time messages
+    are described in realtime.md.
+servers:
+  - url: http://localhost:8000
+    description: Local development (the phone reaches it through adb reverse)
+security:
+  - bearerAuth: []
+tags:
+  - name: system
+  - name: auth
+  - name: profile
+  - name: commutes
+  - name: availability
+  - name: rides
+  - name: trips
+  - name: dev
+
+paths:
+  /health:
+    get:
+      tags: [system]
+      operationId: getHealth
+      security: []
+      responses:
+        "200":
+          description: Service and database status
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: "#/components/schemas/SuccessEnvelope"
+                  - type: object
+                    properties:
+                      data: { $ref: "#/components/schemas/Health" }
+
+  /api/v1/auth/exchange-firebase-token:
+    post:
+      tags: [auth]
+      operationId: exchangeFirebaseToken
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/FirebaseExchangeRequest" }
+      responses:
+        "200": { $ref: "#/components/responses/TokenPairResponse" }
+        "401": { $ref: "#/components/responses/Error" }
+        "422": { $ref: "#/components/responses/Error" }
+        "429": { $ref: "#/components/responses/Error" }
+
+  /api/v1/auth/refresh:
+    post:
+      tags: [auth]
+      operationId: refreshTokens
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/RefreshRequest" }
+      responses:
+        "200": { $ref: "#/components/responses/TokenPairResponse" }
+        "401": { $ref: "#/components/responses/Error" }
+
+  /api/v1/auth/logout:
+    post:
+      tags: [auth]
+      operationId: logout
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/RefreshRequest" }
+      responses:
+        "200": { $ref: "#/components/responses/Empty" }
+        "401": { $ref: "#/components/responses/Error" }
+
+  /api/v1/me:
+    get:
+      tags: [profile]
+      operationId: getMe
+      responses:
+        "200": { $ref: "#/components/responses/UserResponse" }
+        "401": { $ref: "#/components/responses/Error" }
+    patch:
+      tags: [profile]
+      operationId: updateMe
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/UpdateMeRequest" }
+      responses:
+        "200": { $ref: "#/components/responses/UserResponse" }
+        "401": { $ref: "#/components/responses/Error" }
+        "409": { $ref: "#/components/responses/Error" }
+        "422": { $ref: "#/components/responses/Error" }
+
+  /api/v1/me/driver-profile:
+    get:
+      tags: [profile]
+      operationId: getDriverProfile
+      responses:
+        "200": { $ref: "#/components/responses/DriverProfileResponse" }
+        "404": { $ref: "#/components/responses/Error" }
+    put:
+      tags: [profile]
+      operationId: upsertDriverProfile
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/DriverProfileInput" }
+      responses:
+        "200": { $ref: "#/components/responses/DriverProfileResponse" }
+        "422": { $ref: "#/components/responses/Error" }
+
+  /api/v1/commutes:
+    get:
+      tags: [commutes]
+      operationId: listCommutes
+      responses:
+        "200":
+          description: Rider's commutes
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: "#/components/schemas/SuccessEnvelope"
+                  - type: object
+                    properties:
+                      data:
+                        type: array
+                        items: { $ref: "#/components/schemas/Commute" }
+    post:
+      tags: [commutes]
+      operationId: createCommute
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/CommuteInput" }
+      responses:
+        "201": { $ref: "#/components/responses/CommuteResponse" }
+        "403": { $ref: "#/components/responses/Error" }
+        "422": { $ref: "#/components/responses/Error" }
+
+  /api/v1/commutes/{commuteId}:
+    parameters:
+      - $ref: "#/components/parameters/CommuteId"
+    get:
+      tags: [commutes]
+      operationId: getCommute
+      responses:
+        "200": { $ref: "#/components/responses/CommuteResponse" }
+        "404": { $ref: "#/components/responses/Error" }
+    put:
+      tags: [commutes]
+      operationId: replaceCommute
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/CommuteInput" }
+      responses:
+        "200": { $ref: "#/components/responses/CommuteResponse" }
+        "404": { $ref: "#/components/responses/Error" }
+        "422": { $ref: "#/components/responses/Error" }
+
+  /api/v1/commutes/{commuteId}/cancel:
+    parameters:
+      - $ref: "#/components/parameters/CommuteId"
+    post:
+      tags: [commutes]
+      operationId: cancelCommute
+      responses:
+        "200": { $ref: "#/components/responses/CommuteResponse" }
+        "404": { $ref: "#/components/responses/Error" }
+
+  /api/v1/driver/availability:
+    get:
+      tags: [availability]
+      operationId: getAvailability
+      responses:
+        "200": { $ref: "#/components/responses/AvailabilityResponse" }
+        "403": { $ref: "#/components/responses/Error" }
+        "404": { $ref: "#/components/responses/Error" }
+    put:
+      tags: [availability]
+      operationId: setAvailability
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/AvailabilityInput" }
+      responses:
+        "200": { $ref: "#/components/responses/AvailabilityResponse" }
+        "403": { $ref: "#/components/responses/Error" }
+        "422": { $ref: "#/components/responses/Error" }
+
+  /api/v1/rides:
+    get:
+      tags: [rides]
+      operationId: listRides
+      parameters:
+        - name: from
+          in: query
+          schema: { type: string, format: date }
+        - name: to
+          in: query
+          schema: { type: string, format: date }
+      responses:
+        "200":
+          description: Rider's ride instances in the date range (default today and tomorrow)
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: "#/components/schemas/SuccessEnvelope"
+                  - type: object
+                    properties:
+                      data:
+                        type: array
+                        items: { $ref: "#/components/schemas/RideInstance" }
+
+  /api/v1/rides/{rideId}/confirm:
+    parameters:
+      - $ref: "#/components/parameters/RideId"
+    post:
+      tags: [rides]
+      operationId: confirmRide
+      parameters:
+        - $ref: "#/components/parameters/IdempotencyKey"
+      responses:
+        "200": { $ref: "#/components/responses/RideResponse" }
+        "404": { $ref: "#/components/responses/Error" }
+        "409": { $ref: "#/components/responses/Error" }
+
+  /api/v1/rides/{rideId}/skip:
+    parameters:
+      - $ref: "#/components/parameters/RideId"
+    post:
+      tags: [rides]
+      operationId: skipRide
+      parameters:
+        - $ref: "#/components/parameters/IdempotencyKey"
+      responses:
+        "200": { $ref: "#/components/responses/RideResponse" }
+        "404": { $ref: "#/components/responses/Error" }
+        "409": { $ref: "#/components/responses/Error" }
+
+  /api/v1/trips:
+    get:
+      tags: [trips]
+      operationId: listTrips
+      description: Trips the caller drives (driver role) or rides in (rider role).
+      parameters:
+        - name: date
+          in: query
+          schema: { type: string, format: date }
+      responses:
+        "200":
+          description: Trips
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: "#/components/schemas/SuccessEnvelope"
+                  - type: object
+                    properties:
+                      data:
+                        type: array
+                        items: { $ref: "#/components/schemas/Trip" }
+
+  /api/v1/trips/{tripId}:
+    parameters:
+      - $ref: "#/components/parameters/TripId"
+    get:
+      tags: [trips]
+      operationId: getTrip
+      responses:
+        "200": { $ref: "#/components/responses/TripResponse" }
+        "403": { $ref: "#/components/responses/Error" }
+        "404": { $ref: "#/components/responses/Error" }
+
+  /api/v1/trips/{tripId}/start:
+    parameters:
+      - $ref: "#/components/parameters/TripId"
+    post:
+      tags: [trips]
+      operationId: startTrip
+      responses:
+        "200": { $ref: "#/components/responses/TripResponse" }
+        "403": { $ref: "#/components/responses/Error" }
+        "409": { $ref: "#/components/responses/Error" }
+
+  /api/v1/trips/{tripId}/complete:
+    parameters:
+      - $ref: "#/components/parameters/TripId"
+    post:
+      tags: [trips]
+      operationId: completeTrip
+      responses:
+        "200": { $ref: "#/components/responses/TripResponse" }
+        "403": { $ref: "#/components/responses/Error" }
+        "409": { $ref: "#/components/responses/Error" }
+
+  /api/v1/trips/{tripId}/members/{memberId}/{action}:
+    parameters:
+      - $ref: "#/components/parameters/TripId"
+      - name: memberId
+        in: path
+        required: true
+        schema: { type: string, format: uuid }
+      - name: action
+        in: path
+        required: true
+        schema:
+          type: string
+          enum: [arrived, onboard, dropped_off]
+    post:
+      tags: [trips]
+      operationId: updateTripMember
+      description: Driver marks progress at a rider's pickup or drop-off.
+      responses:
+        "200": { $ref: "#/components/responses/TripResponse" }
+        "403": { $ref: "#/components/responses/Error" }
+        "409": { $ref: "#/components/responses/Error" }
+
+  /api/v1/trips/{tripId}/locations:
+    parameters:
+      - $ref: "#/components/parameters/TripId"
+    post:
+      tags: [trips]
+      operationId: uploadLocations
+      description: Batch upload of queued GPS samples (offline flush). Duplicates by (device_id, seq) are ignored.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/LocationBatch" }
+      responses:
+        "200":
+          description: Accepted counts
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: "#/components/schemas/SuccessEnvelope"
+                  - type: object
+                    properties:
+                      data: { $ref: "#/components/schemas/LocationBatchResult" }
+        "403": { $ref: "#/components/responses/Error" }
+        "409": { $ref: "#/components/responses/Error" }
+        "429": { $ref: "#/components/responses/Error" }
+
+  /api/v1/trips/{tripId}/position:
+    parameters:
+      - $ref: "#/components/parameters/TripId"
+    get:
+      tags: [trips]
+      operationId: getTripPosition
+      description: Latest vehicle position; polling fallback for the WebSocket.
+      responses:
+        "200":
+          description: Latest position, or null data if none yet
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: "#/components/schemas/SuccessEnvelope"
+                  - type: object
+                    properties:
+                      data: { $ref: "#/components/schemas/VehiclePosition" }
+        "403": { $ref: "#/components/responses/Error" }
+        "404": { $ref: "#/components/responses/Error" }
+
+  /api/v1/dev/matching/run:
+    post:
+      tags: [dev]
+      operationId: runMatchingNow
+      description: >
+        Development only; absent unless the server runs with APP_ENV=development.
+        Runs the prototype matcher for a service date. Demo trigger pending decision H-5.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/MatchingRunRequest" }
+      responses:
+        "200":
+          description: Run summary
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: "#/components/schemas/SuccessEnvelope"
+                  - type: object
+                    properties:
+                      data: { $ref: "#/components/schemas/MatchingRunResult" }
+        "404": { $ref: "#/components/responses/Error" }
+
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+
+  parameters:
+    CommuteId:
+      name: commuteId
+      in: path
+      required: true
+      schema: { type: string, format: uuid }
+    RideId:
+      name: rideId
+      in: path
+      required: true
+      schema: { type: string, format: uuid }
+    TripId:
+      name: tripId
+      in: path
+      required: true
+      schema: { type: string, format: uuid }
+    IdempotencyKey:
+      name: Idempotency-Key
+      in: header
+      required: false
+      schema: { type: string, maxLength: 64 }
+
+  responses:
+    Error:
+      description: Error envelope
+      content:
+        application/json:
+          schema: { $ref: "#/components/schemas/ErrorEnvelope" }
+    Empty:
+      description: Success with no data
+      content:
+        application/json:
+          schema: { $ref: "#/components/schemas/SuccessEnvelope" }
+    TokenPairResponse:
+      description: Token pair and user
+      content:
+        application/json:
+          schema:
+            allOf:
+              - $ref: "#/components/schemas/SuccessEnvelope"
+              - type: object
+                properties:
+                  data: { $ref: "#/components/schemas/TokenPair" }
+    UserResponse:
+      description: Current user
+      content:
+        application/json:
+          schema:
+            allOf:
+              - $ref: "#/components/schemas/SuccessEnvelope"
+              - type: object
+                properties:
+                  data: { $ref: "#/components/schemas/User" }
+    DriverProfileResponse:
+      description: Driver profile
+      content:
+        application/json:
+          schema:
+            allOf:
+              - $ref: "#/components/schemas/SuccessEnvelope"
+              - type: object
+                properties:
+                  data: { $ref: "#/components/schemas/DriverProfile" }
+    CommuteResponse:
+      description: Commute
+      content:
+        application/json:
+          schema:
+            allOf:
+              - $ref: "#/components/schemas/SuccessEnvelope"
+              - type: object
+                properties:
+                  data: { $ref: "#/components/schemas/Commute" }
+    AvailabilityResponse:
+      description: Driver availability
+      content:
+        application/json:
+          schema:
+            allOf:
+              - $ref: "#/components/schemas/SuccessEnvelope"
+              - type: object
+                properties:
+                  data: { $ref: "#/components/schemas/Availability" }
+    RideResponse:
+      description: Ride instance
+      content:
+        application/json:
+          schema:
+            allOf:
+              - $ref: "#/components/schemas/SuccessEnvelope"
+              - type: object
+                properties:
+                  data: { $ref: "#/components/schemas/RideInstance" }
+    TripResponse:
+      description: Trip
+      content:
+        application/json:
+          schema:
+            allOf:
+              - $ref: "#/components/schemas/SuccessEnvelope"
+              - type: object
+                properties:
+                  data: { $ref: "#/components/schemas/Trip" }
+
+  schemas:
+    Meta:
+      type: object
+      required: [request_id, timestamp]
+      properties:
+        request_id: { type: string }
+        timestamp: { type: string, format: date-time }
+
+    SuccessEnvelope:
+      type: object
+      required: [success, meta]
+      properties:
+        success: { type: boolean, enum: [true] }
+        data: {}
+        meta: { $ref: "#/components/schemas/Meta" }
+
+    ErrorEnvelope:
+      type: object
+      required: [success, error, meta]
+      properties:
+        success: { type: boolean, enum: [false] }
+        error:
+          type: object
+          required: [code, message]
+          properties:
+            code: { $ref: "#/components/schemas/ErrorCode" }
+            message: { type: string }
+            details: { type: object, additionalProperties: true }
+        meta: { $ref: "#/components/schemas/Meta" }
+
+    ErrorCode:
+      type: string
+      enum:
+        - VALIDATION_ERROR
+        - UNAUTHENTICATED
+        - TOKEN_EXPIRED
+        - INVALID_FIREBASE_TOKEN
+        - FORBIDDEN
+        - ROLE_REQUIRED
+        - DRIVER_PROFILE_REQUIRED
+        - NOT_FOUND
+        - CONFLICT
+        - CONFIRMATION_LOCKED
+        - INVALID_STATE_TRANSITION
+        - SEAT_CAPACITY_EXCEEDED
+        - OUTSIDE_SERVICE_AREA
+        - RATE_LIMITED
+        - INTERNAL_ERROR
+
+    Health:
+      type: object
+      required: [status, database]
+      properties:
+        status: { type: string, enum: [ok, degraded] }
+        database: { type: string, enum: [ok, unavailable] }
+        version: { type: string }
+
+    GeoPoint:
+      type: object
+      required: [lat, lng]
+      properties:
+        lat: { type: number, format: double, minimum: -90, maximum: 90 }
+        lng: { type: number, format: double, minimum: -180, maximum: 180 }
+
+    Place:
+      type: object
+      required: [point]
+      properties:
+        point: { $ref: "#/components/schemas/GeoPoint" }
+        label: { type: string, maxLength: 120 }
+
+    Role:
+      type: string
+      enum: [rider, driver]
+
+    Weekday:
+      type: string
+      enum: [mon, tue, wed, thu, fri, sat, sun]
+
+    LocalTime:
+      type: string
+      pattern: "^([01][0-9]|2[0-3]):[0-5][0-9]$"
+      description: Clock time in Asia/Karachi
+
+    Leg:
+      type: string
+      enum: [outbound, return]
+
+    FirebaseExchangeRequest:
+      type: object
+      required: [firebase_id_token]
+      properties:
+        firebase_id_token: { type: string }
+        device_id: { type: string, maxLength: 64 }
+
+    RefreshRequest:
+      type: object
+      required: [refresh_token]
+      properties:
+        refresh_token: { type: string }
+
+    TokenPair:
+      type: object
+      required: [access_token, refresh_token, access_expires_in, user]
+      properties:
+        access_token: { type: string }
+        refresh_token: { type: string }
+        token_type: { type: string, enum: [bearer] }
+        access_expires_in: { type: integer, description: Seconds }
+        user: { $ref: "#/components/schemas/User" }
+
+    User:
+      type: object
+      required: [id, phone_verified, roles, active_role, is_new]
+      properties:
+        id: { type: string, format: uuid }
+        display_name: { type: string, nullable: true, maxLength: 60 }
+        phone_verified: { type: boolean }
+        roles:
+          type: array
+          items: { $ref: "#/components/schemas/Role" }
+        active_role: { $ref: "#/components/schemas/Role" }
+        is_new: { type: boolean, description: True until a role and name are set }
+        has_driver_profile: { type: boolean }
+
+    UpdateMeRequest:
+      type: object
+      properties:
+        display_name: { type: string, minLength: 1, maxLength: 60 }
+        active_role: { $ref: "#/components/schemas/Role" }
+
+    Vehicle:
+      type: object
+      required: [make_model, plate, seats]
+      properties:
+        make_model: { type: string, maxLength: 60 }
+        colour: { type: string, maxLength: 30 }
+        plate: { type: string, maxLength: 15 }
+        seats: { type: integer, minimum: 1, maximum: 4, description: Passenger seats offered }
+
+    DriverProfileInput:
+      type: object
+      required: [vehicle]
+      properties:
+        vehicle: { $ref: "#/components/schemas/Vehicle" }
+
+    DriverProfile:
+      type: object
+      required: [user_id, vehicle, verification_status]
+      properties:
+        user_id: { type: string, format: uuid }
+        vehicle: { $ref: "#/components/schemas/Vehicle" }
+        verification_status:
+          type: string
+          enum: [unverified, pending, approved, rejected]
+          description: Prototype accepts unverified drivers; document review is deferred.
+
+    CommuteInput:
+      type: object
+      required: [pickup, dropoff, weekdays, outbound_time, start_date]
+      properties:
+        pickup: { $ref: "#/components/schemas/Place" }
+        dropoff: { $ref: "#/components/schemas/Place" }
+        weekdays:
+          type: array
+          minItems: 1
+          uniqueItems: true
+          items: { $ref: "#/components/schemas/Weekday" }
+        outbound_time: { $ref: "#/components/schemas/LocalTime" }
+        return_time:
+          allOf: [{ $ref: "#/components/schemas/LocalTime" }]
+          nullable: true
+        start_date: { type: string, format: date }
+        end_date: { type: string, format: date, nullable: true }
+
+    Commute:
+      allOf:
+        - $ref: "#/components/schemas/CommuteInput"
+        - type: object
+          required: [id, status, created_at]
+          properties:
+            id: { type: string, format: uuid }
+            status: { type: string, enum: [active, paused, cancelled, expired] }
+            created_at: { type: string, format: date-time }
+
+    TimeWindow:
+      type: object
+      required: [start, end]
+      properties:
+        start: { $ref: "#/components/schemas/LocalTime" }
+        end: { $ref: "#/components/schemas/LocalTime" }
+
+    AvailabilityInput:
+      type: object
+      required: [origin, destination, weekdays, outbound_window, seats]
+      properties:
+        origin: { $ref: "#/components/schemas/Place" }
+        destination: { $ref: "#/components/schemas/Place" }
+        weekdays:
+          type: array
+          minItems: 1
+          uniqueItems: true
+          items: { $ref: "#/components/schemas/Weekday" }
+        outbound_window: { $ref: "#/components/schemas/TimeWindow" }
+        return_window:
+          allOf: [{ $ref: "#/components/schemas/TimeWindow" }]
+          nullable: true
+        seats: { type: integer, minimum: 1, maximum: 4 }
+        is_active: { type: boolean, default: true }
+
+    Availability:
+      allOf:
+        - $ref: "#/components/schemas/AvailabilityInput"
+        - type: object
+          required: [id, updated_at]
+          properties:
+            id: { type: string, format: uuid }
+            updated_at: { type: string, format: date-time }
+
+    RideStatus:
+      type: string
+      enum: [scheduled, confirmed, skipped, assigned, unassigned, in_progress, completed, cancelled]
+
+    RideInstance:
+      type: object
+      required: [id, commute_id, service_date, leg, status, pickup_time, confirm_deadline]
+      properties:
+        id: { type: string, format: uuid }
+        commute_id: { type: string, format: uuid }
+        service_date: { type: string, format: date }
+        leg: { $ref: "#/components/schemas/Leg" }
+        status: { $ref: "#/components/schemas/RideStatus" }
+        pickup_time: { $ref: "#/components/schemas/LocalTime" }
+        confirm_deadline: { type: string, format: date-time, description: 22:00 PKT the previous day }
+        trip_id: { type: string, format: uuid, nullable: true }
+
+    TripStatus:
+      type: string
+      enum: [planned, in_progress, completed, cancelled]
+
+    MemberStatus:
+      type: string
+      enum: [waiting, driver_arrived, onboard, dropped_off, no_show]
+
+    TripDriver:
+      type: object
+      description: What a rider may see about the driver
+      required: [first_name, vehicle]
+      properties:
+        first_name: { type: string }
+        vehicle: { $ref: "#/components/schemas/Vehicle" }
+
+    TripMember:
+      type: object
+      description: What a driver may see about a rider
+      required: [id, first_name, pickup, dropoff, order, status]
+      properties:
+        id: { type: string, format: uuid }
+        first_name: { type: string }
+        pickup: { $ref: "#/components/schemas/Place" }
+        dropoff: { $ref: "#/components/schemas/Place" }
+        order: { type: integer, minimum: 1, description: Pickup sequence }
+        planned_pickup_time: { $ref: "#/components/schemas/LocalTime" }
+        status: { $ref: "#/components/schemas/MemberStatus" }
+
+    Trip:
+      type: object
+      required: [id, service_date, leg, status, driver, members]
+      properties:
+        id: { type: string, format: uuid }
+        service_date: { type: string, format: date }
+        leg: { $ref: "#/components/schemas/Leg" }
+        status: { $ref: "#/components/schemas/TripStatus" }
+        driver: { $ref: "#/components/schemas/TripDriver" }
+        members:
+          type: array
+          description: Riders see only their own entry plus a count of co-riders
+          items: { $ref: "#/components/schemas/TripMember" }
+        co_rider_count: { type: integer, minimum: 0 }
+        started_at: { type: string, format: date-time, nullable: true }
+        completed_at: { type: string, format: date-time, nullable: true }
+
+    LocationSample:
+      type: object
+      required: [seq, event_time, lat, lng]
+      properties:
+        seq: { type: integer, minimum: 0, description: Monotonic per device }
+        event_time: { type: string, format: date-time, description: Device GPS fix time }
+        lat: { type: number, format: double, minimum: -90, maximum: 90 }
+        lng: { type: number, format: double, minimum: -180, maximum: 180 }
+        accuracy_m: { type: number, minimum: 0 }
+        speed_mps: { type: number, minimum: 0 }
+        heading_deg: { type: number, minimum: 0, maximum: 360 }
+
+    LocationBatch:
+      type: object
+      required: [device_id, samples]
+      properties:
+        device_id: { type: string, maxLength: 64 }
+        samples:
+          type: array
+          minItems: 1
+          maxItems: 500
+          items: { $ref: "#/components/schemas/LocationSample" }
+
+    LocationBatchResult:
+      type: object
+      required: [accepted, duplicates, rejected]
+      properties:
+        accepted: { type: integer }
+        duplicates: { type: integer }
+        rejected: { type: integer }
+
+    VehiclePosition:
+      type: object
+      nullable: true
+      required: [trip_id, lat, lng, event_time, received_at]
+      properties:
+        trip_id: { type: string, format: uuid }
+        lat: { type: number, format: double }
+        lng: { type: number, format: double }
+        heading_deg: { type: number }
+        speed_mps: { type: number }
+        event_time: { type: string, format: date-time }
+        received_at: { type: string, format: date-time }
+
+    MatchingRunRequest:
+      type: object
+      required: [service_date]
+      properties:
+        service_date: { type: string, format: date }
+        leg: { $ref: "#/components/schemas/Leg" }
+
+    MatchingRunResult:
+      type: object
+      required: [service_date, trips_created, riders_assigned, riders_unassigned, engine]
+      properties:
+        service_date: { type: string, format: date }
+        trips_created: { type: integer }
+        riders_assigned: { type: integer }
+        riders_unassigned: { type: integer }
+        engine: { type: string, enum: [proximity_v0] }
