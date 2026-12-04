@@ -28,3 +28,11 @@ Libraries added under `AGENTS.md`. Versions are pinned where installed; licences
 
 No security advisory check has been run yet.
 - GitHub CLI 2.106.1 at `D:\dev\gh` (outside the repository): pushes and pull requests
+
+## Mobile (`apps/mobile/pubspec.yaml`)
+
+| Package / asset | Version | Licence | Basis |
+|---|---|---|---|
+| flutter_riverpod | 2.6.1 | MIT | ADR-0003 |
+| go_router | ^18.1.5 | BSD-3-Clause | ADR-0007 |
+| Plus Jakarta Sans (variable font, bundled) | google/fonts main, fetched 2026-12-05 | SIL OFL 1.1 (`assets/fonts/OFL.txt`) | FDR-0002 |
