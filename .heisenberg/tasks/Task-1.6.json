@@ -1,0 +1,10 @@
+{
+  "task_id": "Task-1.6",
+  "task_type": "persistence",
+  "status": "complete",
+  "selected_skills": ["codebase-design", "testing-verification"],
+  "required_artifacts": ["design.md", "verification.md"],
+  "required_before_edit": ["design.md"],
+  "files_in_scope": ["services/backend/app/db/", "services/backend/alembic.ini", "services/backend/migrations/", "services/backend/tests/test_schema.py"],
+  "requires_graperoot": false
+}

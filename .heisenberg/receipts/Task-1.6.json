@@ -1,0 +1,8 @@
+{
+  "task_id": "Task-1.6",
+  "selected_skills": ["codebase-design", "testing-verification"],
+  "artifacts": [".heisenberg/artifacts/Task-1.6/design.md", ".heisenberg/artifacts/Task-1.6/verification.md"],
+  "files_checked": ["services/backend/app/db/", "services/backend/alembic.ini", "services/backend/migrations/", "services/backend/tests/test_schema.py"],
+  "verification": ["see .heisenberg/artifacts/Task-1.6/verification.md"],
+  "created_at": "2026-12-04"
+}

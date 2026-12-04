@@ -1,0 +1,307 @@
+"""Relational schema for the prototype journey (ADR-0002, DDR-0001, ADR-0006).
+
+Geometry is stored as EPSG:4326. Distances in metres must be computed on `geography`
+or a metric projection, never by buffering 4326 with a metre value (ADR-0002).
+"""
+
+import uuid
+from datetime import date, datetime, time
+from typing import Any
+
+from geoalchemy2 import Geometry
+from sqlalchemy import (
+    BigInteger,
+    Boolean,
+    CheckConstraint,
+    Date,
+    DateTime,
+    Float,
+    ForeignKey,
+    Index,
+    Integer,
+    SmallInteger,
+    String,
+    Text,
+    Time,
+    UniqueConstraint,
+    func,
+    text,
+)
+from sqlalchemy.dialects.postgresql import ARRAY, JSONB, UUID
+from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column
+
+POINT = Geometry("POINT", srid=4326, spatial_index=False)
+LINE = Geometry("LINESTRING", srid=4326, spatial_index=False)
+
+
+class Base(DeclarativeBase):
+    pass
+
+
+def _id() -> Mapped[uuid.UUID]:
+    return mapped_column(UUID(as_uuid=True), primary_key=True, default=uuid.uuid4)
+
+
+def _created() -> Mapped[datetime]:
+    return mapped_column(DateTime(timezone=True), server_default=func.now(), nullable=False)
+
+
+class User(Base):
+    __tablename__ = "users"
+    __table_args__ = (
+        CheckConstraint("active_role IN ('rider','driver')", name="ck_users_active_role"),
+    )
+    id: Mapped[uuid.UUID] = _id()
+    firebase_uid: Mapped[str] = mapped_column(String(128), unique=True, nullable=False)
+    phone_e164: Mapped[str | None] = mapped_column(String(20), unique=True)
+    display_name: Mapped[str | None] = mapped_column(String(60))
+    roles: Mapped[list[str]] = mapped_column(ARRAY(String(10)), nullable=False, server_default="{rider}")
+    active_role: Mapped[str] = mapped_column(String(10), nullable=False, server_default="rider")
+    is_active: Mapped[bool] = mapped_column(Boolean, nullable=False, server_default=text("true"))
+    created_at: Mapped[datetime] = _created()
+    updated_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), server_default=func.now(), onupdate=func.now(), nullable=False
+    )
+
+
+class RefreshToken(Base):
+    __tablename__ = "refresh_tokens"
+    id: Mapped[uuid.UUID] = _id()
+    user_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"), index=True)
+    token_hash: Mapped[str] = mapped_column(String(64), unique=True, nullable=False)
+    device_id: Mapped[str | None] = mapped_column(String(64))
+    expires_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False)
+    revoked_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    created_at: Mapped[datetime] = _created()
+
+
+class DriverProfile(Base):
+    __tablename__ = "driver_profiles"
+    __table_args__ = (
+        CheckConstraint(
+            "verification_status IN ('unverified','pending','approved','rejected')",
+            name="ck_driver_profiles_status",
+        ),
+    )
+    user_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"), primary_key=True)
+    verification_status: Mapped[str] = mapped_column(String(12), nullable=False, server_default="unverified")
+    created_at: Mapped[datetime] = _created()
+
+
+class Vehicle(Base):
+    __tablename__ = "vehicles"
+    __table_args__ = (CheckConstraint("seats BETWEEN 1 AND 4", name="ck_vehicles_seats"),)
+    id: Mapped[uuid.UUID] = _id()
+    driver_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("driver_profiles.user_id", ondelete="CASCADE"), index=True)
+    make_model: Mapped[str] = mapped_column(String(60), nullable=False)
+    colour: Mapped[str | None] = mapped_column(String(30))
+    plate: Mapped[str] = mapped_column(String(15), nullable=False)
+    seats: Mapped[int] = mapped_column(SmallInteger, nullable=False)
+    is_active: Mapped[bool] = mapped_column(Boolean, nullable=False, server_default=text("true"))
+    created_at: Mapped[datetime] = _created()
+
+
+class DriverAvailability(Base):
+    __tablename__ = "driver_availability"
+    __table_args__ = (
+        CheckConstraint("days_mask BETWEEN 1 AND 127", name="ck_availability_days"),
+        CheckConstraint("seats BETWEEN 1 AND 4", name="ck_availability_seats"),
+        CheckConstraint("outbound_start < outbound_end", name="ck_availability_outbound_window"),
+        CheckConstraint(
+            "(return_start IS NULL AND return_end IS NULL) OR return_start < return_end",
+            name="ck_availability_return_window",
+        ),
+        Index("idx_availability_origin", "origin_geom", postgresql_using="gist"),
+        Index("idx_availability_destination", "destination_geom", postgresql_using="gist"),
+    )
+    id: Mapped[uuid.UUID] = _id()
+    driver_id: Mapped[uuid.UUID] = mapped_column(
+        ForeignKey("driver_profiles.user_id", ondelete="CASCADE"), unique=True, nullable=False
+    )
+    origin_geom: Mapped[Any] = mapped_column(POINT, nullable=False)
+    origin_label: Mapped[str | None] = mapped_column(String(120))
+    destination_geom: Mapped[Any] = mapped_column(POINT, nullable=False)
+    destination_label: Mapped[str | None] = mapped_column(String(120))
+    days_mask: Mapped[int] = mapped_column(SmallInteger, nullable=False, comment="bit 0 = Monday")
+    outbound_start: Mapped[time] = mapped_column(Time, nullable=False)
+    outbound_end: Mapped[time] = mapped_column(Time, nullable=False)
+    return_start: Mapped[time | None] = mapped_column(Time)
+    return_end: Mapped[time | None] = mapped_column(Time)
+    seats: Mapped[int] = mapped_column(SmallInteger, nullable=False)
+    is_active: Mapped[bool] = mapped_column(Boolean, nullable=False, server_default=text("true"))
+    updated_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), server_default=func.now(), onupdate=func.now(), nullable=False
+    )
+
+
+class RecurringSubscription(Base):
+    """A rider's commute (API name: Commute)."""
+
+    __tablename__ = "recurring_subscriptions"
+    __table_args__ = (
+        CheckConstraint("days_mask BETWEEN 1 AND 127", name="ck_subscriptions_days"),
+        CheckConstraint("status IN ('active','paused','cancelled','expired')", name="ck_subscriptions_status"),
+        CheckConstraint("end_date IS NULL OR end_date >= start_date", name="ck_subscriptions_dates"),
+        Index("idx_subscriptions_pickup", "pickup_geom", postgresql_using="gist"),
+        Index("idx_subscriptions_dropoff", "dropoff_geom", postgresql_using="gist"),
+    )
+    id: Mapped[uuid.UUID] = _id()
+    rider_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"), index=True)
+    pickup_geom: Mapped[Any] = mapped_column(POINT, nullable=False)
+    pickup_label: Mapped[str | None] = mapped_column(String(120))
+    dropoff_geom: Mapped[Any] = mapped_column(POINT, nullable=False)
+    dropoff_label: Mapped[str | None] = mapped_column(String(120))
+    days_mask: Mapped[int] = mapped_column(SmallInteger, nullable=False, comment="bit 0 = Monday")
+    outbound_time: Mapped[time] = mapped_column(Time, nullable=False)
+    return_time: Mapped[time | None] = mapped_column(Time)
+    start_date: Mapped[date] = mapped_column(Date, nullable=False)
+    end_date: Mapped[date | None] = mapped_column(Date)
+    timezone: Mapped[str] = mapped_column(String(40), nullable=False, server_default="Asia/Karachi")
+    status: Mapped[str] = mapped_column(String(10), nullable=False, server_default="active")
+    created_at: Mapped[datetime] = _created()
+
+
+class Trip(Base):
+    """One vehicle run carrying one or more riders (ADR-0006 shared vehicle trip)."""
+
+    __tablename__ = "trips"
+    __table_args__ = (
+        CheckConstraint("leg IN ('outbound','return')", name="ck_trips_leg"),
+        CheckConstraint("status IN ('planned','in_progress','completed','cancelled')", name="ck_trips_status"),
+        CheckConstraint("active_seats >= 0 AND active_seats <= capacity", name="ck_trips_seats"),
+        UniqueConstraint("driver_id", "service_date", "leg", name="uq_trips_driver_date_leg"),
+        Index("idx_trips_route_line", "route_line", postgresql_using="gist"),
+    )
+    id: Mapped[uuid.UUID] = _id()
+    driver_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("driver_profiles.user_id"), nullable=False)
+    vehicle_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("vehicles.id"), nullable=False)
+    service_date: Mapped[date] = mapped_column(Date, nullable=False, index=True)
+    leg: Mapped[str] = mapped_column(String(8), nullable=False)
+    status: Mapped[str] = mapped_column(String(12), nullable=False, server_default="planned")
+    capacity: Mapped[int] = mapped_column(SmallInteger, nullable=False)
+    active_seats: Mapped[int] = mapped_column(SmallInteger, nullable=False, server_default="0")
+    route_line: Mapped[Any | None] = mapped_column(LINE)
+    matching_run_id: Mapped[uuid.UUID | None] = mapped_column(ForeignKey("job_runs.id"))
+    started_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    completed_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    created_at: Mapped[datetime] = _created()
+
+
+class DailyRideInstance(Base):
+    """One rider, one service date, one leg (DDR-0001 recurrence idempotency)."""
+
+    __tablename__ = "daily_ride_instances"
+    __table_args__ = (
+        CheckConstraint("leg IN ('outbound','return')", name="ck_rides_leg"),
+        CheckConstraint(
+            "status IN ('scheduled','confirmed','skipped','assigned','unassigned',"
+            "'in_progress','completed','cancelled')",
+            name="ck_rides_status",
+        ),
+        UniqueConstraint("subscription_id", "service_date", "leg", name="uq_rides_subscription_date_leg"),
+        Index("idx_rides_date_status", "service_date", "status"),
+    )
+    id: Mapped[uuid.UUID] = _id()
+    subscription_id: Mapped[uuid.UUID] = mapped_column(
+        ForeignKey("recurring_subscriptions.id", ondelete="CASCADE"), nullable=False
+    )
+    rider_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("users.id"), nullable=False, index=True)
+    service_date: Mapped[date] = mapped_column(Date, nullable=False)
+    leg: Mapped[str] = mapped_column(String(8), nullable=False)
+    pickup_time: Mapped[time] = mapped_column(Time, nullable=False)
+    confirm_deadline: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False)
+    status: Mapped[str] = mapped_column(String(12), nullable=False, server_default="scheduled")
+    trip_id: Mapped[uuid.UUID | None] = mapped_column(ForeignKey("trips.id"), index=True)
+    updated_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), server_default=func.now(), onupdate=func.now(), nullable=False
+    )
+
+
+class TripMember(Base):
+    __tablename__ = "trip_members"
+    __table_args__ = (
+        CheckConstraint(
+            "status IN ('waiting','driver_arrived','onboard','dropped_off','no_show','removed')",
+            name="ck_trip_members_status",
+        ),
+        UniqueConstraint("trip_id", "rider_id", name="uq_trip_members_trip_rider"),
+        Index(
+            "uq_trip_members_active_ride",
+            "ride_instance_id",
+            unique=True,
+            postgresql_where=text("status <> 'removed'"),
+        ),
+    )
+    id: Mapped[uuid.UUID] = _id()
+    trip_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("trips.id", ondelete="CASCADE"), nullable=False, index=True)
+    ride_instance_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("daily_ride_instances.id"), nullable=False)
+    rider_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("users.id"), nullable=False)
+    pickup_order: Mapped[int] = mapped_column(SmallInteger, nullable=False)
+    planned_pickup_time: Mapped[time | None] = mapped_column(Time)
+    status: Mapped[str] = mapped_column(String(14), nullable=False, server_default="waiting")
+    updated_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), server_default=func.now(), onupdate=func.now(), nullable=False
+    )
+
+
+class TripLocation(Base):
+    """Durable driver GPS samples; event time and receipt time kept apart (DDR-0001)."""
+
+    __tablename__ = "trip_locations"
+    __table_args__ = (
+        UniqueConstraint("trip_id", "device_id", "seq", name="uq_trip_locations_device_seq"),
+        Index("idx_trip_locations_trip_time", "trip_id", "event_time"),
+    )
+    id: Mapped[int] = mapped_column(BigInteger, primary_key=True, autoincrement=True)
+    trip_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("trips.id", ondelete="CASCADE"), nullable=False)
+    device_id: Mapped[str] = mapped_column(String(64), nullable=False)
+    seq: Mapped[int] = mapped_column(BigInteger, nullable=False)
+    location: Mapped[Any] = mapped_column(POINT, nullable=False)
+    accuracy_m: Mapped[float | None] = mapped_column(Float)
+    speed_mps: Mapped[float | None] = mapped_column(Float)
+    heading_deg: Mapped[float | None] = mapped_column(Float)
+    event_time: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False)
+    received_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now(), nullable=False)
+
+
+class SafetyEvent(Base):
+    """SOS and anomaly incidents, written before any notification (ADR-0002, AIDR-0003)."""
+
+    __tablename__ = "safety_events"
+    __table_args__ = (
+        CheckConstraint("type IN ('SOS','DEVIATION_ANOMALY','UNSCHEDULED_STOP')", name="ck_safety_type"),
+        CheckConstraint(
+            "status IN ('NEW','ACKNOWLEDGED','INVESTIGATING','RESOLVED')", name="ck_safety_status"
+        ),
+        UniqueConstraint("reporter_id", "client_event_id", name="uq_safety_client_event"),
+    )
+    id: Mapped[uuid.UUID] = _id()
+    type: Mapped[str] = mapped_column(String(20), nullable=False)
+    reporter_id: Mapped[uuid.UUID | None] = mapped_column(ForeignKey("users.id"))
+    trip_id: Mapped[uuid.UUID | None] = mapped_column(ForeignKey("trips.id"), index=True)
+    client_event_id: Mapped[str | None] = mapped_column(String(64))
+    location: Mapped[Any | None] = mapped_column(POINT)
+    event_time: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    status: Mapped[str] = mapped_column(String(14), nullable=False, server_default="NEW")
+    evidence: Mapped[dict | None] = mapped_column(JSONB)
+    created_at: Mapped[datetime] = _created()
+
+
+class JobRun(Base):
+    """Worker and matching runs (ADR-0005 job_runs)."""
+
+    __tablename__ = "job_runs"
+    __table_args__ = (
+        CheckConstraint("status IN ('running','succeeded','failed')", name="ck_job_runs_status"),
+        CheckConstraint("severity IN ('SEV-0','SEV-1','SEV-2')", name="ck_job_runs_severity"),
+    )
+    id: Mapped[uuid.UUID] = _id()
+    job_name: Mapped[str] = mapped_column(String(40), nullable=False)
+    service_date: Mapped[date | None] = mapped_column(Date)
+    status: Mapped[str] = mapped_column(String(10), nullable=False, server_default="running")
+    severity: Mapped[str] = mapped_column(String(5), nullable=False, server_default="SEV-0")
+    started_at: Mapped[datetime] = _created()
+    finished_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    summary: Mapped[dict | None] = mapped_column(JSONB)
+    traceback: Mapped[str | None] = mapped_column(Text)
+    duration_ms: Mapped[int | None] = mapped_column(Integer)
