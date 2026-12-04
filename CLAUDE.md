@@ -6,7 +6,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Repository state
 
-SmartRide is a two-person final year project (recurring-commute scheduling and carpooling) in its planning and documentation stage. **No product source, build, linter or test suite exists yet.** `services/`, `apps/`, `packages/` and `design-system/`, referenced throughout the docs and `config/project-profile.json`, are planned paths. `roadmap_wbs.md` defines the leaf tasks that will create them, starting with Task-1.1 (which includes `git init`; this is not yet a git repository).
+SmartRide is a two-person final year project (recurring-commute scheduling and carpooling) in its planning and documentation stage. **No product source, build, linter or test suite exists yet.** `services/`, `apps/`, `packages/` and `design-system/`, referenced throughout the docs and `config/project-profile.json`, are planned paths. `roadmap_wbs.md` defines the leaf tasks that will create them, starting with Task-1.1. The repository exists (`main`, with task branches).
 
 What exists is the decision records, the Heisenberg OS governance layer, and Python scripts that produce `.docx` deliverables.
 
@@ -39,7 +39,7 @@ python qa.py                                     # exits 1 on errors
 
 `scripts/update_proposal*.py` and `scripts/generate_fyp1_doc.py` are one-off generators with hardcoded paths that overwrite files in `docs/`. Do not rerun them casually. Two different files are named `SmartRide Proposal Final Version - Updated.docx` (root and `docs/`); the root one is what the `SMART-RIDE-PROPOSAL-UPDATE` receipt verified. `SmartRide (Final Version).docx` is the original proposal and stays unmodified.
 
-Once product code exists, the configured test runner is `pytest` and migrations are `alembic upgrade head`. `config/workflow.json` and `config/project-profile.json` specify that tests are run only when the user asks.
+Once product code exists, the configured test runner is `pytest` and migrations are `alembic upgrade head`. The agent may run tests, builds and the app without asking (see `AGENTS.md`).
 
 ## Sources of truth
 
@@ -63,10 +63,4 @@ Where documents conflict, precedence is:
 
 ## Governance mechanics
 
-`AGENTS.md` (imported above) is the contract. Points that need several files to see:
-
-- `core/rules/` and `core/workflows/` describe a stricter graph-enabled mode and mention tools that are not in this repo (`Heisenberg/bin/doctor.py`, `state/issues.md`). `AGENTS.md` and `.heisenberg/policy.json` take precedence. GrapeRoot can be started with `scripts/start-graperoot.ps1` and is required only if a task manifest sets `requires_graperoot: true`.
-- `required_skill_sets` in `.heisenberg/skills.json` determines which skills a manifest must select for its `task_type`. `.heisenberg/templates/task-manifest.json` omits `cs-domain-learning` and `cs-concepts.md`; add both when copying it, or validation fails.
-- The validator checks every manifest in `.heisenberg/tasks/`, including finished ones. A `complete` task also needs `.heisenberg/receipts/<task-id>.json`.
-- The write-gate hooks are wired only for other hosts (`.agents/hooks.json`; the guard accepts `antigravity` or `cursor`). Nothing blocks edits in Claude Code, so apply the gates yourself. `.agents/scripts/heisenberg_guard.py` is a copy of `scripts/heisenberg_guard.py`; keep them identical.
-- The project is in team mode: once git exists, work on `feat/task-X.Y-<slug>` branches, stage only the task's files, commit as `<type>(<scope>): [Task-X.Y] <summary>`, and merge through a reviewed PR. The former 5-file / 300-line cap per roadmap leaf task was waived by the project owner on 2026-12-04 (see the note in `roadmap_wbs.md`); this overrides older wording in `core/` and `skills/`.
+`AGENTS.md` is the contract and overrides `core/`, `skills/` and older notes. It lists what the agent does alone and the seven human gates. Per task: branch, manifest, `design.md`, implementation, `verification.md`, receipt, validator, commit. `required_skill_sets` in `.heisenberg/skills.json` is `codebase-design` and `testing-verification` for every task type. The validator checks every manifest in `.heisenberg/tasks/`, including finished ones; a `complete` task needs a receipt. `.agents/` hooks apply only to other hosts (Antigravity, Cursor). Commits follow `<type>(<scope>): [Task-X.Y] <summary>`; pull requests are merged by the team partner. No per-task size limit.

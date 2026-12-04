@@ -1,19 +1,16 @@
 {
-  "task_id": "TASK-1.1",
+  "task_id": "Task-X.Y",
   "task_type": "feature",
-  "status": "planned",
+  "status": "implementing",
   "selected_skills": [
-    "concept-to-code-bridge",
     "codebase-design",
     "testing-verification"
   ],
   "required_artifacts": [
-    "understanding.md",
     "design.md",
     "verification.md"
   ],
   "required_before_edit": [
-    "understanding.md",
     "design.md"
   ],
   "files_in_scope": [],

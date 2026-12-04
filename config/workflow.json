@@ -8,7 +8,8 @@
     "canonical_instructions": "AGENTS.md",
     "policy_path": ".heisenberg/policy.json",
     "skills_path": ".heisenberg/skills.json",
-    "validation_command": "python scripts/heisenberg_guard.py validate --workspace ."
+    "validation_command": "python scripts/heisenberg_guard.py validate --workspace .",
+    "autonomy": "See AGENTS.md: agent works without approval inside accepted records; human gates listed there."
   },
   "engine": {
     "graperoot_port": 8080,
@@ -20,10 +21,10 @@
     "auto_sync_graph": true
   },
   "governance": {
-    "zero_terminal_testing": true,
+    "zero_terminal_testing": false,
     "require_adr_for_new_tech": true,
-    "terminal_error_lock": true,
-    "auto_5_whys_on_failure": true,
+    "terminal_error_lock": false,
+    "auto_5_whys_on_failure": false,
     "evidence_tiers": [
       "VERIFIED",
       "INFERRED",
@@ -31,7 +32,7 @@
       "UNKNOWN",
       "BLOCKED"
     ],
-    "mandatory_cs_domain_learning": true
+    "mandatory_cs_domain_learning": false
   },
   "git": {
     "target_branch": "main",

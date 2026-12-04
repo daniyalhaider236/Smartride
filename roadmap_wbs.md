@@ -4,7 +4,7 @@
 > **Repository:** SmartRide (`d:\UBERMENSCH`)  
 > **Team:** Daniyal Haider (Lead Backend/Data/Algorithms), Umer Khalid (Lead Mobile/AI Integration/Web Admin)  
 > **Supervisor:** Dr. Tahir Maqsood (COMSATS University Islamabad, Lahore Campus)  
-> **Governing Policy:** `core/rules/02-wbs-lifecycle.md` & `design.md §4.2`  
+> **Governing Policy:** `AGENTS.md`  
 > **Ceiling Mandate:** WAIVED by the project owner on 2026-12-04. The former limit of 5 files and 300 net lines per leaf task no longer blocks work. The Ceiling column below is kept as a size estimate only. Co-member and supervisor sign-off are not recorded.
 
 ---
