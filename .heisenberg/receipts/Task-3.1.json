@@ -1,0 +1,8 @@
+{
+  "task_id": "Task-3.1",
+  "selected_skills": ["codebase-design", "testing-verification"],
+  "artifacts": [".heisenberg/artifacts/Task-3.1/design.md", ".heisenberg/artifacts/Task-3.1/verification.md"],
+  "files_checked": ["services/backend/app/api/", "services/backend/app/services/accounts.py", "services/backend/app/domain/auth/tokens.py", "services/backend/app/adapters/firebase_identity.py", "services/backend/tests/"],
+  "verification": ["see .heisenberg/artifacts/Task-3.1/verification.md"],
+  "created_at": "2026-12-05"
+}

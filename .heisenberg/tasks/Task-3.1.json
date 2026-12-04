@@ -1,0 +1,10 @@
+{
+  "task_id": "Task-3.1",
+  "task_type": "security-protocol",
+  "status": "complete",
+  "selected_skills": ["codebase-design", "testing-verification"],
+  "required_artifacts": ["design.md", "verification.md"],
+  "required_before_edit": ["design.md"],
+  "files_in_scope": ["services/backend/app/api/", "services/backend/app/services/accounts.py", "services/backend/app/domain/auth/tokens.py", "services/backend/app/adapters/firebase_identity.py", "services/backend/tests/"],
+  "requires_graperoot": false
+}
