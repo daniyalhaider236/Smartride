@@ -25,6 +25,7 @@ Libraries added under `AGENTS.md`. Versions are pinned where installed; licences
 | Package | Version | Use |
 |---|---|---|
 | openapi-spec-validator | 0.9.0 | Validate `packages/contracts/openapi.yaml` |
+| openapi-generator-cli | 7.28.0 (`D:\dev	ools`, SHA-1 verified, Apache-2.0) | Generate the Dart client (`dart-dio`, built_value) |
 
 No security advisory check has been run yet.
 - GitHub CLI 2.106.1 at `D:\dev\gh` (outside the repository): pushes and pull requests
@@ -35,4 +36,9 @@ No security advisory check has been run yet.
 |---|---|---|---|
 | flutter_riverpod | 2.6.1 | MIT | ADR-0003 |
 | go_router | ^18.1.5 | BSD-3-Clause | ADR-0007 |
+| dio | ^5.11.1 | MIT | ADR-0003 |
+| flutter_secure_storage | ^11.2.0 | BSD-3-Clause | ADR-0003 |
+| built_collection | ^5.1.2 | BSD-3-Clause | Generated client |
+| uuid | ^4.6.0 | MIT | Request and device IDs |
+| smartride_api (generated, path package) | 0.1.1 contract | — | ADR-0001 codegen |
 | Plus Jakarta Sans (variable font, bundled) | google/fonts main, fetched 2026-12-05 | SIL OFL 1.1 (`assets/fonts/OFL.txt`) | FDR-0002 |

@@ -1,0 +1,167 @@
+//
+// AUTO-GENERATED FILE, DO NOT MODIFY!
+//
+
+// ignore_for_file: unused_import
+
+import 'package:one_of_serializer/any_of_serializer.dart';
+import 'package:one_of_serializer/one_of_serializer.dart';
+import 'package:built_collection/built_collection.dart';
+import 'package:built_value/json_object.dart';
+import 'package:built_value/serializer.dart';
+import 'package:built_value/standard_json_plugin.dart';
+import 'package:built_value/iso_8601_date_time_serializer.dart';
+import 'package:smartride_api/src/date_serializer.dart';
+import 'package:smartride_api/src/model/date.dart';
+
+import 'package:smartride_api/src/model/availability.dart';
+import 'package:smartride_api/src/model/availability_input.dart';
+import 'package:smartride_api/src/model/commute.dart';
+import 'package:smartride_api/src/model/commute_input.dart';
+import 'package:smartride_api/src/model/confirm_ride200_response.dart';
+import 'package:smartride_api/src/model/create_commute201_response.dart';
+import 'package:smartride_api/src/model/driver_profile.dart';
+import 'package:smartride_api/src/model/driver_profile_input.dart';
+import 'package:smartride_api/src/model/error_code.dart';
+import 'package:smartride_api/src/model/error_envelope.dart';
+import 'package:smartride_api/src/model/error_envelope_error.dart';
+import 'package:smartride_api/src/model/exchange_firebase_token200_response.dart';
+import 'package:smartride_api/src/model/firebase_exchange_request.dart';
+import 'package:smartride_api/src/model/geo_point.dart';
+import 'package:smartride_api/src/model/get_availability200_response.dart';
+import 'package:smartride_api/src/model/get_driver_profile200_response.dart';
+import 'package:smartride_api/src/model/get_health200_response.dart';
+import 'package:smartride_api/src/model/get_me200_response.dart';
+import 'package:smartride_api/src/model/get_trip200_response.dart';
+import 'package:smartride_api/src/model/get_trip_position200_response.dart';
+import 'package:smartride_api/src/model/health.dart';
+import 'package:smartride_api/src/model/leg.dart';
+import 'package:smartride_api/src/model/list_commutes200_response.dart';
+import 'package:smartride_api/src/model/list_rides200_response.dart';
+import 'package:smartride_api/src/model/list_trips200_response.dart';
+import 'package:smartride_api/src/model/location_batch.dart';
+import 'package:smartride_api/src/model/location_batch_result.dart';
+import 'package:smartride_api/src/model/location_sample.dart';
+import 'package:smartride_api/src/model/matching_run_request.dart';
+import 'package:smartride_api/src/model/matching_run_result.dart';
+import 'package:smartride_api/src/model/member_status.dart';
+import 'package:smartride_api/src/model/meta.dart';
+import 'package:smartride_api/src/model/place.dart';
+import 'package:smartride_api/src/model/refresh_request.dart';
+import 'package:smartride_api/src/model/ride_instance.dart';
+import 'package:smartride_api/src/model/ride_status.dart';
+import 'package:smartride_api/src/model/role.dart';
+import 'package:smartride_api/src/model/run_matching_now200_response.dart';
+import 'package:smartride_api/src/model/success_envelope.dart';
+import 'package:smartride_api/src/model/time_window.dart';
+import 'package:smartride_api/src/model/token_pair.dart';
+import 'package:smartride_api/src/model/trip.dart';
+import 'package:smartride_api/src/model/trip_driver.dart';
+import 'package:smartride_api/src/model/trip_member.dart';
+import 'package:smartride_api/src/model/trip_status.dart';
+import 'package:smartride_api/src/model/update_me_request.dart';
+import 'package:smartride_api/src/model/upload_locations200_response.dart';
+import 'package:smartride_api/src/model/user.dart';
+import 'package:smartride_api/src/model/vehicle.dart';
+import 'package:smartride_api/src/model/vehicle_position.dart';
+import 'package:smartride_api/src/model/weekday.dart';
+
+part 'serializers.g.dart';
+
+@SerializersFor([
+  Availability,
+  AvailabilityInput,$AvailabilityInput,
+  Commute,
+  CommuteInput,$CommuteInput,
+  ConfirmRide200Response,
+  CreateCommute201Response,
+  DriverProfile,
+  DriverProfileInput,
+  ErrorCode,
+  ErrorEnvelope,
+  ErrorEnvelopeError,
+  ExchangeFirebaseToken200Response,
+  FirebaseExchangeRequest,
+  GeoPoint,
+  GetAvailability200Response,
+  GetDriverProfile200Response,
+  GetHealth200Response,
+  GetMe200Response,
+  GetTrip200Response,
+  GetTripPosition200Response,
+  Health,
+  Leg,
+  ListCommutes200Response,
+  ListRides200Response,
+  ListTrips200Response,
+  LocationBatch,
+  LocationBatchResult,
+  LocationSample,
+  MatchingRunRequest,
+  MatchingRunResult,
+  MemberStatus,
+  Meta,
+  Place,
+  RefreshRequest,
+  RideInstance,
+  RideStatus,
+  Role,
+  RunMatchingNow200Response,
+  SuccessEnvelope,$SuccessEnvelope,
+  TimeWindow,
+  TokenPair,
+  Trip,
+  TripDriver,
+  TripMember,
+  TripStatus,
+  UpdateMeRequest,
+  UploadLocations200Response,
+  User,
+  Vehicle,
+  VehiclePosition,
+  Weekday,
+])
+Serializers serializers = (_$serializers.toBuilder()
+      ..addBuilderFactory(
+        const FullType(BuiltSet, [FullType(Weekday)]),
+        () => SetBuilder<Weekday>(),
+      )
+      ..addBuilderFactory(
+        const FullType(BuiltList, [FullType(TripMember)]),
+        () => ListBuilder<TripMember>(),
+      )
+      ..addBuilderFactory(
+        const FullType(BuiltList, [FullType(RideInstance)]),
+        () => ListBuilder<RideInstance>(),
+      )
+      ..addBuilderFactory(
+        const FullType(BuiltList, [FullType(Commute)]),
+        () => ListBuilder<Commute>(),
+      )
+      ..addBuilderFactory(
+        const FullType(BuiltMap, [FullType(String), FullType.nullable(JsonObject)]),
+        () => MapBuilder<String, JsonObject?>(),
+      )
+      ..addBuilderFactory(
+        const FullType(BuiltList, [FullType(Trip)]),
+        () => ListBuilder<Trip>(),
+      )
+      ..addBuilderFactory(
+        const FullType(BuiltList, [FullType(Role)]),
+        () => ListBuilder<Role>(),
+      )
+      ..addBuilderFactory(
+        const FullType(BuiltList, [FullType(LocationSample)]),
+        () => ListBuilder<LocationSample>(),
+      )
+      ..add(AvailabilityInput.serializer)
+      ..add(CommuteInput.serializer)
+      ..add(SuccessEnvelope.serializer)
+      ..add(const OneOfSerializer())
+      ..add(const AnyOfSerializer())
+      ..add(const DateSerializer())
+      ..add(Iso8601DateTimeSerializer())
+    ).build();
+
+Serializers standardSerializers =
+    (serializers.toBuilder()..addPlugin(StandardJsonPlugin())).build();
