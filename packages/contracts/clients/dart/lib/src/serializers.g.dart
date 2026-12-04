@@ -1,0 +1,105 @@
+// GENERATED CODE - DO NOT MODIFY BY HAND
+
+part of 'serializers.dart';
+
+// **************************************************************************
+// BuiltValueGenerator
+// **************************************************************************
+
+Serializers _$serializers = (Serializers().toBuilder()
+      ..add($AvailabilityInput.serializer)
+      ..add($CommuteInput.serializer)
+      ..add($SuccessEnvelope.serializer)
+      ..add(Availability.serializer)
+      ..add(Commute.serializer)
+      ..add(CommuteStatusEnum.serializer)
+      ..add(ConfirmRide200Response.serializer)
+      ..add(CreateCommute201Response.serializer)
+      ..add(DriverProfile.serializer)
+      ..add(DriverProfileInput.serializer)
+      ..add(DriverProfileVerificationStatusEnum.serializer)
+      ..add(ErrorCode.serializer)
+      ..add(ErrorEnvelope.serializer)
+      ..add(ErrorEnvelopeError.serializer)
+      ..add(ExchangeFirebaseToken200Response.serializer)
+      ..add(FirebaseExchangeRequest.serializer)
+      ..add(GeoPoint.serializer)
+      ..add(GetAvailability200Response.serializer)
+      ..add(GetDriverProfile200Response.serializer)
+      ..add(GetHealth200Response.serializer)
+      ..add(GetMe200Response.serializer)
+      ..add(GetTrip200Response.serializer)
+      ..add(GetTripPosition200Response.serializer)
+      ..add(Health.serializer)
+      ..add(HealthDatabaseEnum.serializer)
+      ..add(HealthStatusEnum.serializer)
+      ..add(Leg.serializer)
+      ..add(ListCommutes200Response.serializer)
+      ..add(ListRides200Response.serializer)
+      ..add(ListTrips200Response.serializer)
+      ..add(LocationBatch.serializer)
+      ..add(LocationBatchResult.serializer)
+      ..add(LocationSample.serializer)
+      ..add(MatchingRunRequest.serializer)
+      ..add(MatchingRunResult.serializer)
+      ..add(MatchingRunResultEngineEnum.serializer)
+      ..add(MemberStatus.serializer)
+      ..add(Meta.serializer)
+      ..add(Place.serializer)
+      ..add(RefreshRequest.serializer)
+      ..add(RideInstance.serializer)
+      ..add(RideStatus.serializer)
+      ..add(Role.serializer)
+      ..add(RunMatchingNow200Response.serializer)
+      ..add(TimeWindow.serializer)
+      ..add(TokenPair.serializer)
+      ..add(TokenPairTokenTypeEnum.serializer)
+      ..add(Trip.serializer)
+      ..add(TripDriver.serializer)
+      ..add(TripMember.serializer)
+      ..add(TripStatus.serializer)
+      ..add(UpdateMeRequest.serializer)
+      ..add(UploadLocations200Response.serializer)
+      ..add(User.serializer)
+      ..add(Vehicle.serializer)
+      ..add(VehiclePosition.serializer)
+      ..add(Weekday.serializer)
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [const FullType(Commute)]),
+          () => ListBuilder<Commute>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [const FullType(LocationSample)]),
+          () => ListBuilder<LocationSample>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [const FullType(RideInstance)]),
+          () => ListBuilder<RideInstance>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [const FullType(Role)]),
+          () => ListBuilder<Role>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [const FullType(Trip)]),
+          () => ListBuilder<Trip>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [const FullType(TripMember)]),
+          () => ListBuilder<TripMember>())
+      ..addBuilderFactory(
+          const FullType(BuiltMap, const [
+            const FullType(String),
+            const FullType.nullable(JsonObject)
+          ]),
+          () => MapBuilder<String, JsonObject?>())
+      ..addBuilderFactory(
+          const FullType(BuiltSet, const [const FullType(Weekday)]),
+          () => SetBuilder<Weekday>())
+      ..addBuilderFactory(
+          const FullType(BuiltSet, const [const FullType(Weekday)]),
+          () => SetBuilder<Weekday>())
+      ..addBuilderFactory(
+          const FullType(BuiltSet, const [const FullType(Weekday)]),
+          () => SetBuilder<Weekday>())
+      ..addBuilderFactory(
+          const FullType(BuiltSet, const [const FullType(Weekday)]),
+          () => SetBuilder<Weekday>()))
+    .build();
+
+// ignore_for_file: deprecated_member_use_from_same_package,type=lint

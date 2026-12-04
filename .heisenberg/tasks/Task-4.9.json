@@ -1,0 +1,10 @@
+{
+  "task_id": "Task-4.9",
+  "task_type": "networking",
+  "status": "complete",
+  "selected_skills": ["codebase-design", "testing-verification"],
+  "required_artifacts": ["design.md", "verification.md"],
+  "required_before_edit": ["design.md"],
+  "files_in_scope": ["packages/contracts/", "apps/mobile/lib/core/", "apps/mobile/android/app/src/", "apps/mobile/pubspec.yaml", "apps/mobile/test/core/"],
+  "requires_graperoot": false
+}

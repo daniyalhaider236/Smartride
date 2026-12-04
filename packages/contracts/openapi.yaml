@@ -1,7 +1,7 @@
 openapi: 3.0.3
 info:
   title: SmartRide Prototype API
-  version: 0.1.0
+  version: 0.1.1
   description: >
     Contract for the 30% prototype journey (ADR-0006). Every JSON response is
     wrapped in SuccessEnvelope or ErrorEnvelope (ADR-0001). Real-time messages
@@ -528,10 +528,10 @@ components:
 
     SuccessEnvelope:
       type: object
+      description: Every success response. Each operation adds its own typed `data` field.
       required: [success, meta]
       properties:
         success: { type: boolean, enum: [true] }
-        data: {}
         meta: { $ref: "#/components/schemas/Meta" }
 
     ErrorEnvelope:
