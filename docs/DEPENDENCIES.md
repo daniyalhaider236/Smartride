@@ -27,3 +27,4 @@ Libraries added under `AGENTS.md`. Versions are pinned where installed; licences
 | openapi-spec-validator | 0.9.0 | Validate `packages/contracts/openapi.yaml` |
 
 No security advisory check has been run yet.
+- GitHub CLI 2.106.1 at `D:\dev\gh` (outside the repository): pushes and pull requests
