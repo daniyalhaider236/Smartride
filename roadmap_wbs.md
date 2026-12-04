@@ -26,14 +26,14 @@ flowchart LR
 
 | Task ID | Task Title | Owner | Scope / Files Touched | Ceiling | Status |
 | :--- | :--- | :--- | :--- | :---: | :---: |
-| **Task-1.1** | Repository Foundation & Git Initialization | Daniyal | `.gitignore`, `.env.example`, `README.md`, `git init` on `main`, branch `feat/task-1.1-init` | 3 files | IN VERIFICATION |
+| **Task-1.1** | Repository Foundation & Git Initialization | Daniyal | `.gitignore`, `.env.example`, `README.md`, `git init` on `main`, branch `feat/task-1.1-init` | 3 files | **DONE** |
 | **Task-1.2** | Container Topology & Local Dev Environment | Daniyal | `docker-compose.yml` (`postgres:16-postgis`, `redis:7-alpine`), `docker/postgres/init.sql` | 3 files | PENDING |
-| **Task-1.3** | Backend & Worker Skeleton Scaffolding | Daniyal | `services/backend/pyproject.toml`, `services/backend/app/main.py`, `services/worker/app/worker.py`, `services/backend/app/core/config.py` | 4 files | PENDING |
-| **Task-1.4** | Shared API Contracts & Envelope Codegen | Daniyal | `packages/contracts/openapi.json`, `packages/contracts/envelope_schema.json`, `scripts/codegen.sh` | 3 files | PENDING |
+| **Task-1.3** | Backend & Worker Skeleton Scaffolding | Daniyal | `services/backend/pyproject.toml`, `services/backend/app/main.py`, `services/worker/app/worker.py`, `services/backend/app/core/config.py` | 4 files | **DONE** |
+| **Task-1.4** | Shared API Contracts & Envelope Codegen | Daniyal | `packages/contracts/openapi.json`, `packages/contracts/envelope_schema.json`, `scripts/codegen.sh` | 3 files | **DONE** |
 | **Task-1.5** | Core Port Interfaces & Architecture Seams | Daniyal | `services/backend/app/adapters/geospatial.py`, `storage.py`, `notifications.py`, `sms.py` | 4 files | PENDING |
-| **Task-1.6** | Database Migration Baseline & PostGIS Setup | Daniyal | `services/backend/alembic.ini`, `services/backend/migrations/env.py`, initial migration script | 3 files | PENDING |
+| **Task-1.6** | Database Migration Baseline & PostGIS Setup | Daniyal | `services/backend/alembic.ini`, `services/backend/migrations/env.py`, initial migration script | 3 files | **DONE** |
 | **Task-1.7** | Continuous Integration Gates & Verification | Umer | `.github/workflows/ci.yml`, `scripts/verify_contracts.py` | 2 files | PENDING |
-| **Task-1.8** | Design System Tokens & Muses Boundary | Umer | `design-system/tokens.json` (Ethereal Glass), `design-system/backend-requirements.md` | 2 files | PENDING |
+| **Task-1.8** | Design System Tokens & Muses Boundary | Umer | `design-system/tokens.json` (Ethereal Glass), `design-system/backend-requirements.md` | 2 files | **DONE** |
 
 ---
 
@@ -77,7 +77,7 @@ flowchart LR
 
 | Task ID | Task Title | Owner | Scope / Files Touched | Ceiling | Status |
 | :--- | :--- | :--- | :--- | :---: | :---: |
-| **Task-4.1** | Flutter Scaffold & Riverpod Architecture Core | Umer | `apps/mobile/pubspec.yaml`, `apps/mobile/lib/main.dart`, `apps/mobile/lib/core/` | 4 files | PENDING |
+| **Task-4.1** | Flutter Scaffold & Riverpod Architecture Core | Umer | `apps/mobile/pubspec.yaml`, `apps/mobile/lib/main.dart`, `apps/mobile/lib/core/` | 4 files | **DONE** |
 | **Task-4.2** | Mobile Design Tokens & Ethereal Glass Theme | Umer | `apps/mobile/lib/theme/tokens.dart`, `app_theme.dart` (zero raw hex/px) | 3 files | PENDING |
 | **Task-4.3** | Authentication & Phone OTP Verification Flow | Umer | `apps/mobile/lib/features/auth/` (presentation, state, repository) | 4 files | PENDING |
 | **Task-4.4** | Commuter Recurring Ride Subscription View | Umer | `apps/mobile/lib/features/subscriptions/` (screens, map picker) | 4 files | PENDING |

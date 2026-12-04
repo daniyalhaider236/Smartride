@@ -15,8 +15,11 @@ guidance for content, not mandatory templates.
   Record each in `docs/DEPENDENCIES.md` with version and licence.
 - Run builds, tests, linters, code generators, migrations on the local
   development database, and the app on the connected test phone.
-- Create branches and commit locally. Push only if the user has connected a
-  remote and allowed pushing.
+- All GitHub work: push task branches, open one pull request per task and
+  merge it into `main` (merge commits, no squash) once the task is verified.
+  No partner review is required (owner's decision, 2026-12-05). Use the GitHub
+  CLI at `D:\dev\gh\bin\gh.exe`. Never force-push or rewrite pushed history
+  without asking.
 - Fix its own failures and continue; no halt-and-report on a failed command.
 
 ## What still needs a human
@@ -34,8 +37,8 @@ Stop and ask only for:
 4. **Installing system software or accepting licences** on the user's machine.
 5. **Physical actions**: connecting or unlocking the phone, granting on-device
    permissions, approving prompts.
-6. **Merging pull requests**, which the team partner reviews.
-7. **Anything destructive or irreversible** outside the agent's own branches.
+6. **Anything destructive or irreversible**, including force-pushes and
+   deleting branches or history.
 
 ## Per-task record (lightweight)
 
