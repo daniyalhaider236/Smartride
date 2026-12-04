@@ -5,7 +5,7 @@ import 'package:smartride/app/app.dart';
 void main() {
   testWidgets('app starts on the splash screen', (tester) async {
     await tester.pumpWidget(const ProviderScope(child: SmartRideApp()));
-    await tester.pumpAndSettle();
+    await tester.pump();
     expect(find.text('SmartRide'), findsOneWidget);
   });
 }
