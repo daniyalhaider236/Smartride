@@ -1,0 +1,18 @@
+sequenceDiagram
+    participant W as Worker (APScheduler)
+    participant F as FCM
+    actor R as Rider
+    participant M as Flutter App
+    participant B as FastAPI Backend
+    participant DB as PostgreSQL
+    W->>F: 20:00 confirmation push batch
+    F-->>M: Evening ride confirmation
+    alt Rider taps Skip Tomorrow before 22:00
+        M->>B: POST /api/v1/rides/skip
+        B->>DB: UPDATE ride instance SKIPPED, extend subscription
+    else Rider confirms or stays silent
+        M->>B: POST /api/v1/rides/confirm (or silence = confirmed)
+        B->>DB: UPDATE ride instance CONFIRMED
+    end
+    W->>DB: 22:00 lock trigger freezes statuses
+    W->>DB: 22:15 read confirmed roster for binding GA run

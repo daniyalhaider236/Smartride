@@ -1,0 +1,45 @@
+%%{init: {'flowchart': {'wrappingWidth': 420}}}%%
+flowchart LR
+    subgraph CLIENTS["Client Tier"]
+        direction TB
+        MOB["Flutter Mobile App<br/>Riverpod Clean Architecture<br/>Rider and Driver modes"]
+        WEB["Web Admin SPA<br/>Vite + React 18<br/>MapLibre GL JS"]
+    end
+    subgraph EDGE["Gateway Tier"]
+        direction TB
+        NGX["Nginx Reverse Proxy<br/>TLS 1.3<br/>routes /api /ws /admin"]
+    end
+    subgraph SERVICES["Service Tier (contract-first monorepo)"]
+        direction TB
+        API["FastAPI Modular Monolith<br/>Python 3.12, Uvicorn uvloop<br/>REST and WebSocket gateway"]
+        WRK["Worker Container<br/>APScheduler + ProcessPool<br/>DEAP GA and batch ML"]
+        PKG["packages/contracts<br/>OpenAPI 3.0 codegen<br/>to Dart and TypeScript"]
+    end
+    subgraph DATA["Data Tier"]
+        direction TB
+        PG[("PostgreSQL 16 + PostGIS 3.4<br/>ACID, GiST R-trees, row locks")]
+        RD[("Redis 7.x<br/>GEOADD cursor, Pub/Sub<br/>rate limit, token blacklist")]
+        R2[("Cloudflare R2<br/>CNIC and license documents")]
+    end
+    subgraph EXT["External Services"]
+        direction TB
+        FB["Firebase Auth OTP<br/>and FCM push"]
+        GM["Google Maps SDK mobile<br/>Roads API lazy batch"]
+        OSM["OpenStreetMap<br/>vector tiles"]
+    end
+    MOB --> NGX
+    WEB --> NGX
+    NGX --> API
+    API --> PG
+    API --> RD
+    API --> R2
+    WRK --> PG
+    WRK --> RD
+    API --> FB
+    MOB --> FB
+    MOB --> GM
+    WRK -. lazy batch snapping .-> GM
+    WEB --> OSM
+    API -. auto-generates spec .-> PKG
+    PKG -. typed clients .-> MOB
+    PKG -. typed clients .-> WEB

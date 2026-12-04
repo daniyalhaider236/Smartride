@@ -1,0 +1,34 @@
+erDiagram
+    CARPOOL_GROUPS ||--o{ DAILY_RIDE_INSTANCES : contains
+    RECURRING_SUBSCRIPTIONS ||--o{ DAILY_RIDE_INSTANCES : generates
+    DAILY_RIDE_INSTANCES ||--o{ BOOKINGS : reserves
+    DAILY_RIDE_INSTANCES ||--o{ TELEMETRY_LOGS : tracks
+    DAILY_RIDE_INSTANCES ||--o{ TRIP_ANOMALIES : raises
+    DAILY_RIDE_INSTANCES {
+        uuid id PK
+        uuid subscription_id FK
+        uuid carpool_group_id FK
+        date service_date
+        varchar status
+        numeric fare_agreed
+    }
+    BOOKINGS {
+        uuid id PK
+        uuid ride_instance_id FK
+        uuid rider_id FK
+        varchar status
+    }
+    TELEMETRY_LOGS {
+        uuid id PK
+        uuid ride_id FK
+        geometry location
+        float speed
+        timestamptz event_time
+        timestamptz received_at
+    }
+    TRIP_ANOMALIES {
+        uuid id PK
+        uuid ride_id FK
+        varchar anomaly_type
+        varchar state
+    }

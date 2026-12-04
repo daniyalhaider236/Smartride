@@ -1,0 +1,431 @@
+{
+  "paragraphs": 143,
+  "tables": 3,
+  "inline_shapes": 2,
+  "sections": [
+    {
+      "page_width": 7560945,
+      "page_height": 10692765,
+      "top_margin": 914400,
+      "bottom_margin": 914400,
+      "left_margin": 914400,
+      "right_margin": 914400,
+      "orientation": "PORTRAIT (0)",
+      "start_type": "NEW_PAGE (2)"
+    }
+  ],
+  "styles": [
+    {
+      "name": "Normal",
+      "type": "PARAGRAPH (1)"
+    },
+    {
+      "name": "Heading 1",
+      "type": "PARAGRAPH (1)"
+    },
+    {
+      "name": "Heading 2",
+      "type": "PARAGRAPH (1)"
+    },
+    {
+      "name": "Heading 3",
+      "type": "PARAGRAPH (1)"
+    },
+    {
+      "name": "Heading 4",
+      "type": "PARAGRAPH (1)"
+    },
+    {
+      "name": "Heading 5",
+      "type": "PARAGRAPH (1)"
+    },
+    {
+      "name": "Heading 6",
+      "type": "PARAGRAPH (1)"
+    },
+    {
+      "name": "Heading 7",
+      "type": "PARAGRAPH (1)"
+    },
+    {
+      "name": "Heading 8",
+      "type": "PARAGRAPH (1)"
+    },
+    {
+      "name": "Heading 9",
+      "type": "PARAGRAPH (1)"
+    },
+    {
+      "name": "Default Paragraph Font",
+      "type": "CHARACTER (2)"
+    },
+    {
+      "name": "Normal Table",
+      "type": "TABLE (3)"
+    },
+    {
+      "name": "No List",
+      "type": "LIST (4)"
+    },
+    {
+      "name": "Author",
+      "type": "PARAGRAPH (1)"
+    },
+    {
+      "name": "Title",
+      "type": "PARAGRAPH (1)"
+    },
+    {
+      "name": "Subtitle",
+      "type": "PARAGRAPH (1)"
+    },
+    {
+      "name": "Salutation",
+      "type": "PARAGRAPH (1)"
+    },
+    {
+      "name": "Header",
+      "type": "PARAGRAPH (1)"
+    },
+    {
+      "name": "Footer",
+      "type": "PARAGRAPH (1)"
+    },
+    {
+      "name": "page number",
+      "type": "CHARACTER (2)"
+    },
+    {
+      "name": "toc 1",
+      "type": "PARAGRAPH (1)"
+    },
+    {
+      "name": "toc 2",
+      "type": "PARAGRAPH (1)"
+    },
+    {
+      "name": "toc 3",
+      "type": "PARAGRAPH (1)"
+    },
+    {
+      "name": "toc 4",
+      "type": "PARAGRAPH (1)"
+    },
+    {
+      "name": "toc 5",
+      "type": "PARAGRAPH (1)"
+    },
+    {
+      "name": "toc 6",
+      "type": "PARAGRAPH (1)"
+    },
+    {
+      "name": "toc 7",
+      "type": "PARAGRAPH (1)"
+    },
+    {
+      "name": "toc 8",
+      "type": "PARAGRAPH (1)"
+    },
+    {
+      "name": "toc 9",
+      "type": "PARAGRAPH (1)"
+    },
+    {
+      "name": "Hyperlink",
+      "type": "CHARACTER (2)"
+    },
+    {
+      "name": "Abstract Heading",
+      "type": "PARAGRAPH (1)"
+    },
+    {
+      "name": "Bullet",
+      "type": "PARAGRAPH (1)"
+    },
+    {
+      "name": "figure",
+      "type": "PARAGRAPH (1)"
+    },
+    {
+      "name": "Code",
+      "type": "PARAGRAPH (1)"
+    },
+    {
+      "name": "Numbered",
+      "type": "PARAGRAPH (1)"
+    },
+    {
+      "name": "Block Text",
+      "type": "PARAGRAPH (1)"
+    },
+    {
+      "name": "Dept",
+      "type": "PARAGRAPH (1)"
+    },
+    {
+      "name": "Heading 1 Char",
+      "type": "CHARACTER (2)"
+    },
+    {
+      "name": "Balloon Text",
+      "type": "PARAGRAPH (1)"
+    },
+    {
+      "name": "Balloon Text Char",
+      "type": "CHARACTER (2)"
+    },
+    {
+      "name": "Body Text Indent",
+      "type": "PARAGRAPH (1)"
+    },
+    {
+      "name": "Body Text Indent Char",
+      "type": "CHARACTER (2)"
+    },
+    {
+      "name": "Body Text Indent 2",
+      "type": "PARAGRAPH (1)"
+    },
+    {
+      "name": "Body Text Indent 2 Char",
+      "type": "CHARACTER (2)"
+    },
+    {
+      "name": "Body Text Indent 3",
+      "type": "PARAGRAPH (1)"
+    },
+    {
+      "name": "Body Text Indent 3 Char",
+      "type": "CHARACTER (2)"
+    },
+    {
+      "name": "List Paragraph",
+      "type": "PARAGRAPH (1)"
+    },
+    {
+      "name": "Normal (Web)",
+      "type": "PARAGRAPH (1)"
+    },
+    {
+      "name": "Table Grid",
+      "type": "TABLE (3)"
+    },
+    {
+      "name": "apple-converted-space",
+      "type": "CHARACTER (2)"
+    },
+    {
+      "name": "il",
+      "type": "CHARACTER (2)"
+    },
+    {
+      "name": "Footer Char",
+      "type": "CHARACTER (2)"
+    },
+    {
+      "name": "Body Text",
+      "type": "PARAGRAPH (1)"
+    },
+    {
+      "name": "Body Text Char",
+      "type": "CHARACTER (2)"
+    },
+    {
+      "name": "figure caption",
+      "type": "PARAGRAPH (1)"
+    },
+    {
+      "name": "table col head",
+      "type": "PARAGRAPH (1)"
+    },
+    {
+      "name": "table col subhead",
+      "type": "PARAGRAPH (1)"
+    },
+    {
+      "name": "table copy",
+      "type": "PARAGRAPH (1)"
+    },
+    {
+      "name": "table footnote",
+      "type": "PARAGRAPH (1)"
+    },
+    {
+      "name": "table head",
+      "type": "PARAGRAPH (1)"
+    },
+    {
+      "name": "Caption",
+      "type": "PARAGRAPH (1)"
+    },
+    {
+      "name": "Strong",
+      "type": "CHARACTER (2)"
+    },
+    {
+      "name": "Unresolved Mention1",
+      "type": "CHARACTER (2)"
+    },
+    {
+      "name": "Bibliography",
+      "type": "PARAGRAPH (1)"
+    },
+    {
+      "name": "whitespace-normal",
+      "type": "CHARACTER (2)"
+    },
+    {
+      "name": "citation-510",
+      "type": "CHARACTER (2)"
+    },
+    {
+      "name": "citation-509",
+      "type": "CHARACTER (2)"
+    },
+    {
+      "name": "citation-508",
+      "type": "CHARACTER (2)"
+    },
+    {
+      "name": "citation-507",
+      "type": "CHARACTER (2)"
+    },
+    {
+      "name": "citation-506",
+      "type": "CHARACTER (2)"
+    },
+    {
+      "name": "citation-505",
+      "type": "CHARACTER (2)"
+    },
+    {
+      "name": "citation-582",
+      "type": "CHARACTER (2)"
+    },
+    {
+      "name": "citation-572",
+      "type": "CHARACTER (2)"
+    },
+    {
+      "name": "citation-687",
+      "type": "CHARACTER (2)"
+    },
+    {
+      "name": "citation-686",
+      "type": "CHARACTER (2)"
+    },
+    {
+      "name": "citation-684",
+      "type": "CHARACTER (2)"
+    },
+    {
+      "name": "citation-683",
+      "type": "CHARACTER (2)"
+    },
+    {
+      "name": "citation-682",
+      "type": "CHARACTER (2)"
+    },
+    {
+      "name": "citation-681",
+      "type": "CHARACTER (2)"
+    },
+    {
+      "name": "citation-680",
+      "type": "CHARACTER (2)"
+    },
+    {
+      "name": "citation-678",
+      "type": "CHARACTER (2)"
+    },
+    {
+      "name": "Emphasis",
+      "type": "CHARACTER (2)"
+    },
+    {
+      "name": "citation-659",
+      "type": "CHARACTER (2)"
+    },
+    {
+      "name": "citation-658",
+      "type": "CHARACTER (2)"
+    },
+    {
+      "name": "citation-657",
+      "type": "CHARACTER (2)"
+    },
+    {
+      "name": "citation-656",
+      "type": "CHARACTER (2)"
+    },
+    {
+      "name": "citation-655",
+      "type": "CHARACTER (2)"
+    },
+    {
+      "name": "citation-654",
+      "type": "CHARACTER (2)"
+    },
+    {
+      "name": "citation-653",
+      "type": "CHARACTER (2)"
+    },
+    {
+      "name": "citation-652",
+      "type": "CHARACTER (2)"
+    },
+    {
+      "name": "citation-651",
+      "type": "CHARACTER (2)"
+    },
+    {
+      "name": "citation-650",
+      "type": "CHARACTER (2)"
+    },
+    {
+      "name": "cursor-pointer",
+      "type": "CHARACTER (2)"
+    },
+    {
+      "name": "rounded-sm",
+      "type": "CHARACTER (2)"
+    }
+  ],
+  "package_parts": [
+    "[Content_Types].xml",
+    "_rels/.rels",
+    "word/_rels/document.xml.rels",
+    "word/document.xml",
+    "word/footnotes.xml",
+    "word/endnotes.xml",
+    "word/footer1.xml",
+    "word/media/image4.png",
+    "word/media/image2.png",
+    "word/media/image5.png",
+    "word/media/image3.png",
+    "word/media/image6.png",
+    "word/media/image7.png",
+    "word/theme/theme1.xml",
+    "word/media/image1.jpeg",
+    "word/attachedToolbars.bin",
+    "word/_rels/customizations.xml.rels",
+    "word/customizations.xml",
+    "word/settings.xml",
+    "customXml/_rels/item1.xml.rels",
+    "customXml/itemProps1.xml",
+    "word/numbering.xml",
+    "customXml/item1.xml",
+    "docProps/custom.xml",
+    "docProps/app.xml",
+    "docProps/core.xml",
+    "word/styles.xml",
+    "word/fontTable.xml",
+    "word/webSettings.xml"
+  ],
+  "headers_footnotes": {
+    "word/footnotes.xml": "",
+    "word/endnotes.xml": "",
+    "word/footer1.xml": "11 of 15"
+  }
+}

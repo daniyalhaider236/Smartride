@@ -1,0 +1,11 @@
+%%{init: {'flowchart': {'wrappingWidth': 420}}}%%
+flowchart TD
+    S([Start: trip begins]) --> A["Driver foreground service streams GPS every 3 s while moving"]
+    A --> B["Adaptive throttle: 10 s stationary or on 15 degree heading change"]
+    B --> C["Backend writes GEOADD live cursor and fans out over WebSocket"]
+    C --> D["Rider app renders live map, vehicle marker and probabilistic ETA"]
+    D --> E["Guardian opens live share link in any mobile browser"]
+    C --> E
+    D --> F["5-minute grace countdown displayed at the pickup point"]
+    F --> E1([End: trip tracked live])
+    E --> E1

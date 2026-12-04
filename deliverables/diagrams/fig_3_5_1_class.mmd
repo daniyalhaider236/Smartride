@@ -1,0 +1,35 @@
+classDiagram
+    direction LR
+    class User {
+        +UUID id
+        +string role
+        +string phone
+        +string gender
+        +bool is_verified
+        +float punctuality_score
+    }
+    class DriverProfile {
+        +UUID user_id
+        +string license_no
+        +int capacity
+        +Point current_location
+        +string verification_status
+    }
+    class RecurringSubscription {
+        +UUID id
+        +UUID rider_id
+        +int days_mask
+        +Geometry pickup_geom
+        +bool women_only
+        +string status
+    }
+    class CarpoolGroup {
+        +UUID id
+        +UUID driver_id
+        +int available_seats
+        +string gender_filter
+        +LineString route_polyline
+    }
+    User <|-- DriverProfile : extends
+    User "1" --> "*" RecurringSubscription : owns
+    DriverProfile "1" --> "*" CarpoolGroup : drives

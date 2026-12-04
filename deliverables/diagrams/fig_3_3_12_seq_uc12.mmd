@@ -1,0 +1,18 @@
+sequenceDiagram
+    actor R as Rider
+    participant M as Flutter App
+    participant B as FastAPI Backend
+    participant DB as PostgreSQL
+    participant W as Dispatcher Console
+    participant F as FCM/SMS
+    R->>M: Hold SOS 3 s (haptic ramp)
+    par Vector 1 server-side
+        M->>B: POST /api/v1/safety/sos
+        B->>DB: INSERT sos_alerts (persist first)
+        DB-->>B: Committed
+        B->>W: Broadcast SOS (audio beacon, map focus)
+        B->>F: SMS + push to emergency contacts with live URL
+    and Vector 2 device-side
+        M->>M: Launch native SMS intent with tracking link
+        M-->>R: 1-tap Police 15 dial prompt
+    end

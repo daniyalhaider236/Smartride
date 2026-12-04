@@ -1,0 +1,42 @@
+erDiagram
+    DAILY_RIDE_INSTANCES ||--o| BIDDING_SESSIONS : negotiates
+    DAILY_RIDE_INSTANCES ||--o{ RATINGS : collects
+    DAILY_RIDE_INSTANCES ||--o{ WALLET_LEDGER : settles
+    USERS ||--o{ SENSITIVE_ACCESS_LOG : audited
+    WORKER ||--o{ JOB_RUNS : logs
+    BIDDING_SESSIONS {
+        uuid id PK
+        uuid ride_id FK
+        numeric rider_offer
+        numeric driver_counter
+        varchar status
+    }
+    RATINGS {
+        uuid id PK
+        uuid ride_id FK
+        uuid rater_id FK
+        int stars
+        text tags
+    }
+    WALLET_LEDGER {
+        uuid id PK
+        uuid ride_id FK
+        numeric amount
+        varchar entry_type
+        date settlement_week
+    }
+    SENSITIVE_ACCESS_LOG {
+        uuid id PK
+        uuid actor_id FK
+        uuid target_user_id FK
+        varchar resource_type
+        varchar access_reason
+        timestamptz accessed_at
+    }
+    JOB_RUNS {
+        uuid id PK
+        varchar job_name
+        varchar severity
+        timestamptz ran_at
+        text traceback
+    }

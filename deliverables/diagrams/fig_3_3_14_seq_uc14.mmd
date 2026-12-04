@@ -1,0 +1,15 @@
+sequenceDiagram
+    actor R as Rider
+    actor D as Driver
+    participant M as Flutter App
+    participant B as FastAPI Backend
+    participant DB as PostgreSQL
+    participant W as Worker (nightly)
+    R->>M: 5-star rating + tags
+    D->>M: Rider punctuality rating
+    M->>B: POST /api/v1/ratings
+    B->>DB: INSERT ratings linked to ride instance
+    W->>DB: Nightly batch: load trip logs and ratings
+    W->>W: Recompute S = alpha*heuristic + (1-alpha)*ML
+    W->>DB: Write updated scores to cache
+    Note over W: alpha = max(0.2, 1 - N_trips/30) per AIDR-0002

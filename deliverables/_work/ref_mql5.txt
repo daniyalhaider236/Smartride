@@ -1,0 +1,1135 @@
+[P:] Smart Trade AI : Intelligent Automated Trading Platform for Strategy Development, Back Testing and Execution
+[P:] Final Year Project – Report 1
+[P:] Session 2023-2027
+[P:] 
+[P:] Department of Computer Science
+[P:] COMSATS University Islamabad (CUI), Lahore Campus
+[P:] 
+[P:] ABSTRACTThe SmartTradeAI is a web platform that helps non-technical retail traders to convert their trading intuition into mql5 coded strategies through natural language instruction. As strategies requires extensive knowledge in domain specific language (mql5), familiarity with language environment and architecture, and significant time investment to learn all of that creates technical barriers for retail traders and non-technical traders.
+[P:] Based on above considerations we have built a system that provides end-to-end automated pipeline that transforms user-defined trading constraints and intuition into product-ready mql5 strategies. The system uses large language Models to generate MQL5 code from natural language inputs, employs containerized compilation environments using Docker and wine to ensure cross-platform compatibility, and it also provides  detailed and comprehensive backtesting capabilities on past historical market data to validate strategy performance before deployment.
+[P:] The system’s architecture is implemented as a microservices-based design with various components that includes task management, code generation, code compilation, backtesting, and result presentation. The platform supports multiple concurrent users, to generate their complex trading strategies that are consisted of complex technical indicators and risk management rules, and provides detailed performance analytics including profit factor, drawdown, win rate, and Sharpe ratio 
+[P:] Expected outcomes include significantly reduced development time from weeks to minutes, elimination of programming knowledge requirements for strategy implementation, automated validation through backtesting before live deployment, and standardized best practices in trading bot development. The system aims to make algorithmic trading accessible to a broader audience while maintaining professional-grade code quality and robust error handling.
+[P:] Our system will make that it will reduced development time from weeks to minutes, elimination of domain-specific languages (MQL5) familiarity for strategy implementation, automated validation through backtesting before live deployment. Our system aims to make algorithimic trading accessible to a broader audience while maintianing professional-grade  code quality and robust error handling.
+[P:] 
+[P:Heading1] List of Figures
+[P:TableofFigures] Figure 1 System Diagram (Activity Diagram)40
+[P:TableofFigures] Figure 2  Activity Diagram 0141
+[P:TableofFigures] Figure 3  Activity Diagram 0241
+[P:TableofFigures] Figure 4  Activity Diagram 0342
+[P:TableofFigures] Figure 5 Activity Diagram 0443
+[P:TableofFigures] Figure 6  Activity Diagram 0544
+[P:TableofFigures] Figure 7  Activity Diagram 0645
+[P:TableofFigures] Figure 8 Activity Diagram 0746
+[P:TableofFigures] Figure 9 Activity Diagram 0847
+[P:TableofFigures] Figure 10 Activity Diagram 0948
+[P:TableofFigures] Figure 11 Activity Diagram 1049
+[P:TableofFigures] Figure 12 Activity Diagram 1150
+[P:TableofFigures] Figure 13 Activity Diagram 1251
+[P:TableofFigures] Figure 14 Activity Diagram 1352
+[P:TableofFigures] Figure 15 Activity Diagram 1453
+[P:TableofFigures] Figure 16 Activity Diagram 1554
+[P:TableofFigures] Figure 17 Sequence Diagram 0155
+[P:TableofFigures] Figure 18 Sequence Diagram 0257
+[P:TableofFigures] Figure 19 Sequence Diagram 0357
+[P:TableofFigures] Figure 20 Sequence Diagram 0458
+[P:TableofFigures] Figure 21 Sequence Diagram 0559
+[P:TableofFigures] Figure 22 Sequence Diagram 0660
+[P:TableofFigures] Figure 23 Sequence Diagram 0761
+[P:TableofFigures] Figure 24 Sequence Diagram 0862
+[P:TableofFigures] Figure 25 Sequence Diagram 0963
+[P:TableofFigures] Figure 26 Sequence Diagram 1064
+[P:TableofFigures] Figure 27 Sequence Diagram 1165
+[P:TableofFigures] Figure 28 Sequence Diagram 1266
+[P:TableofFigures] Figure 29 Sequence Diagram 1367
+[P:TableofFigures] Figure 30 Sequence Diagram 1468
+[P:TableofFigures] Figure 31 Sequence Diagram 1569
+[P:TableofFigures] Figure 32 System Architecture Diagram71
+[P:TableofFigures] Figure 33 Class Diagram71
+[P:TableofFigures] Figure 34 Figure 5.1 Work Breakdown Structure86
+[P:TableofFigures] Figure 35 5.2 Gantt Chart87
+[P:] 
+[P:Heading1] List of Tables
+[P:TableofFigures] Table 1 Requirement Traceability Matrix21
+[P:TableofFigures] Table 2 UC Description 0122
+[P:TableofFigures] Table 3 UC Description 0224
+[P:TableofFigures] Table 4 UC Description 0325
+[P:TableofFigures] Table 5 UC Description 0426
+[P:TableofFigures] Table 6 UC Description 0527
+[P:TableofFigures] Table 7 UC Description 0629
+[P:TableofFigures] Table 8 UC Description 0730
+[P:TableofFigures] Table 9 UC Description 0832
+[P:TableofFigures] Table 10 UC Description 0935
+[P:TableofFigures] Table 11 UC Description 1036
+[P:TableofFigures] Table 12 UC Description 1138
+[P:TableofFigures] Table 13 UC Description 1239
+[P:TableofFigures] Table 14  TC 01 Validate Natural Language Strategy Input73
+[P:TableofFigures] Table 15 TC 02 Queue Strategy Task in Redis73
+[P:TableofFigures] Table 16 TC 03 Generate MQL5 Code74
+[P:TableofFigures] Table 17 TC 04 Recover Unsafe Strategy75
+[P:TableofFigures] Table 18 TC 05 Compile MQL5 Script77
+[P:TableofFigures] Table 19 TC 06 Iterative Auto-Correction Loop78
+[P:TableofFigures] Table 20 TC 07 Run Backtest on Historical Data78
+[P:TableofFigures] Table 21 TC 08 Extract Performance Metrics79
+[P:TableofFigures] Table 22 TC 09 Evaluate Strategy Profitability80
+[P:TableofFigures] Table 23 TC 10 Enhance Logic for Poor Strategies81
+[P:TableofFigures] Table 24 TC 11 Store Final .ex5 Binary82
+[P:TableofFigures] Table 25 TC 12 Render Strategy Visualization Charts83
+[P:TableofFigures] Table 26 TC 13 JSON parameters extraction84
+[P:TableofFigures] Table 27 TC 14 Validate Extracted Trading Parameters85
+[P:] 
+[P:Heading1] Chapter 1. Introduction
+[P:Heading2] 1.1 Introduction
+[P:] 
+[P:] During these last years, the continuous expanding nature of the virtual assets (stocks) has attracted hundreds of thousands of traders to this market. But due to fast paced conditions of markets nowadays doing work manually cannot guarantee your success rather it increases your effort and wastes your time. So, now in order to deal with this situation there are automation tools which have come in the market which are able to respond quickly to changes or fluctuations in prices leaving the inability of human beings to make delayed decisions due to emotional weaknesses. So, AI automation has revolutionized the way people are trading these days.
+[P:] As we discussed above, market prices are fluctuating every time whether it is day or night. So, it is impossible for any single person no matter how much expert he/she is, cannot keep up with the market trends. That makes with manual trading it is easy to miss opportunities or lose money on errors. In order to be ahead of the pack, traders must have the automation software to assist them in making smarter decisions and react quicker without having to do it all manually every time.
+[P:BodyText] This movement towards the automation has changed a lot of things. Like how people used to trade and how they used to formulate strategies and then execute it by themselves. As people who are connected to this trading business know that most of the profits from trading are earned through indicators. Yet it is very hard to make good and stable trading bots because it requires a lot of effort and cost. Effort in a sense that first a trader who has new strategy, first he has to find a good developer with good knowledge of math and business and on his own field which is obviously good grip on software development. And cost in a sense that it is a very expensive work as we want to build a stable trading strategies which requires extensive back testing.
+[P:Heading2] 1.2 Problem Statement
+[P:] Retail traders often have trading intuitions and strategies in mind, but face a “syntax cliff” when translating those ideas into precise, executable rules. Existing platforms typically require users to express logic through code, rigid rule-builders, or fragile middleware integrations. As a result, strategies are frequently incomplete, inconsistent, or incorrectly implemented, which creates a trust deficit and increases the risk of user harm. In addition, many trading automation workflows do not provide sufficient transparency and traceability (e.g., clear explanation of interpreted rules, validation evidence, and audit logs). This makes it difficult for users and academic evaluators to verify that the implemented strategy behavior matches the intended strategy description. Therefore, there is a need for a system that can translate natural language trading intention into structured and verifiable trading logic, enforce safety constraints, and provide evaluation artifacts such as backtesting reports and traceable logs, while remaining feasible within the academic FYP timeline and resource constraints1.3 Proposed Solution
+[P:] Basically, our projects present a fast and robust trading platform which is automated in such a way it is very convenient and friendly to use for a new user and this can streamline the whole process to address the issue discussed in problem statement. The best part about our solution is that our platform for someone who has no prior experience in programming has no need to worry at all. Because at our system, they can seamlessly make their strategies and use them in Pine Scripts or MQL4/5 code. We will provide traders with guidelines for how to manage risks and how to optimize the parameters in such a way that it brings a better outcome and then they can easily back test their theories using historical data. Now our main concern is to enable traders to focus mainly on strategy development rather than getting involved in technical complexity.
+[P:Heading2] 1.4 Main Objectives
+[P:ListBullet] The project aims to achieve the following key objectives:
+[P:ListBullet] Develop an intuitive web interface allowing users to specify trading strategies in natural language
+[P:ListBullet] Implement LLM integration for accurate MQL5 code generation from textual descriptions
+[P:ListBullet] Create containerized compilation environment ensuring cross-platform compatibility
+[P:ListBullet] Establish automated error correction pipeline with iterative LLM refinement
+[P:ListBullet] Integrate comprehensive backtesting framework with historical market data
+[P:ListBullet] Generate detailed performance reports with actionable trading metrics
+[P:ListBullet] Implement asynchronous task processing for scalable multi-user support
+[P:ListBullet] Provide webhook notifications and real-time status updates throughout the generation process
+[P:Heading2] 1.5 Assumptions & Constraints
+[P:Heading3] 1.5.1 Assumptions
+[P:ListBullet] Users possess basic understanding of trading concepts and terminology
+[P:ListBullet] Historical market data is available and sufficient for meaningful backtesting
+[P:ListBullet] LLM API maintains consistent availability and response quality
+[P:ListBullet] Docker containers have adequate system resources for compilation and testing
+[P:ListBullet] Users have access to MetaTrader platform for deploying generated EAs
+[P:Heading3] 1.5.2 Constraints
+[P:ListBullet] Project timeline limited to 12 months for development and testing
+[P:ListBullet] Initial version supports MQL5 only, not MQL4 compatibility
+[P:ListBullet] Backtesting limited to provided historical data, may not reflect future market conditions
+[P:ListBullet] LLM token limits may restrict complexity of generated code
+[P:ListBullet] System does not provide financial advice or guarantee trading profitability
+[P:Heading1] Chapter 2. Requirement Analysis
+[P:Heading2] 2.1 Literature Review
+[P:] The merging of AI and trading has been seen in research and development activity in recent years. Research projects has been booming as it evident from numbers that research projects growth from about 51B$ in 2024 to -$150 by 2033. That number shows that automated trading has been become mainstream among retail traders. However, there exist a large skill gap that most casual traders lack the coding ability to build bots. 
+[P:] Platforms like Metrader and trading view rely on propertiery scripting, so users have to hunt pre-made scripts or hire programmers. Hiring programmers also a nasty work as it poses to various challenges like accurately communicating trading strategy requirements to programmers, development time that can be days to weeks, development costs thousands of dollars. These challenges in properitary platforms has started the boom new tools like in various categories  ranges from No-Code Bot builders, Broker native automation tools, AI assisted generators. 
+[P:] No-code bot builders and similar algorithmic strategy builders offer visual programming interfaces where users configure strategies through drag-and-drop components. They eliminate need to write to code, making the strategy creation more accessible and  reduce programming requirements but still demand understanding of technical concepts like indicators, order types, and position management.
+[P:] AI assisted strategy generators like GitHub Copilot and similar code completion tools have demonstrated the viability of LLM-powered code generation. However, these assistants require users to write prompts in programming syntax and lack domain-specific knowledge of trading strategies.
+[P:]  Based on various gaps in current solutions we have proposed novel pipeline that will address some of the gaps in current solutions. By combining natural language processing for specification, LLM-powered code generation with iterative refinement and validation, containerized platform compilation error, integrated backtesting and strategy optimization, platform provides the end-to-end workflow that democratizes the algorithimic trading.
+[P:Heading2] 
+[P:Heading2] 2.2 Stakeholders List
+[P:ListBullet] Retail Traders: Primary end users seeking to automate trading strategies
+[P:ListBullet] Trading Educators: Instructors teaching algorithmic trading concepts
+[P:ListBullet] Quantitative Analysts: Professional traders prototyping new strategies
+[P:ListBullet] Brokerage Firms: Potential partners for platform integration
+[P:ListBullet] Development Team: Engineers building and maintaining the platform
+[P:ListBullet] Project Supervisors: Academic advisors guiding project development
+[P:ListBullet] University Administration: Institutional stakeholders in project success
+[P:Heading1] 
+[P:Heading2] 2.3 Requirement Elicitation 
+[P:Heading3] 2.3.1 Functional Requirements 
+[P:Heading3] FR01-Strategy Input
+[TABLE]
+  | Req. No. | Functional Requirements
+  | FR01-01 | The system shall provide text input interface for natural language trading constraints
+  | FR01-02 | The system shall validate input for completeness and clarity before processing
+  | FR01-03 | The system shall provide example templates for common trading strategies
+[/TABLE]
+[P:] 
+[P:Heading3] FR02-Task Management
+[TABLE]
+  | Req. No. | Functional Requirements
+  | FR02-01 | The system shall queue tasks in Redis with unique identifiers
+  | FR02-02 | The system shall provide real-time status updates for queued tasks
+  | FR02-03 | The system shall maintain task history for user reference
+[/TABLE]
+[P:] 
+[P:Heading3] FR03-Intent Classification
+[TABLE]
+  | Req. No. | Functional Requirements
+  | FR03-01 | The system shall extract structured trading parameters (symbol, buy price, sell price) from natural language input using LLM
+  | FR03-02 | The system shall construct a strict System Prompt constraining LLM output to JSON-only format
+  | FR03-03 | The system shall map asset names to standard trading symbols (e.g., Gold to XAUUSD)
+  | FR03-04 | The system shall retry intent extraction with reinforced prompts upon invalid JSON response (max 3 attempts)
+[/TABLE]
+[P:] 
+[P:] 
+[P:Heading3] FR05-Strategy Safety Recovery Interface
+[TABLE]
+  | Req. No. | Functional Requirements
+  | FR05-01 | The system shall display a 'Make Strategy Safe' button in validation error responses
+  | FR05-02 | The system shall navigate the user to a dedicated parameter adjustment page upon clicking the safety button
+  | FR05-03 | The system shall pre-populate user-provided parameter values from the original parsed JSON on the adjustment page
+  | FR05-04 | The system shall initialize missing or unsafe parameters with their maximum safe default values
+  | FR05-05 | The system shall provide increment and decrement controls for each adjustable parameter
+  | FR05-06 | The system shall provide a 'See Detail' toggle for each parameter displaying a brief explanation of the parameter's effect on strategy safety
+  | FR05-07 | The system shall re-submit the corrected parameters to the main validation pipeline upon user confirmation
+[/TABLE]
+[P:] 
+[P:] 
+[P:Heading3] FR04 - Parameter Validation Engine
+[TABLE]
+  | Req. No. | Functional Requirements
+  | FR04-01 | The system shall verify that sell_price is greater than buy_price
+  | FR04-02 | The system shall verify all numeric trading values are positive
+  | FR04-03 | The system shall verify the trading symbol exists in the supported instruments list
+  | FR04-04 | The system shall return descriptive error messages identifying the specific failed validation check
+[/TABLE]
+[P:] 
+[P:Heading3] FR05 - Structured Prompt Builder
+[TABLE]
+  | Req. No. | Functional Requirements
+  | FR05-01 | The system shall load and populate prompt templates with validated trading parameters
+  | FR05-02 | The system shall append mandatory risk management rules (StopLoss, TakeProfit) to the prompt
+  | FR05-03 | The system shall append required MQL5 function signatures (OnTick, OnInit, OnDeinit) to the prompt
+  | FR05-04 | The system shall assemble a complete developer-grade prompt for LLM code generation
+[/TABLE]
+[P:] 
+[P:Heading3] FR06 - Strategy Generation Agent
+[TABLE]
+  | Req. No. | Functional Requirements
+  | FR06-01 | The system shall generate MQL5 code from natural language using LLM API
+  | FR06-02 | The system shall enforce predefined structure in generated code
+  | FR06-03 | The system shall store generated code with versioning
+[/TABLE]
+[P:] 
+[P:Heading3] FR07 - Code Quality Inspector
+[TABLE]
+  | Req. No. | Functional Requirements
+  | FR07-01 | The system shall scan generated MQL5 code for mandatory void OnTick() function
+  | FR07-02 | The system shall scan generated code for StopLoss logic implementation
+  | FR07-03 | The system shall scan generated code for MagicNumber definition
+  | FR07-04 | The system shall trigger a self-healing loop sending corrective prompts to LLM when checks fail (max 3 retries)
+[/TABLE]
+[P:] 
+[P:Heading3] FR08 - Compilation & Error Correction Agent
+[TABLE]
+  | Req. No. | Functional Requirements
+  | FR08-01 | The system shall compile generated MQL5 scripts
+  | FR08-02 | The system shall capture compilation errors and logs
+  | FR08-03 | The system shall iteratively fix errors using LLM until successful compilation or limit reached
+[/TABLE]
+[P:] 
+[P:Heading3] FR09 - Backtesting Agent
+[TABLE]
+  | Req. No. | Functional Requirements
+  | FR09-01 | The system shall execute compiled scripts on historical data
+  | FR09-02 | The system shall support configurable time ranges for backtesting
+  | FR09-03 | The system shall run backtesting in a containerized environment
+[/TABLE]
+[P:] 
+[P:Heading3] FR10 - Performance Metrics Extraction
+[TABLE]
+  | Req. No. | Functional Requirements
+  | FR10-01 | The system shall extract profit, win rate, drawdown, and total trades
+  | FR10-02 | The system shall calculate risk-reward ratio
+[/TABLE]
+[P:] 
+[P:Heading3] FR11 - Strategy Evaluation Agent
+[TABLE]
+  | Req. No. | Functional Requirements
+  | FR11-01 | The system shall analyze backtesting results for profitability and stability
+  | FR11-02 | The system shall classify strategy risk level
+[/TABLE]
+[P:] 
+[P:Heading3] FR12 - Strategy Improvement Agent
+[TABLE]
+  | Req. No. | Functional Requirements
+  | FR12-01 | The system shall refine strategies based on evaluation results using LLM
+  | FR12-02 | The system shall regenerate improved strategies iteratively
+[/TABLE]
+[P:] 
+[P:Heading3] FR13 - Iterative Optimization Loop
+[TABLE]
+  | Req. No. | Functional Requirements
+  | FR13-01 | The system shall repeat generation, compilation, testing, and improvement steps
+  | FR13-02 | The system shall terminate loop on acceptable performance or max iterations
+[/TABLE]
+[P:] 
+[P:Heading3] FR14 - Strategy Explanation
+[TABLE]
+  | Req. No. | Functional Requirements
+  | FR14-01 | The system shall provide human-readable explanation of strategy logic
+  | FR14-02 | The system shall highlight risks and assumptions
+[/TABLE]
+[P:] 
+[P:Heading3] FR15 - Result Storage
+[TABLE]
+  | Req. No. | Functional Requirements
+  | FR15-01 | The system shall store compiled .ex5 files
+  | FR15-02 | The system shall store performance metrics and analysis
+[/TABLE]
+[P:] 
+[P:Heading3] FR16 - User Notification
+[TABLE]
+  | Req. No. | Functional Requirements
+  | FR16-01 | The system will notify users on task completion via webhook or UI.
+[/TABLE]
+[P:] 
+[P:Heading3] FR17 - Results Visualization
+[TABLE]
+  | Req. No. | Functional Requirements
+  | FR17-01 | The system shall display performance metrics in dashboard
+  | FR17-02 | The system shall provide graphical visualization (profit curve, drawdown)
+[/TABLE]
+[P:] 
+[P:Heading3] FR18 - User Feedback Loop
+[TABLE]
+  | Req. No. | Functional Requirements
+  | FR18-01 | The user shall accept or request modification of strategy
+  | FR18-02 | The system shall restart process based on user feedback
+[/TABLE]
+[P:] 
+[P:Heading3] FR19 - Risk Management
+[TABLE]
+  | Req. No. | Functional Requirements
+  | FR19-01 | The system shall include stop-loss and take-profit in strategies
+  | FR19-02 | The system shall enforce capital allocation limits
+[/TABLE]
+[P:] 
+[P:Heading3] FR20 - Multi-User Scalability
+[TABLE]
+  | Req. No. | Functional Requirements
+  | FR20-01 | The system shall supports the concurrent users via worker-based architecture.
+[/TABLE]
+[P:] 
+[P:] 
+[P:Heading3] 2.3.2 Non-functional Requirements
+[TABLE]
+  | ID | Requirement Description
+  | NFR001 | The system shall complete code generation within 120 seconds for standard strategies
+  | NFR002 | The system shall compile EAs within 90 seconds including container initialization
+  | NFR003 | The system shall achieve 95% successful compilation rate after error correction
+  | NFR004 | The system shall support at least 10 concurrent users without performance degradation
+  | NFR005 | The system shall maintain 99.5% uptime during business hours
+  | NFR006 | The system shall encrypt all user data and communications using industry standards
+  | NFR007 | The system shall provide responsive UI with page load times under 2 seconds
+  | NFR008 | The system shall support horizontal scaling for increased user load
+  | NFR009 | The system shall maintain audit logs for all critical operations
+  | NFR010 | The system shall comply with data protection regulations (GDPR, CCPA)
+[/TABLE]
+[P:Heading3] 
+[P:Heading3] 
+[P:Heading3] 
+[P:Heading3] 
+[P:Heading3] 
+[P:Heading3] 
+[P:Heading3] 
+[P:Heading3] 
+[P:Heading3] 
+[P:Heading3] 
+[P:Heading3] 2.3.3 Requirements Traceability Matrix
+[P:] 
+[P:Caption] Table 2.3.1 Tracebility Matrix 
+[TABLE]
+  | Req. No. | Functional Requirement | Use Case | ActivityDiagram | SequenceDiagram | Test Case | Status
+  | FR01-01 | Provide text input interface for NL trading constraints | UC01 | AD-UC01 | SD-UC01 | TC-01 | Implemented
+  | FR01-02 | Validate input for completeness and clarity before processing | UC01 | AD-UC01 | SD-UC01 | TC-01 | Implemented
+  | FR01-03 | Provide example templates for common trading strategies | UC01 | AD-UC01 | SD-UC01 | TC-01 | Implemented
+  | FR02-01 | Queue tasks in Redis with unique identifiers | UC05 | AD-UC05 | SD-UC05 | TC-02 | Implemented
+  | FR02-02 | Provide real-time status updates for queued tasks | UC05 | AD-UC05 | SD-UC05 | TC-02 | Implemented
+  | FR02-03 | Maintain task history for user reference | UC05 | AD-UC05 | SD-UC05 | TC-02 | Implemented
+  | FR03-01 | Extract structured trading parameters from NL input using LLM | UC02 | AD-UC02 | SD-UC02 | TC-13 | Implemented
+  | FR03-02 | Construct strict System Prompt constraining LLM output to JSON-only | UC02 | AD-UC02 | SD-UC02 | TC-13 | Implemented
+  | FR03-03 | Map asset names to standard trading symbols (e.g., Gold → XAUUSD) | UC02 | AD-UC02 | SD-UC02 | TC-13 | Implemented
+  | FR03-04 | Retry intent extraction with reinforced prompts upon invalid JSON (max 3) | UC02 | AD-UC02 | SD-UC02 | TC-13 | Implemented
+  | FR04-01 | Verify that sell_price is greater than buy_price | UC03 | AD-UC03 | SD-UC03 | TC-14 | Implemented
+  | FR04-02 | Verify all numeric trading values are positive | UC03 | AD-UC03 | SD-UC03 | TC-14 | Implemented
+  | FR04-03 | Verify trading symbol exists in supported instruments list | UC03 | AD-UC03 | SD-UC03 | TC-14 | Implemented
+  | FR04-04 | Return descriptive error messages for specific failed validation check | UC03 | AD-UC03 | SD-UC03 | TC-14 | Implemented
+  | FR05-01 | Load and populate prompt templates with validated trading parameters | UC04 | AD-UC04 | SD-UC04 | TC-15 | Implemented
+  | FR05-02 | Append mandatory risk management rules (StopLoss, TakeProfit) to prompt | UC04 | AD-UC04 | SD-UC04 | TC-15 | Implemented
+  | FR05-03 | Append required MQL5 function signatures (OnTick, OnInit, OnDeinit) | UC04 | AD-UC04 | SD-UC04 | TC-15 | Implemented
+  | FR05-04 | Assemble complete developer-grade prompt for LLM code generation | UC04 | AD-UC04 | SD-UC04 | TC-15 | Implemented
+  | FR06-01 | Generate MQL5 code from natural language using LLM API | UC06 | AD-UC06 | SD-UC06 | TC-03 | Implemented
+  | FR06-02 | Enforce predefined structure in generated code | UC06 | AD-UC06 | SD-UC06 | TC-03 | Implemented
+  | FR06-03 | Store generated code with versioning | UC06 | AD-UC06 | SD-UC06 | TC-03 | Implemented
+  | FR07-01 | Scan generated MQL5 code for mandatory void OnTick() function | UC07 | AD-UC07 | SD-UC07 | TC-16 | Implemented
+  | FR07-02 | Scan generated code for StopLoss logic implementation | UC07 | AD-UC07 | SD-UC07 | TC-16 | Implemented
+  | FR07-03 | Scan generated code for MagicNumber definition | UC07 | AD-UC07 | SD-UC07 | TC-16 | Implemented
+  | FR07-04 | Trigger self-healing loop with corrective prompts when checks fail (max 3) | UC07 | AD-UC07 | SD-UC07 | TC-16 | Implemented
+  | FR08-01 | Compile generated MQL5 scripts | UC08 | AD-UC08 | SD-UC08 | TC-04 | Implemented
+  | FR08-02 | Capture compilation errors and logs | UC08 | AD-UC08 | SD-UC08 | TC-04 | Implemented
+  | FR08-03 | Iteratively fix errors using LLM until successful compilation or limit | UC08 | AD-UC08 | SD-UC08 | TC-05 | Implemented
+  | FR09-01 | Execute compiled scripts on historical data | UC09 | AD-UC09 | SD-UC09 | TC-06 | Implemented
+  | FR09-02 | Support configurable time ranges for backtesting | UC09 | AD-UC09 | SD-UC09 | TC-06 | Implemented
+  | FR09-03 | Run backtesting in a containerized environment | UC09 | AD-UC09 | SD-UC09 | TC-06 | Implemented
+  | FR10-01 | Extract profit, win rate, drawdown, and total trades | UC09 | AD-UC09 | SD-UC09 | TC-07 | Implemented
+  | FR10-02 | Calculate risk-reward ratio | UC09 | AD-UC09 | SD-UC09 | TC-07 | Implemented
+  | FR11-01 | Analyze backtesting results for profitability and stability | UC10 | AD-UC10 | SD-UC10 | TC-08 | Implemented
+  | FR11-02 | Classify strategy risk level | UC10 | AD-UC10 | SD-UC10 | TC-08 | Implemented
+  | FR12-01 | Refine strategies based on evaluation results using LLM | UC10 | AD-UC10 | SD-UC10 | TC-09 | Implemented
+  | FR12-02 | Regenerate improved strategies iteratively | UC10 | AD-UC10 | SD-UC10 | TC-09 | Implemented
+  | FR13-01 | Repeat generation, compilation, testing, and improvement steps | UC10 | AD-UC10 | SD-UC10 | TC-09 | Implemented
+  | FR13-02 | Terminate loop on acceptable performance or max iterations | UC10 | AD-UC10 | SD-UC10 | TC-09 | Implemented
+  | FR14-01 | Provide human-readable explanation of strategy logic | UC11 | AD-UC11 | SD-UC11 | TC-10 | Implemented
+  | FR14-02 | Highlight risks and assumptions | UC11 | AD-UC11 | SD-UC11 | TC-10 | Implemented
+  | FR15-01 | Store compiled .ex5 files | UC11 | AD-UC11 | SD-UC11 | TC-10 | Implemented
+  | FR15-02 | Store performance metrics and analysis | UC11 | AD-UC11 | SD-UC11 | TC-10 | Implemented
+  | FR16-01 | Notify users upon task completion via webhook or UI | UC11 | AD-UC11 | SD-UC11 | TC-11 | Implemented
+  | FR17-01 | Display performance metrics in dashboard | UC11 | AD-UC11 | SD-UC11 | TC-12 | Implemented
+  | FR17-02 | Provide graphical visualization (profit curve, drawdown) | UC11 | AD-UC11 | SD-UC11 | TC-12 | Implemented
+  | FR18-01 | User shall accept or request modification of strategy | UC12 | AD-UC12 | SD-UC12 | TC-12 | Implemented
+  | FR18-02 | System shall restart process based on user feedback | UC12 | AD-UC12 | SD-UC12 | TC-12 | Implemented
+  | FR19-01 | Include stop-loss and take-profit in strategies | UC06 | AD-UC06 | SD-UC06 | TC-03 | Implemented
+  | FR19-02 | Enforce capital allocation limits | UC06 | AD-UC06 | SD-UC06 | TC-03 | Implemented
+  | FR20-01 | Support concurrent users via worker-based architecture | UC05 | AD-UC05 | SD-UC05 | TC-02 | Implemented
+[/TABLE]
+[P:Caption] 
+[P:Heading2] 
+[P:Heading2] 
+[P:Heading2] 
+[P:Heading2] 
+[P:Heading2] 
+[P:Heading2] 
+[P:Heading2] 2.4 Use Case Description 
+[P:Heading3] 2.4.1 Submit Trading Strategy
+[P:] 
+[P:Caption] Table 2.4.1 Submit Trading Strategy  
+[TABLE]
+  | Use Case ID | 1
+  | Use Case Name | Submit Trading Strategy
+  | Actors | User, Validation System
+  | Summary/Description | User submit a trading strategy specification in natural through the chat interface on frontend. System validates input for containing sufficient details (like entry, exit , trading pairs) before processing to next stage.
+  | Precondition | User is authenticated and has accessed the strategy submission interface
+  | Post condition | Strategy is validated and passed to the task orchestration queue
+  | Main Flow | 1. User accesses  strategy submission chat interface (FR01-01)2. User write the custom strategy in natural language.4. User submits the strategy5. Validation System checks for required details: entry rules, exit rules, and risk parameters (FR01-02).6. System confirms strategy is complete and moves to next stage
+  | Alternative Path | If validation checks are not complete then it shows errors and also gives input fields for all parameters like lot-size, SL, TP and trading pairs.
+  | Exceptions | - Strategy lacks entry or exit rules (validation fails)- Strategy text is too vague or ambiguous- User submits an empty input- System template service is unavailable
+[/TABLE]
+[P:Heading3] 2.4.2 JSON parameters Extraction 
+[P:Heading3] 
+[P:Caption] Table 2.4.2 JSON Parameter Extraction 
+[TABLE]
+  | Use Case ID | 2
+  | Use Case Name | JSON parameters extraction.
+  | Actors | User, LLM (AI), System
+  | Summary/Description | The system receives the natural language instructions from user and then uses llm for extracting strategy parameters into json object.
+  | Precondition | User has submitted a valid natural language strategy via the input interface (UC01).
+  | Post condition | A structured JSON object containing the trading intent (symbol, buy price, sell price) is produced and passed to the Validation Engine.
+  | Main Flow | 1. User submits a natural language trading instruction (e.g., "Buy Gold at 2000 and sell at 2050").2. The system creates an LLM request with a hardcoded System Prompt:   "extract the symbol, buy price, entry condition , exit condition and sell price  from this text. Output ONLY JSON."3. The LLM processes the input and returns a JSON response.4. The system parses the LLM response and maps common asset names to standard symbols (e.g., "Gold" → "XAUUSD", "Euro" → "EURUSD").5. The parsed JSON object {"symbol": "XAUUSD", "buy": 2000, "sell": 2050} is forwarded to the Validation Engine (UC04).
+  | Alternative Path | if the LLM returns response  that is not valid then system retires it up to 2 additional times with reinforced prompt before considering input as a error.
+  | Exceptions | LLM is unavailable,LLM response with mal-informed json objects. User input is seems to too vague to extract the json parametets (e.g.:"I want to make money").
+[/TABLE]
+[P:Heading3]  2.4.3 Validate Trading Parameters
+[P:] 
+[P:Caption] Table 2.4.3 Validate Trading Parameters 
+[TABLE]
+  | Use Case ID | 3
+  | Use Case Name | Validate Trading Parameters
+  | Actors | System (Deterministic Python Logic)
+  | Summary/Description | The system applies the a series of deterministic validation checks on the structured output from JSON parameter extraction (UC03). This is pure python with no any AI involvement and it makes system’s built-in guard-rails to endure valid trading parameters proceed for further proceedings steps or use-case.
+  | Precondition | A structured JSON object has been received from the Intent Classifier (UC03).
+  | Post condition | The trading parameters are confirmed as valid and forwarded to the Structured Prompt Builder (UC05), or a descriptive error is returned to the user.
+  | Main Flow | 1. The system takes the parsed JSON from UC03.2. Check-1 Price Logic: the system checks that sell-price > buy-price for long position order.3. Check-2:  Positive Values: The system checks that all numeric values (buy, sell) are positive.4. Check 3: Symbol Recognition: The system verifies whether trading symbol exist parameter listed.5. All checks pass: The validated JSON are sent to the Structured Prompt Builder (UC05).
+  | Alternative Path | if any of these validation checks fails, then system returns descriptive error message to the user showing which checks failed(eg: sell price is greater than buy price) and prompts user to resubmit their strategy.
+  | Exceptions | JSON object is missing the required fields like price, symbol and sell.Data types are incorrect like string is used in-place of number.Any symbol is not supported in listed instruments list.
+[/TABLE]
+[P:Caption] 
+[P:Heading3] 2.4.4 Recover Unsafe Strategy Parameters
+[P:Caption] Table 2.4.4 Recover Unsafe Strategy Parameters 
+[TABLE]
+  | Use Case ID |  4
+  | Use Case Name | Recover Unsafe Strategy Parameters
+  | Actors | User, Validation Engine, Frontend Interface
+  | Summary/Description | When the validation engine checks unsafe or incomplete trading parameters then system presents a recovery interface. User is navigated to new page where user-provided in values input are pre-filled and missing parameters are initialized with maximum safe defaults. each parameters has the increment and decrements controls and toggleable detail explanation that shows how changes effects safety. Upon submission. these corrected parameters re-enter the validation pipeline.
+  | Precondition | The Validation Engine (FR04) has detected one or more unsafe parameters in the parsed JSON from the Intent Classifier.
+  | Post condition | User has adjusted parameters and submitted them back to the validation pipeline, or the user has cancelled and returned to the main submission page.
+  | Main Flow | 1. Validation engine returns error with make your strategy safe button(FR05-01)2. User clicks the safety recovery button.3. System navigates users to the paramaters adjustment page with toggle for all required parameters.4. System auto-initializes value for missing and unsafe parameters with maximum safe defaults (FR05-04)5. User change the parameter using increment or decrement controls. (FR05-05)6. User can see the explanation for each parameters via clicking view details button.7. User clicks submit  safe strategy 
+  | Alternative Path | If user don’t want to change the parameter on safety strategy page then he can go back on input chat page and change his input prompt.
+  | Exceptions | - User session expires before submitting adjusted parameters- Frontend fails to load the parameter adjustment page- Re-submitted parameters still fail validation (user is shown updated errors)
+[/TABLE]
+[P:] 
+[P:Heading3] 
+[P:Heading3]   2.4.5 Build Structured MQL5 Prompt
+[P:Caption]  
+[P:Heading3] 
+[P:Caption] Table 2.4.5 Build Structured MQL5 Prompt 
+[TABLE]
+  | Use Case ID | 5
+  | Use Case Name | Build Structured MQL5 Prompt
+  | Actors | System (Python Template Engine)
+  | Summary/Description | The system takes validated from trading parameters from previous step and wrap them into structured developer prompt. 
+  | Precondition | Trading parameters have passed all validation checks in UC04.
+  | Post condition | A fully constructed, professional-grade MQL5 developer prompt is ready to be sent to the LLM for code generation.
+  | Main Flow | 1. The system receives the validated json with proper format.2. Then system loads the prompt template.3. The system inject these validated parameter into templates placeholders.4. The system append the mandantory requirements to the template like ontick() method must be included , must define the magic number and must include the stop-loss and take-profit 5. That final prompt is sent to the llm for mql5 code generation.
+  | Alternative Path | If additional parameters are available like lot_size, timeframe then system includes them into the prompt. If these are not present it uses the sensible defaults.
+  | Exceptions | - Template file is missing or corrupted.- Required parameters are missing from the validated JSON (should not occur if UC04 passed).
+[/TABLE]
+[P:] 
+[P:Heading3]     2.4.6 Track Task Progress / Manage Workload
+[P:] 
+[P:Caption] Table 2.4.6 User Track Task Progress 
+[TABLE]
+  | Use Case ID | 6
+  | Use Case Name | Track Task Progress / Manage Workload
+  | Actors | User, Redis Queue, Worker Service
+  | Summary/Description | Once a strategy is validated, it is assigned a unique ID and queued for processing. The system manages concurrent workloads via a worker architecture, and users can track real-time task status and history.Once a strategy is validate, it is then assigned with unique ID and queued for further processing. The system manages concurrent workloads via a worker architecture, and users can easily track real-time task status and history.
+  | Precondition | Strategy has passed validation (UC01)
+  | Post condition | Task is queued and assigned a unique ID; user can monitor its progress
+  | Main Flow | 1. System sets unique–ID to strategy. (FR02-01)2. Strategy is placed in Redis queue.3. Workers picks up the task based on availability.4. user can views the real-time task status via UI.5. User can browse the history of previous strategy attempts (FR02-03)
+  | Alternative Path | If the queue is full, the task is placed in a waiting state and the user is notified of the estimated processing time.
+  | Exceptions | - Redis queue service is unavailable- No workers are available to process the task- Task ID generation fails- Task is lost due to worker crash
+[/TABLE]
+[P:] 
+[P:Heading3] 2.4.7 Generate MQL5 Strategy Code
+[P:] 
+[P:Caption] Table 2.4.7 Generate MQL5 Strategy Code 
+[TABLE]
+  | Use Case ID | 7
+  | Use Case Name | Generate MQL5 Strategy Code
+  | Actors | Generation Agent, LLM API, Database
+  | Summary/Description | Generation agent converts the users’s natural language strategy into structured MQL5 code. It forces a specific code structure, injects mandatory risk management rules that are needed and versioned file of the result.
+  | Precondition | Task has been assigned and is being processed by the Generation Agent
+  | Post condition | A versioned MQL5 code file is saved to the database
+  | Main Flow | 1. generation agent sent strategy prompt and system prompt to llm api2. LLM generates the mql5 code based on strategy and system prompt.3. generation agent add mandatory stop-loss and take-profit.4. genertation agent also the capital constraints5. generated code is then saved to database 
+  | Alternative Path | If the LLM returns incomplete code, the agent re-prompts with additional constraints and context before saving.
+  | Exceptions | - LLM API is unreachable or returns an error- Generated code does not follow the required structure- Risk management injection fails- Database write operation fails
+[/TABLE]
+[P:] 
+[P:Heading3] 
+[P:] 
+[P:Heading3] 2.4.8 Inspect Generated Code Quality
+[P:] 
+[P:Caption] Table 2.4.8 Inspect Generated Code Quality 
+[TABLE]
+  | Use Case ID | 8
+  | Use Case Name | Inspect Generated Code Quality
+  | Actors | System (Python/Regex Scanner)
+  | Summary/Description | After the LLM generates mql5 code, then system perform an automated quality inspection using Python and regular expressions. The inspector starts scanning the generated code for mandatory keywords and structural elements.
+  | Precondition | The LLM has generated MQL5 Expert Advisor code from the structured prompt (UC05).
+  | Post condition | The generated code passes all quality checks and is approved for compilation, or the code is rejected and a retry is triggered.
+  | Main Flow | 1. The system gets the mql5 code from llm as text strings. 2. Check 1: The system scans for the void ontick() function. 3. Check 2 : The system checks for the Stop-loss keyword in text strings.4. Check 3: The system checks for the magic number to ensure that trade identification is defined.5. All checks passed: The code is approved then forwarded for compilation.6a. if any checks fails then system identifies for missing elements then send code back to llm with a corrective message like this is elements is missing from code and ask for regeneration for these elements.6b. The LLM regenerates the code and the inspection is repeated (retry loop).
+  | Alternative Path | if the code fails inspection after retry attempts, the system stops the loop and return an error to the user: “Code generation failed quality checks after maximum retries. Please simplify your strategy and try again.
+  | Exceptions | LLM consistently fails to include required elements after maximum retires.Generated code contains syntax that crashes the regex scanner.LLM API becomes unavailable during the retry loop.
+[/TABLE]
+[P:Heading3] 2.4.9 Compile and Self-Correct Code
+[P:] 
+[P:Caption] Table 2.4.9 Compile and Self correct Code 
+[TABLE]
+  | Use Case ID | 9
+  | Use Case Name | Compile and Self-Correct Code
+  | Actors | MQL5 Compiler, Error Correction Agent, LLM API
+  | Summary/Description | The system attempts to compile the generated MQL5 script. If compilation fails, error logs are captured and sent back to the LLM for correction. This self-healing loop continues until compilation succeeds or a retry limit is reached.The system attempts to compile the generated mql5 script. If compilation fails then error logs are captured and sent back to the llm for correction. this is the self-healing loop continues until compilation succeeds for or retry limit reached.
+  | Precondition | A versioned MQL5 code file has been generated (UC03)
+  | Post condition | Compiled MQL5 script is ready for backtesting, or task fails after exceeding retry limit
+  | Main Flow | 1. System submits the mql5 code for the mql5 compiler.2. compiler attempts to compile the code.3. If compilation become successful then it is forwarded for backtesting.4. If compilation fails, system captures specific error logs (FR04-02)5. Error Correction Agent sends error logs and original code to LLM API for correction6. LLM returns corrected code7. Steps 1–6 repeat until success or retry limit is reached (FR04-03)
+  | Alternative Path | If the retry limit is reached without successful compilation, the system logs the final error and notifies the user with a failure message.
+  | Exceptions | - MQL5 Compiler service is unavailable- LLM returns code with the same error repeatedly- Retry limit is exceeded- Error logs cannot be parsed
+[/TABLE]
+[P:] 
+[P:] 
+[P:Heading3] Table 2.4.10 Execute, Backtest and Extract Metrics
+[P:] 
+[P:Caption] Table 2.4.10 Execute Backtest and Extract metrics
+[TABLE]
+  | Use Case ID | 10
+  | Use Case Name | Execute Backtest and Extract Metrics
+  | Actors | Back testing Agent, Historical Data Feed, Performance Extractor
+  | Summary/Description | The compiled MQL5 script is executed in a secure containerized environment against historical market data. After completion, the system extracts core performance metrics including Win Rate, Drawdown, and Risk-Reward ratio.
+  | Precondition | MQL5 script has been compiled successfully (UC04)
+  | Post condition | Backtest results and extracted performance metrics are stored for evaluation
+  | Main Flow | 1. System moves the compiled script into a Docker/Sandbox container (FR05-03)2. Backtesting Agent retrieves historical market data for the user-defined time range (FR05-01)3. Agent executes the script over the defined period (FR05-02)4. Backtest completes and raw results are collected5. Performance Extractor parses raw results to compute Win Rate and Drawdown (FR06-01)6. Performance Extractor calculates the Risk-Reward ratio (FR06-02)7. All metrics are stored and passed to the Evaluation Agent
+  | Alternative Path | If insufficient historical data is available for the selected period, the system adjusts the range to the nearest available data set and notifies the user.
+  | Exceptions | - Historical data feed is unavailable- Container/sandbox environment fails to start- Script execution exceeds time limit- Metric extraction fails due to malformed backtest output
+[/TABLE]
+[P:] 
+[P:Heading3] 2.4.11 Evaluate and Optimize Strategy
+[P:] 
+[P:Caption] Table 2.4 Evaluate and Optimize Strategy 
+[TABLE]
+  | Use Case ID | 11
+  | Use Case Name | Evaluate and Optimize Strategy
+  | Actors | Evaluation Agent, Improvement Agent, Optimization Loop Controller
+  | Summary/Description | The Evaluation Agent possesses backtest metrics to determine strategy stability and risk if performance is seems unsatisfactory then improvement agents refines the strategy logic and regenerates code. This loop continues until the strategy is profitable or the maximum iteration count is reached.
+  | Precondition | Performance metrics have been extracted from the backtest (UC05)
+  | Post condition | Strategy is marked as optimised and profitable, or the maximum iteration limit is reached
+  | Main Flow | 1. Evaluation Agent analyses the extracted metrics (FR07-01)2. Agent determines whether the strategy is stable or too risky (FR07-02)3. If performance meets the target, strategy is passed to the delivery phase4. If performance is poor, Improvement Agent prompts the LLM to adjust strategy logic (FR08-01)5. LLM returns refined strategy logic6. Improvement Agent regenerates MQL5 code using the updated logic (FR08-02)7. Optimization Loop Controller tracks the iteration count (FR09-01)8. Process repeats from UC03 (Generate Code) until profitable or iteration limit hit (FR09-02)
+  | Alternative Path | If the strategy cannot be improved within the iteration limit, the system returns the best-performing iteration found during the loop.
+  | Exceptions | - Evaluation metrics are missing or corrupted- LLM fails to return improved strategy logic- Optimization loop runs indefinitely (failsafe not triggered)- Maximum iteration limit is reached without meeting performance targets
+[/TABLE]
+[P:] 
+[P:Heading3] 2.4.12 Review Strategy Results and Analysis
+[P:] 
+[P:Caption] Table 2.4.12 Review Strategy Results and Analysis 
+[TABLE]
+  | Use Case ID | 12
+  | Use Case Name | Review Strategy Results and Analysis
+  | Actors | Strategy Explainer, Visualization Dashboard, Notification Service
+  | Summary/Description | The system stores the final optimised strategy binary and performance data, generates a natural language explanation for the user, and delivers the results through professional charts, dashboards, and notifications.
+  | Precondition | Strategy has been optimised and accepted by the Evaluation Agent (UC06)
+  | Post condition | User receives a full results package including the .ex5 file, explanation, visualisations, and notification
+  | Main Flow | 1. System stores the final .ex5 binary file (FR11-01)2. System stores the final performance data (FR11-02)3. Strategy Explainer generates a natural language explanation of how the strategy works (FR10-01)4. Explainer includes a plain-language summary of the strategy's risks (FR10-02)5. Notification Service sends a UI notification and/or webhook to the user (FR12-01)6. Visualization Dashboard renders performance charts and analytics (FR13-01, FR13-02)7. User views full results including explanation, charts, and download links
+  | Alternative Path | If the user has not configured a webhook, only in-app notifications are sent. If the user prefers email, the system delivers results via email instead.
+  | Exceptions | - .ex5 file storage fails- Natural language explanation generation fails- Webhook delivery fails or times out- Visualization dashboard rendering encounters an error
+[/TABLE]
+[P:Heading3] 2.4.13 Provide Feedback and Re-run
+[P:Caption] Table 2.4 .13 Provide Feedback and Re-run
+[TABLE]
+  | Use Case ID | 13
+  | Use Case Name | Provide Feedback and Re-run
+  | Actors | User, System Orchestrator
+  | Summary/Description | After reviewing the results, the user may accept the final strategy or request a specific modification. If a modification is requested then system triggers a new full processing starting the code generation phase.
+  | Precondition | User has reviewed the strategy results and analysis (UC07)
+  | Post condition | Strategy is accepted by the user, or a new processing cycle is initiated with the updated requirements
+  | Main Flow | 1. User reviews the strategy results and analysis on the dashboard2. User decides to either accept the strategy or request a modification (FR14-01)3a. If accepted: User downloads the .ex5 file and the process ends3b. If modification requested: User provides specific feedback (e.g., 'make it less aggressive')4. System Orchestrator receives the feedback5. Orchestrator triggers a new processing cycle starting from the code generation phase (FR14-02)6. The all pipeline from starts re-executed with the updated strategy intent
+  | Alternative Path | If the user provides feedback but does not specify clear modification parameters, the system prompts the user to clarify before re-running.
+  | Exceptions | - User feedback is too vague to action- System Orchestrator fails to trigger the re-run- Maximum re-run limit has been reached- User session expires before feedback is submitted
+[/TABLE]
+[P:Heading1] Chapter 3 System Design
+[P:Heading2] 3.1 Use Case Design
+[P:] 
+[P:Caption] Figure 1 Use Case Design
+[P:Heading2] 3.2 Activity Diagrams
+[P:Heading3] System Workflow (Overall)
+[P:] 
+[P:Caption] Figure 3.2.1 System Diagram (Activity Diagram)
+[P:Heading3] Submit Trading Strategy (UC01)
+[P:] 
+[P:Caption] Figure 2.2.2 Activity Diagram 01
+[P:] Description: The user opens input chat interface, chooses the pre-built template or write custom strategy input, system checks the entry, exit   and risk rules in strategy input. If all checks are verified then system passes the input to queue else reject user input and ask for resubmission.
+[P:Heading3]  
+[P:Heading3] JSON parameters extraction (UC02)
+[P:] 
+[P:NormalWeb] 
+[P:Caption] Figure 3.2.3 Activity Diagram 02
+[P:] Description: The system receives the user input for strategy, constructs system prompt for LLM call, checks for valid JSON returned  and retry limit if both checks are passed then parses JSON response , map it to the structured trade intent JSON, and forward to validation engine else reinforce prompt for maximum two or three retries.
+[P:] 
+[P:Heading3] Validate Trading Parameters (UC03)
+[P:Caption] 
+[P:Caption] Figure 3.2.4 Activity Diagram 3
+[P:] Description: System receives the Parsed JSON from JSON extractor and checks for different validation checks that can be logically unsafe like sell_price greater than buy_price, ALL values positive, and almost all indicators safety ranges that are asked in the user prompt , if passed all checks are passed then mark the parameters as validated and forward to the prompt builder else return error to user for validation failed.
+[P:Heading3] Safety recovery complete (UC04)
+[P:] 
+[P:Caption] Figure 3.2.5 Activity 4Figure 3.2.5 Activity 4
+[P:] Description: The system’s validation engine detects those unsafe parameters. User interface shows the make strategy button in chat interface , user clicks it then parameter adjustment modal, user provided values are pre-populated, initialize the missing params with safe defaults values , gives user increment/decrement buttons and edit options for all params. User audits the values , clicks submit safe strategy and re-submit parameters to chat interface if again validation passed then forwarded to prompt builder pipeline else make strategy safe error again .
+[P:] 
+[P:Heading3] Track Task Progress (UC06)
+[P:] 
+[P:] 
+[P:Caption] Figure 3.2.6 Activity 5
+[P:] 
+[P:] Description: After the user strategy input validated and passed all safety checks then it forwarded to the backend service which then start the background asynchronous processing to avoid non-blocking behavior of other user’s simultaneously input request using redis and celery worker model.
+[P:] 
+[P:Heading3] Generate MQL5 Code (UC08)
+[P:] 
+[P:Caption] Figure 3.2.7 Activity 6
+[P:] Description: As system’s generation agent receives task from redis and celery worker system then it send prompt to LLM provider for code generation if code is valid structured then inject safety constraints and params  and save that code in database else re-prompt LLM for valid code structure.
+[P:] 
+[P:] 
+[P:Heading3] Compile and Self-Correct (UC09)
+[P:] 
+[P:Caption] Figure 3.2.8 Activity 7
+[P:] Description:  Structurally valid code is submitted to compiler for compilation if compiled successfully then forwarded for backtesting else compilation errors and code are sent to LLM with limited retry attempts for error free and correct code.
+[P:] 
+[P:] 
+[P:Heading3] Execute Backtest and Extract  Performance Metrics (UC10)
+[P:] 
+[P:Caption] Figure 3.2.9 Activity 8
+[P:] Description:  Compiled code script is moved to sandbox container for backtesting on sufficient historical market data if there is not sufficient data then user is notified else strategy code is executed on sandbox. After successful execution on available backtesting data with adjusted date range, performance extractor parse results and some required calculate performance metrics then store metrics for evaluation.
+[P:] 
+[P:] 
+[P:] 
+[P:Heading3] Evaluate and Optimize Strategy (UC11)
+[P:] 
+[P:Caption] Figure 3.2.10 Activity 9
+[P:] Description:  System’s evaluation agent analyzes risk and stability on strategy performance metrics if they meet required risk and stability then passed to delivery phase else improvement agent prompts to revise strategy logic based on metrics and LLM returns refined logic and regenerate , compile, new generated code and at-last re-evaluate metrics .
+[P:] 
+[P:] 
+[P:] 
+[P:] Review Strategy Results (UC12)
+[P:] 
+[P:Caption] Figure 3.2.11 Activity 10
+[P:] Description:  final optimized strategy is received from proceeding agent or component and stored as .ex5 binary in database. Its final performance data used for its natural language explanation and visualization in user interface.
+[P:] 
+[P:] 
+[P:] 
+[P:Heading3] Provide Feedback and Re-run (UC13)
+[P:] 
+[P:Caption] Figure 3.2.12 Activity 11
+[P:] Description:  User reviews strategy results on dashboard and accepts it then download if he wanted else user submits another feedback prompt in chat for modification then system orchestrator loop parses feedback input based on previous history if feedback prompt is clear then its triggers new processing cycle else ask user for further clarification.
+[P:] 
+[P:] 
+[P:] 
+[P:Heading3] Performance Extractor Details (UC14)
+[P:] 
+[P:Caption] Figure 3.2.13 Activity 12
+[P:] Description:  Raw backtesting output are splitted into trade logs for identification of long and short positions, total wins and losses, win-percentage calculation, maximum drawdown series findings and summarizing overall profit and risk reward. Its output then formatted in JSON for database and UI.
+[P:] 
+[P:] 
+[P:] 
+[P:Heading3] Risk Management Enforcement (UC15)
+[P:] 
+[P:Caption] Figure 3.2.14 Activity 13
+[P:] Description:  Received code from whole pipeline is parsed for OrderSend fucntions, verified for stop-loss and take-profit if missing any of them then system injects defaults threshold value of stop-loss and take profit.it also scan for capital size constraints, enforce max percentage risk per trade at-last return secured code.
+[P:] 
+[P:Heading3] Notification & Feedback Loop (UC16)
+[P:] 
+[P:Caption] Figure 3.2.15 Activity 14
+[P:] Description:  
+[P:Heading2] 3.3 Sequence Diagram
+[P:Heading3] 1. UC01: Strategy Input (FR-01)
+[P:] 
+[P:] 
+[P:Caption] Figure 3.3.1 Sequence Diagram 1
+[P:Heading3] 
+[P:Heading3] 2. UC02: JSON parameters extraction 
+[P:NormalWeb] 
+[P:Caption] Figure 3.3.2 Sequence Diagram 2
+[P:] 
+[P:Heading3] 3. UC03: Validate Trading Parameters
+[P:] 
+[P:NormalWeb] 
+[P:Caption] Figure 3.3.3 Sequence Diagram 3
+[P:Heading3] 4. UC04: Recover Unsafe Strategy Parameters
+[P:Heading3] 
+[P:] Figure 3.3.4 Sequence Diagram 4Figure 3.3.4 Sequence Diagram 4
+[P:Heading3] 5. UC05: Build Structured MQL5 Prompt
+[P:NormalWeb] 
+[P:Caption] Figure 3.3.5 Sequence Diagram 5
+[P:Heading3] 
+[P:] 
+[P:] 
+[P:] 
+[P:Heading3] 
+[P:Heading3] 
+[P:Heading3] 
+[P:Heading3] 6. UC06: Task Management (FR-05)
+[P:] 
+[P:] 
+[P:Caption] Figure 3.3.6 Sequence Diagram 6
+[P:] 
+[P:Heading3] 7. UC07: Strategy Generation Agent
+[P:] 
+[P:] 
+[P:Caption] Figure 3.3.7 Sequence Diagram 7
+[P:] 
+[P:Heading3] 8. UC08: Inspect Generated Code Quality
+[P:] 
+[P:] 
+[P:Caption] Figure 3.3.8 Sequence Diagram 8
+[P:Heading3] 
+[P:] 
+[P:Heading3] 
+[P:] 
+[P:] 
+[P:Heading3] 9. UC09: Compilation & Error Correction
+[P:] 
+[P:] 
+[P:Caption] Figure 3.3.9 Sequence Diagram 9
+[P:] 
+[P:Heading3] 10. UC010: Backtesting Execution
+[P:] 
+[P:] 
+[P:Caption] Figure 3.3.10 Sequence Diagram 10
+[P:] 
+[P:Heading3] 11. UC11: Performance Metrics Extraction
+[P:] 
+[P:] 
+[P:Caption] Figure 3.3.11 Sequence Diagram 11
+[P:Heading3] 12. UC12: Strategy Evaluation
+[P:] 
+[P:] 
+[P:Caption] Figure 3.3.12 Sequence Diagram 12
+[P:Heading3] 13. UC13: Strategy Improvement Loop (FR12& FR13)
+[P:] 
+[P:] 
+[P:Caption] Figure 3.3.13 Sequence Diagram 13
+[P:] 
+[P:Heading3] 14 .UC14: Results Visualization & Storage (FR15 & FR17)
+[P:] 
+[P:] 
+[P:Caption] Figure 3.3.14 Sequence Diagram 14
+[P:] 
+[P:Heading3] 15. UC15: User Feedback Loop (FR-18)
+[P:] 
+[P:] 
+[P:Caption] Figure 3.3.15 Sequence Diagram 15
+[P:] 
+[P:] 
+[P:Heading2] 3.4 Software Architecture Diagram
+[P:] 
+[P:Caption] Figure 3.4.1 System Architecture Diagram
+[P:Heading2] 3.5 Class Diagram
+[P:] 
+[P:Caption] Figure 3.5.1 Class  Diagram 1
+[P:Heading2] 3.6 Database Diagram
+[P:] 
+[P:Caption] Figure 4 Database Diagram
+[P:Heading2] 3.7 Collaboration Diagram
+[P:] 
+[P:Caption] Figure 3.7.1 Collabration Diagram 4
+[P:Caption] 
+[P:Heading1] Chapter 4. System Testing
+[P:Heading2] 4.1 Test Cases Design
+[P:Heading3] 4.1.1 Validate Natural Language Strategy Input
+[P:Caption] Table 4.4.1 Validate Natural Language Strategy
+[TABLE]
+  | Heading | Description
+  | Test Case # | 1
+  | Heading | Strategy Input
+  | Test Case Name | Validate Natural Language Strategy Input
+  | System | Smart Trade AI
+  | Subsystem | Input Validation Module
+  | Designed by | FAHAD AZIZ
+  | Designed Date | 18-January-2026
+  | Executed by | MUBASHIR ASHRAF
+  | Execution Date | 23-January-2026
+  | Description | Verify that the system validates a user's natural language trading constraints for completeness and clarity.
+  | Pre-conditions | User is authenticated and on the strategy submission page.
+  | Step | User enter natural language strategy rules in chat’s text box. User clicks “Submit” buttonSystem parses the entry, exit and risk parameters. System validates the input for required fields.
+  | Actual Result | 
+  | Pass/Fail | Pass
+  | Post Conditions | Input is validated and confirmed as complete. Task moves to Redis Queue.
+[/TABLE]
+[P:] 
+[P:Heading3] 4.1.2 Queue Strategy Task in Redis
+[P:Caption] Table 4.4.2 Queue Strategy Task in Redis 
+[TABLE]
+  | Heading | Description
+  | Test Case # | 2
+  | Heading | Task Management
+  | Test Case Name | Queue Strategy Task in Redis
+  | System | Smart Trade AI
+  | Subsystem | Queue Orchestrator
+  | Designed by | MUBASHIR ASHRAF
+  | Designed Date | 18-January-2026
+  | Executed by | FAHAD AZIZ
+  | Execution Date | 23-January-2026
+  | Description | Verify that the validated strategy is successfully pushed to the Redis queue and assigned a unique ID.
+  | Pre-conditions | Strategy input has passed validation successfully.
+  | Step | System assigns a unique UUID to the task created.System packages the strategy parameters into JSON.Orchestrator connects to the Redis LPUSH.System verifies the task presence in Redis.System returns the Task ID to UI.
+  | Actual Result | 
+  | Pass/Fail | Pass
+  | Post Conditions | Task is queued in Redis and Task ID is returned to the user.
+[/TABLE]
+[P:] 
+[P:Heading3] 4.1.3 Generate Initial MQL5 Code
+[P:Caption] Table 4.4.3 Generate Initial MQL5 Code 
+[TABLE]
+  | Heading | Description
+  | Test Case # | 3
+  | Heading | Generation
+  | Test Case Name | Generate Initial MQL5 Code
+  | System | Smart Trade AI
+  | Subsystem | LLM Generation Agent
+  | Designed by | FAHAD AZIZ
+  | Designed Date | 18-January-2026
+  | Executed by | MUBASHIR ASHRAF
+  | Execution Date | 23-January-2026
+  | Description | Verify that the LLM agent converts natural language rules into structured, syntactically correct MQL5 Code.
+  | Pre-conditions | Task is popped from Redis worker queue. LLM API is operational.
+  | Step | Worker pops the task from redisWorker constructs prompt with mql5 constraints.Worker sends POST request to LLM API.API responds with generated code snippet.System cleans markdown formatting from response of LLM. 
+  | Actual Result | 
+  | Pass/Fail | Pass
+  | Post Conditions | Raw MQL5 script is generated and saved in PostgreSQL database.
+[/TABLE]
+[P:] 
+[P:Heading3] 4.1.4 Recover Unsafe Strategy via Safety Interface
+[P:] 
+[P:Caption] Table 4.4.4 Recover Unsafe Strategy via Safety Interface 
+[P:Caption] 
+[TABLE]
+  | Heading | Description
+  | Test Case # | 4
+  | Heading | Safety Recovery
+  | Test Case Name | Recover Unsafe Strategy via Safety Interface
+  | System | Smart Trade AI
+  | Subsystem | Strategy Safety Recovery Interface
+  | Designed by | FAHAD AZIZ
+  | Designed Date | 18-January-2026
+  | Executed by | MUBASHIR ASHRAF
+  | Execution Date | 23-January-2026
+  | Description | Verify that when validation fails, the system displays a “ Make Strategy Safe Button, navigates the user to a parameter adjustment page with the pre-filled and safe default values, allows parameter modifications via increment and decrement controls with toggleable explanations and re-submits corrected parameters to the validation pipeline.
+  | Pre-conditions | User has submitted a natural language strategy. Intent Classifier has parsed parameters. Validation Engine has detected unsafe or missing parameters.
+  | Step | validation engine returns error with “Make strategy safe” button.User clicks the “ make strategy safe” button.System navigates to parameter adjustment page.System pr-fills user-provided values from parsed JSON values.System initializes missing paramters with safe defaults.User reviews parameter details via ‘ dee detail’ toggle.User adjust stoploss, take profit value using decrement button or increment button.user clicks “ submit safe strategy”system then re-submits parameters to validation pipeline.Validation passes andm pipeline continues.
+  | Actual Result | 
+  | Pass/Fail | Pass
+  | Post Conditions | Corrected parameters pass validation and are forwarded to the Structured Prompt Builder. User is returned to the main pipeline flow.
+[/TABLE]
+[P:] 
+[P:Heading3] 4.1.5 Compile Generated MQL5 Script
+[P:Caption] Table 4.4.5 Compile Generated MQL5 Script 
+[TABLE]
+  | Heading | Description
+  | Test Case # | 4
+  | Heading | Compilation
+  | Test Case Name | Compile Generated MQL5 Script
+  | System | Smart Trade AI
+  | Subsystem | Error Correction Agent
+  | Designed by | MUBASHIR ASHRAF
+  | Designed Date | 18-January-2026
+  | Executed by | FAHAD AZIZ
+  | Execution Date | 23-January-2026
+  | Description | Verify that the generated code is compiled by Meta-Editor and logs are securely captured.
+  | Pre-conditions | Raw MQL5 code is saved in database.
+  | Step | Worker loads meta-editor cli.Worker passes Mql5 source code file.Meta-Editor compiles the file.Worker parses stdout for success or failure logs.
+  | Actual Result | 
+  | Pass/Fail | Pass
+  | Post Conditions | Compiled .ex5 binary is produced OR error logs are returned for correction.
+[/TABLE]
+[P:] 
+[P:Heading3] 4.1.6 Iterative Auto-Correction Loop
+[P:Caption] Table 4.4.6 Iteration Auto-Correction Loop
+[TABLE]
+  | Heading | Description
+  | Test Case # | 6
+  | Heading | Error Correction
+  | Test Case Name | Iterative Auto-Correction Loop
+  | System | Smart Trade AI
+  | Subsystem | Error Correction Agent
+  | Designed by | MUBASHIR ASHRAF
+  | Designed Date | 18-January-2026
+  | Executed by | FAHAD AZIZ
+  | Execution Date | 23-January-2026
+  | Description | Verify that upon compilation failure, the system prompts the LLM with error logs to fix syntax errors.
+  | Pre-conditions | Compilation returned error logs.
+  | Step | System parses the compilation error lines.System builds correction prompt with code + errors.LLM API returns new corrected code.System overwrites source file.System recompiles via Meta-Editor.
+  | Actual Result | 
+  | Pass/Fail | Pass
+  | Post Conditions | Compilation succeeds, generating .ex5 binary.
+[/TABLE]
+[P:] 
+[P:Heading3] 4.1.7 Run Backtest on Historical Data
+[P:Caption] Table 4.4.7 Run Backtest on Historical Data 
+[TABLE]
+  | Heading | Description
+  | Test Case # | 7
+  | Heading | Backtesting
+  | Test Case Name | Run Backtest on Historical Data
+  | System | Smart Trade AI
+  | Subsystem | Backtesting Engine
+  | Designed by | FAHAD AZIZ
+  | Designed Date | 18-January-2026
+  | Executed by | MUBASHIR ASHRAF
+  | Execution Date | 23-January-2026
+  | Description | Verify compiled EA runs successfully on historical market data and generates trade results.
+  | Pre-conditions | EA compiled successfully (.ex5 exists); Historical data loaded in database (1-year EURUSD); MT5 Strategy Tester available.
+  | Step | System retrieves compiled .ex5 file.System load historical EUROUSD frame data.System configures backtest parameters.System sets data range: 20XX-0X-0X to 20XX-0X-0XSystem set initial balance to $10,000System launches MT5 strategy tester.Tester runs EA on historical ticks.System captures all trade signals.System waits for backtest completion.System retrieves trade history
+  | Actual Result | 
+  | Pass/Fail | Pass
+  | Post Conditions | Backtest results stored in database. Trade history available. Ready for metrics calculation.
+[/TABLE]
+[P:] 
+[P:Heading3] 4.1.8 Extract Performance Metrics
+[P:Caption] Table 4.4.7 Extract Performance metrics 
+[TABLE]
+  | Heading | Description
+  | Test Case # | 8
+  | Heading | Performance
+  | Test Case Name | Extract Performance Metrics
+  | System | Smart Trade AI
+  | Subsystem | Evaluation Agent
+  | Designed by | MUBASHIR ASHRAF
+  | Designed Date | 18-January-2026
+  | Executed by | FAHAD AZIZ
+  | Execution Date | 23-January-2026
+  | Description | Verify the system extracts and calculates Win Rate, Drawdown, and Total Profit from raw logs.
+  | Pre-conditions | Backtest raw logs are saved in the database.
+  | Step | Worker pulls raw trade history.Algorithm identifies Long/Short wins and losses.Algorithm calculates win rate percentage,Algorithm computes maximum drawdown.Algorithm formats data payload.
+  | Actual Result | 
+  | Pass/Fail | Pass
+  | Post Conditions | Performance metrics are cleanly structured and tied to the task ID.
+[/TABLE]
+[P:] 
+[P:Heading3] 4.1.9 Evaluate Strategy Profitability
+[P:Caption] Table 4.4.8 Evaluate Strategy Profitability 
+[TABLE]
+  | Heading | Description
+  | Test Case # | 9
+  | Heading | Evaluation
+  | Test Case Name | Evaluate Strategy Profitability
+  | System | Smart Trade AI
+  | Subsystem | Evaluation Agent
+  | Designed by | FAHAD AZIZ
+  | Designed Date | 18-January-2026
+  | Executed by | MUBASHIR ASHRAF
+  | Execution Date | 23-January-2026
+  | Description | Verify that strategy is correctly flagged as 'Optimized' or 'Needs Improvement' based on static thresholds.
+  | Pre-conditions | Metrics payload is calculated.
+  | Step | Agent reads win Rate and Drawdown .If win rate > 55% and drawdown < 10% pass.Else failsAgent marks database record.
+  | Actual Result | 
+  | Pass/Fail | Pass
+  | Post Conditions | Strategy is graded and evaluation stage is closed.
+[/TABLE]
+[P:] 
+[P:Heading3] 4.1.10 Enhance Logic for Poor Strategies
+[P:Caption] Table 4.4.9 Enhance Logic for Poor Strategies 
+[TABLE]
+  | Heading | Description
+  | Test Case # | 10
+  | Heading | Optimization
+  | Test Case Name | Enhance Logic for Poor Strategies
+  | System | Smart Trade AI
+  | Subsystem | Improvement Agent
+  | Designed by | MUBASHIR ASHRAF
+  | Designed Date | 18-January-2026
+  | Executed by | FAHAD AZIZ
+  | Execution Date | 23-January-2026
+  | Description | Verify that poor-performing strategies prompt the LLM for refined logic.
+  | Pre-conditions | Strategy was marked as 'Needs Improvement'.
+  | Step | System collects EA logic with specific poor metrics.Prompts ask to tighten entry conditionsLLM issue new code.System limits iteration count< 5 to prevent infinite loop.Task is queued for compilation again.
+  | Actual Result | 
+  | Pass/Fail | Pass
+  | Post Conditions | Refined MQL5 code is queued for Backtesting.
+[/TABLE]
+[P:] 
+[P:Heading3] 4.1.11 Store Final .ex5 Binary
+[P:Caption] Table 4.4.7 Store Final .ex5 Binary 
+[P:Caption] 
+[TABLE]
+  | Heading | Description
+  | Test Case # | 11
+  | Heading | File Storage
+  | Test Case Name | Store Final .ex5 Binary
+  | System | Smart Trade AI
+  | Subsystem | Storage Worker
+  | Designed by | FAHAD AZIZ
+  | Designed Date | 18-January-2026
+  | Executed by | MUBASHIR ASHRAF
+  | Execution Date | 23-January-2026
+  | Description | Verify that the finalized, optimized binary is saved to persistent storage.
+  | Pre-conditions | Strategy achieved 'Optimized' status.
+  | Step | Worker targets local meta-editor export path.Binary file is chunked and written to S3 or Local Disk.DB record is updated with file URL.Sandbox temporary path is cleaned. 
+  | Actual Result | 
+  | Pass/Fail | Pass
+  | Post Conditions | .ex5 executable is available for downloads.
+[/TABLE]
+[P:] 
+[P:] 
+[P:Heading3] 4.1.12 Render Strategy Visualization Charts
+[P:Caption] Table 4.4.8 Render Strategy Visualization Charts 
+[TABLE]
+  | Heading | Description
+  | Test Case # | 12
+  | Heading | Dashboard
+  | Test Case Name | Render Strategy Visualization Charts
+  | System | Smart Trade AI
+  | Subsystem | Web Interface
+  | Designed by | Mubashir Ashraf
+  | Designed Date | 18-January-2026
+  | Executed by | Fahad Aziz
+  | Execution Date | 23-January-2026
+  | Description | Verify that Profit curve and Drawdown charts render dynamically based on final metrics.
+  | Pre-conditions | User accesses task dashboard via UI.
+  | Step | Frontend sends GET request to API for charts payload.Backend queries JSON metrics.React component parses Timeseries array.Chart.js draws dynamic line chart.
+  | Actual Result | 
+  | Pass/Fail | Pass
+  | Post Conditions | Charts are displayed flawlessly without rendering errors.
+[/TABLE]
+[P:] 
+[P:Heading3] 4.1.13 JSON parameters extraction 
+[P:Caption] Table 4.4.9 JSON parameters extraction 
+[TABLE]
+  | Heading | Description
+  | Test Case # | 13
+  | Heading | JSON parameters extraction
+  | Test Case Name | JSON parameters extraction 
+  | System | Smart Trade AI
+  | Subsystem | Intent Classification Module
+  | Designed by | FAHAD AZIZ
+  | Designed Date | 18-January-2026
+  | Executed by | MUBASHIR ASHRAF
+  | Execution Date | 23-January-2026
+  | Description | Verify that the JSON parameters extraction correctly extract trading parameters ( symbol, entry , exit , buy price and sell price)  from natural language strategy instruction and outputs valid structured JSON.
+  | Pre-conditions | User has submitted a natural language trading instruction. LLM API (Groq/Gemini/OpenAI) is operational and reachable.
+  | Step | System receives natural language input from user.System constructs LLM system prompt with JSON-only output.System sends input to LLM API via post request.LLM returns response payload System then validates response is well-performed JSON.System parses symbol, buyprice, sell price fields.System maps asset name to standard symbols ( e.g GOLD -> XAUUSD)If JSON is invalid, system reinforces prompt and retries( maz 3 attempts)System outputs structured trade intent JSON.
+  | Actual Result | 
+  | Pass/Fail | Pass
+  | Post Conditions | Structured JSON with symbol, buy_price, and sell_price is forwarded to the Validation Engine (UC04). If retry limit is reached, an error message is returned to the user.
+[/TABLE]
+[P:] 
+[P:Heading3] Validate Extracted Trading Parameters
+[P:] 
+[P:Caption] Table 4.4.10 Validate Extracted Trading Parameters 
+[TABLE]
+  | Heading | Description
+  | Test Case # | 14
+  | Heading | Parameter Validation
+  | Test Case Name | Validate Extracted Trading Parameters
+  | System | Smart Trade AI
+  | Subsystem | Validation Engine
+  | Designed by | MUBASHIR ASHRAF
+  | Designed Date | 18-January-2026
+  | Executed by | FAHAD AZIZ
+  | Execution Date | 23-January-2026
+  | Description | Verify that the deterministic validation engine correctly applies all of three guardrail checks on the parsed JSON parameters from the JSON parameter extraction and rejects invalid with descriptive errors.
+  | Pre-conditions | Parameter extraction (UC03) has successfully produced structured JSON containing symbol, buy_price, and sell_price fields.
+  | Step | System receves the parsed JSON from JSON parameter extractionCheck1: system verifies sell_price > buy_price Check2: system verifies all numeric values are positive.Check3: system verifies symbol is in the recognized instruments list.If any of the check fails. system returns descriptive error to the user.If all of the checks pass, system marks parameters as validated.System forwards validated JSON to prompt builder .
+  | Actual Result | 
+  | Pass/Fail | Pass
+  | Post Conditions | Validated parameters are forwarded to the standard prompt builder. If validation fails, a clear error message indicating the specific failed checks is returned to the user.
+[/TABLE]
+[P:] 
+[P:Heading2] 4.2 Testing Strategy
+[P:Heading3] 4.2.1 Integration Testing
+[P:] Integration testing validates component interaction in whole system. Tests consists of the end-to-end workflow from input to download, LLM-to-compiler pipeline, error correction loop iterations, backtesting with the real historical data, and webhook delivery. Test environment: staging server with the production-like configuration.
+[P:Heading3] 4.2.2 System Testing
+[P:] System testing evaluates the complete platform. Scenarios include multiple concurrent users, long-running backtests, large code generation requests, network failures and recovery, and database failover. Performance benchmarks: < 90s total execution time, < 2s UI responsiveness.
+[P:] System testing evaluates the complete platform, scenrioes includes multiple concurrent users, long running backtests, large code generations requests, networks failures and recovery and database failover, Performance benchmarks:  < 90s total exccetion time, < 2s UI responsiveness.
+[P:Heading3] 4.2.4 Acceptance Testing
+[P:] User acceptance testing with the real Traders usability and functionality. Test subjects create strategies, review generated code, analyze backtest reports and provide feedback. Success criteria: 85% user satisfication, < 5% error rate on standard strategies.
+[P:] 
+[P:Heading1] Chapter 5. Implementation
+[P:Heading2] 5.1 Work Breakdown Structure (WBS)
+[P:] 
+[P:Caption] Figure 5.1 Work Breakdown Structure
+[P:Caption] 
+[P:] 
+[P:Heading3] 5.1.2 Gantt Chart
+[P:Caption] 
+[P:] 
+[P:Caption] Figure 5.2 Gantt Chart 
+[P:Caption] 
+[P:] 
+[P:] 
+[P:Heading2] Team Roles and Responsibilities
+[P:] 
+[P:Caption] Table 5.2 Team Roles and Responsibilites 
+[TABLE]
+  | Team Member | Responsibilities
+  | Fahad Aziz | Backend development, Docker setup, Database design, API endpoints, Redis queue management, Compilation, Validation, Documentation, Deployment
+  | Mubashir Ashraf | Frontend development, UI/UX design, LLM integration, Backtesting visualization, Testing coordination
+[/TABLE]
+[P:Heading2] 5.3 Tools and Technologies
+[P:Caption] Table 5.3  Tools and Technologies 
+[TABLE]
+  | Component | Technology
+  | Backend Framework | Python FastAPI
+  | Database | PostgreSQL
+  | Task Queue | Redis + Celery
+  | Containerization | Docker 
+  | LLM Provider | Azure GPT 5.4
+  | Frontend | React.js
+  | Backtesting | MetaTrader 5 Tester + Custom Parser
+  | Deployment | AWS EC2 
+  | Version Control | Git + GitHub
+  |  | 
+[/TABLE]
+[P:Heading2] 5.4 Implementation Details
+[P:] The system architecture follows a microservices pattern with clear separations of concerns. The web application frontend built with the React provides an intuitive interface for strategy input and result visualization. The FastApi backend handles authentication, task management and orchestration of worker services.
+[P:] Redis serves as the message broker, implementing a producer-consumer pattern where the API server produces tasks and worker processes picks and consumes them. The asynchronous architecture ensures responsive user experience while handling computationally intensive operations in the background. 
+[P:] The LLM integration layer uses carefully engineered prompts that includes MQL5 syntax specifications, common trading patterns, and error handling templates. Context from previous iterations is maintained during the error correction to improve convergence.
+[P:] Docker containerization isolates compilation environments, preventing interference between concurrent tasks and ensuring the reproducible builds. Wine emulation enables MetaTrader execution on linux hosts, eliminating dependency on windows infrastructure.
+[P:] The back testing framework parses Metatrader 5 test reports, extracting trade-level data for comprehensive analysis. Performance metrics are calculated using industry-standard formulas validated against reference implementations.
+[P:Heading2] Screenshots
+[P:] 
+[P:Heading2] 5.6 Challenges during implementation
+[P:] 
+[P:Heading1] Chapter 6. References
+[P:ListNumber] [1] OpenAI, "GPT-4 Technical Report," 2023. [Online]. Available: https://openai.com/research/gpt-4
+[P:ListNumber] [2] MetaQuotes, "MQL5 Language Reference," MetaQuotes Software Corp. [Online]. Available: https://www.mql5.com/en/docs
+[P:ListNumber] [3] Docker Inc., "Docker Documentation," 2024. [Online]. Available: https://docs.docker.com/
+[P:ListNumber] [4] Wine HQ, "Wine User Guide," 2024. [Online]. Available: https://www.winehq.org/documentation
+[P:ListNumber] [5] Redis Labs, "Redis Documentation," 2024. [Online]. Available: https://redis.io/documentation
+[P:ListNumber] [6] FastAPI, "FastAPI Framework Documentation," 2024. [Online]. Available: https://fastapi.tiangolo.com/
+[P:ListNumber] [7] React, "React Documentation," Meta Platforms, Inc. [Online]. Available: https://react.dev/
+[P:ListNumber] [8] StrategyQuant, "Algorithmic Strategy Development," [Online]. Available: https://strategyquant.com/
+[P:ListNumber] [9] GitHub, "GitHub Copilot Documentation," Microsoft Corporation. [Online]. Available: https://github.com/features/copilot
+[P:ListNumber] [10] Anthropic, "Claude API Documentation," 2024. [Online]. Available: https://docs.anthropic.com/
+[P:] 
+[P:Heading1] Appendix A: Sample Generated Code
+[P:] //+------------------------------------------------------------------+//|                                              Generated_EA.mq5 |//|                        Generated by AI MQL5 Bot Generator        |//+------------------------------------------------------------------+#property copyright "AI Generated"#property version   "1.00"#property strictinput double LotSize = 0.1;input int RSI_Period = 14;input double RSI_BuyLevel = 30.0;input double RSI_SellLevel = 70.0;int rsi_handle;//+------------------------------------------------------------------+//| Expert initialization function                                   |//+------------------------------------------------------------------+int OnInit(){   rsi_handle = iRSI(_Symbol, PERIOD_CURRENT, RSI_Period, PRICE_CLOSE);   if(rsi_handle == INVALID_HANDLE)   {      Print("Error creating RSI indicator");      return(INIT_FAILED);   }   return(INIT_SUCCEEDED);}//+------------------------------------------------------------------+//| Expert tick function                                             |//+------------------------------------------------------------------+void OnTick(){   double rsi[];   ArraySetAsSeries(rsi, true);      if(CopyBuffer(rsi_handle, 0, 0, 2, rsi) < 2)      return;      if(rsi[1] < RSI_BuyLevel && PositionsTotal() == 0)   {      // Buy signal      MqlTradeRequest request;      MqlTradeResult result;            ZeroMemory(request);      request.action = TRADE_ACTION_DEAL;      request.symbol = _Symbol;      request.volume = LotSize;      request.type = ORDER_TYPE_BUY;      request.price = SymbolInfoDouble(_Symbol, SYMBOL_ASK);      request.deviation = 10;      request.magic = 123456;            OrderSend(request, result);   }      if(rsi[1] > RSI_SellLevel && PositionsTotal() > 0)   {      // Close positions      for(int i = PositionsTotal() - 1; i >= 0; i--)      {         ulong ticket = PositionGetTicket(i);         if(PositionGetString(POSITION_SYMBOL) == _Symbol)         {            MqlTradeRequest request;            MqlTradeResult result;                        ZeroMemory(request);            request.action = TRADE_ACTION_DEAL;            request.position = ticket;            request.symbol = _Symbol;            request.volume = PositionGetDouble(POSITION_VOLUME);            request.type = ORDER_TYPE_SELL;            request.price = SymbolInfoDouble(_Symbol, SYMBOL_BID);            request.deviation = 10;                        OrderSend(request, result);         }      }   }}//+------------------------------------------------------------------+//| Expert deinitialization function                                 |//+------------------------------------------------------------------+void OnDeinit(const int reason){   IndicatorRelease(rsi_handle);}//+------------------------------------------------------------------+
+[P:] 
+[P:Heading1] Appendix B: Sample Backtest Report
+[P:] BACKTEST PERFORMANCE REPORT=============================Strategy: RSI Crossover EACurrency Pair: EURUSDTimeframe: H1 (1 Hour)Test Period: 2023-01-01 to 2024-01-01Initial Balance: $10,000.00SUMMARY STATISTICS------------------Final Balance: $12,350.00Net Profit: $2,350.00Return on Investment: 23.50%Total Trades: 145Winning Trades: 87 (60.00%)Losing Trades: 58 (40.00%)PROFITABILITY METRICS--------------------Gross Profit: $4,820.00Gross Loss: $2,470.00Profit Factor: 1.95Expected Payoff: $16.21RISK METRICS-----------Maximum Drawdown: $890.00 (8.90%)Maximum Drawdown %: 8.90%Relative Drawdown: 7.20%CONSISTENCY METRICS------------------Sharpe Ratio: 1.42Average Win: $55.40Average Loss: $42.60Largest Win: $180.00Largest Loss: $95.00Average Win/Loss Ratio: 1.30TRADING ACTIVITY---------------Long Trades: 72 (49.66%)Short Trades: 73 (50.34%)Average Trade Length: 8.5 hoursMaximum Consecutive Wins: 7Maximum Consecutive Losses: 4CONCLUSION----------.RECOMMENDATION: APPROVED FOR LIVE TRADING (Start with minimum lot size)

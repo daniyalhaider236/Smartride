@@ -1,0 +1,13 @@
+%%{init: {'flowchart': {'wrappingWidth': 420}}}%%
+flowchart TD
+    S([Start: rider under duress]) --> A["Rider holds 3 s or slides the red SOS control"]
+    A --> B["Vector 1: SOS event sent to backend and persisted before fanout"]
+    A --> C["Vector 2: OS SMS intent pre-filled with live tracking link; 1-tap dial 15"]
+    B --> D["Dispatcher console shows pulsing banner and auto-focuses the vehicle"]
+    B --> E["Emergency contacts receive FCM and SMS with live tracking URL"]
+    D --> F{"Rider taps I-am-safe within 30 s?"}
+    E --> F
+    F -- Yes --> G["Alert downgraded and logged as benign"]
+    F -- No --> H["Alert escalated to safety dispatcher for immediate action"]
+    G --> E1([End: SOS handled])
+    H --> E1

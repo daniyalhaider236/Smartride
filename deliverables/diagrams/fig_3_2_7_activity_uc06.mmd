@@ -1,0 +1,13 @@
+%%{init: {'flowchart': {'wrappingWidth': 420}}}%%
+flowchart TD
+    S([Start: 20:00 PKT]) --> A["Worker runs provisional advisory GA and publishes preview matches"]
+    A --> B["22:00 skip deadline locks the confirmed roster"]
+    B --> C["22:15 binding run starts under a 120-second watchdog"]
+    C --> D["Hard filters prune gender, capacity and 1.5 km detour violations"]
+    D --> E["DEAP evolves population 100 over 50 generations, tournament k=3"]
+    E --> F{"Converged within timeout?"}
+    F -- No --> G["Greedy baseline matcher runs; SEV-2 incident logged in job_runs"]
+    F -- Yes --> H["Optimized roster committed to carpool_assignments; SEV-0 logged"]
+    G --> H
+    H --> I["FCM assignment notifications dispatched before 22:30 PKT"]
+    I --> E1([End: commuters assigned])

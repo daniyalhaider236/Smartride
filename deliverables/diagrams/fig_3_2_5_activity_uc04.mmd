@@ -1,0 +1,8 @@
+%%{init: {'flowchart': {'wrappingWidth': 420}}}%%
+flowchart TD
+    S([Start]) --> A["Driver sets home neighbourhood origin and university or office destination"]
+    A --> B["Driver sets departure window and maximum detour tolerance"]
+    B --> C["Driver toggles online availability"]
+    C --> D["Backend persists zone corridor and availability window"]
+    D --> E["Driver enters the nightly GA candidate pool"]
+    E --> E1([End: driver available for matching])

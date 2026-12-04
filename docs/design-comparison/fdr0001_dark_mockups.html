@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>SmartRide FDR-0001 dark theme mockups (illustrative)</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+ /* from FDR-0001 */
+ --canvas:#0b0f19;--ok:#10b981;--warn:#f59e0b;--sos:#ef4444;--bezel:rgba(255,255,255,.08);--hair:rgba(255,255,255,.04);
+ /* not in FDR-0001: radii from Genesis Q6.4, violet from Genesis Q6.3, text colours chosen here */
+ --r-out:20px;--r-in:8px;--women:#a855f7;--text:#f1f5f9;--muted:#94a3b8;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#05070d;font-family:'Plus Jakarta Sans',system-ui,sans-serif;color:var(--text);width:1640px;padding:16px;display:flex;gap:16px}
+.col h2{font-size:15px;font-weight:600;color:var(--muted);margin-bottom:8px;height:22px}
+.phone{width:390px;height:844px;overflow:hidden;position:relative;border:1px solid var(--bezel);border-radius:28px;
+ background:radial-gradient(420px 260px at 85% 0%,rgba(16,185,129,.16),transparent 70%),radial-gradient(380px 300px at 0% 75%,rgba(56,189,248,.08),transparent 70%),var(--canvas)}
+.pad{padding:22px 18px}
+h1{font-size:24px;font-weight:800;letter-spacing:-.02em}
+.sub{color:var(--muted);font-size:13px;margin-top:2px}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}
+.dot{width:48px;height:48px;border-radius:50%;border:1px solid var(--bezel);background:rgba(255,255,255,.05);display:grid;place-items:center;font-weight:700}
+/* double bezel card */
+.card{border:1px solid var(--bezel);border-radius:var(--r-out);padding:6px;background:rgba(255,255,255,.03);backdrop-filter:blur(12px);margin-bottom:12px;box-shadow:0 12px 32px rgba(0,0,0,.35)}
+.core{border:1px solid var(--hair);border-radius:14px;background:rgba(255,255,255,.035);padding:13px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.k{font-size:12px;color:var(--muted)}
+.v{font-size:15px;font-weight:600}
+.big{font-size:30px;font-weight:800;font-variant-numeric:tabular-nums}
+.chip{display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:700;padding:5px 10px;border-radius:99px;border:1px solid}
+.g{color:var(--ok);border-color:rgba(16,185,129,.45);background:rgba(16,185,129,.12)}
+.a{color:var(--warn);border-color:rgba(245,158,11,.45);background:rgba(245,158,11,.12)}
+.w{color:#d8b4fe;border-color:rgba(168,85,247,.5);background:rgba(168,85,247,.14)}
+.btn{min-height:52px;border-radius:99px;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:15px;flex:1;border:1px solid var(--bezel);background:rgba(255,255,255,.05)}
+.btn.p{background:var(--ok);color:#04130d;border-color:var(--ok);box-shadow:0 8px 26px rgba(16,185,129,.35)}
+.btn.s{background:var(--sos);color:#fff;border-color:var(--sos);box-shadow:0 8px 26px rgba(239,68,68,.35)}
+.route{position:relative;padding-left:22px}
+.route:before{content:"";position:absolute;left:6px;top:10px;bottom:10px;width:2px;background:linear-gradient(var(--ok),#38bdf8)}
+.stop{position:relative;padding:6px 0}
+.stop:before{content:"";position:absolute;left:-20px;top:13px;width:10px;height:10px;border-radius:50%;background:var(--canvas);border:2px solid var(--ok)}
+.days{display:flex;justify-content:space-between}
+.day{width:42px;height:48px;border-radius:var(--r-in);display:grid;place-items:center;font-weight:700;border:1px solid var(--bezel);color:var(--muted)}
+.day.on{background:var(--ok);color:#04130d;border-color:var(--ok)}
+.sw{width:50px;height:30px;border-radius:99px;background:rgba(255,255,255,.12);position:relative;flex:none}
+.sw:after{content:"";position:absolute;width:24px;height:24px;border-radius:50%;background:#fff;top:3px;left:3px}
+.sw.on{background:var(--women)}.sw.on:after{left:23px}
+.nav{position:absolute;left:12px;right:12px;bottom:12px;height:66px;border-radius:var(--r-out);border:1px solid var(--bezel);background:rgba(20,26,42,.85);display:flex;justify-content:space-around;align-items:center;font-size:12px;color:var(--muted);font-weight:600}
+.nav b{color:var(--ok)}
+.map{height:390px;position:relative}
+.sheet{position:absolute;left:0;right:0;bottom:0;padding:16px;border-top:1px solid var(--bezel);border-radius:28px 28px 0 0;background:rgba(13,18,30,.94)}
+.ring{width:210px;height:210px;margin:8px auto 14px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle,rgba(239,68,68,.28),transparent 70%)}
+.ring div{width:150px;height:150px;border-radius:50%;background:var(--sos);display:grid;place-items:center;text-align:center;font-weight:800;font-size:34px;box-shadow:0 0 0 10px rgba(239,68,68,.18),0 0 50px rgba(239,68,68,.55)}
+</style></head><body>
+
+<div class="col"><h2>1. Rider home</h2><div class="phone"><div class="pad">
+ <div class="top"><div><h1>Good evening, Ayesha</h1><div class="sub">Confirm tomorrow by 10:00 PM</div></div><div class="dot">A</div></div>
+ <div class="card"><div class="core">
+  <div class="row"><span class="chip a">Awaiting confirmation</span><span class="k">Tomorrow</span></div>
+  <div class="big" style="margin:10px 0 4px">08:00 AM</div>
+  <div class="route"><div class="stop"><div class="v">Wapda Town, main gate</div><div class="k">Smart corner pickup</div></div><div class="stop"><div class="v">COMSATS Lahore</div><div class="k">Drop-off</div></div></div>
+  <div class="row" style="margin-top:12px"><div class="btn">Skip</div><div class="btn p">Confirm</div></div>
+  <div class="k" style="margin-top:10px;text-align:center">No reply by 10:00 PM counts as confirmed</div>
+ </div></div>
+ <div class="card"><div class="core"><div class="row"><div><div class="v">Women-only commute</div><div class="k">Verified co-riders and driver</div></div><span class="chip w">Shield on</span></div></div></div>
+ <div class="card"><div class="core"><div class="row"><div><div class="k">Your weekly commute</div><div class="v">Mon to Fri</div></div><span class="chip g">Active</span></div>
+  <div class="days" style="margin-top:10px"><div class="day on">M</div><div class="day on">T</div><div class="day on">W</div><div class="day on">T</div><div class="day on">F</div><div class="day">S</div><div class="day">S</div></div></div></div>
+ <div class="btn">Set up another commute</div>
+</div><div class="nav"><b>Home</b><span>Rides</span><span>Account</span></div></div></div>
+
+<div class="col"><h2>2. Recurring schedule</h2><div class="phone"><div class="pad">
+ <div class="top"><div><h1>Your commute</h1><div class="sub">Set it once, ride every week</div></div><div class="dot">&#8592;</div></div>
+ <div class="card"><div class="core"><div class="route"><div class="stop"><div class="k">Pickup</div><div class="v">Wapda Town, main gate</div></div><div class="stop"><div class="k">Drop-off</div><div class="v">COMSATS Lahore</div></div></div></div></div>
+ <div class="card"><div class="core"><div class="k" style="margin-bottom:8px">Repeat on</div><div class="days"><div class="day on">M</div><div class="day on">T</div><div class="day on">W</div><div class="day on">T</div><div class="day on">F</div><div class="day">S</div><div class="day">S</div></div></div></div>
+ <div class="card"><div class="core"><div class="row"><div><div class="k">Morning pickup</div><div class="big">08:00</div></div><div><div class="k">Evening return</div><div class="big">16:30</div></div></div></div></div>
+ <div class="card"><div class="core"><div class="row"><div><div class="v">Women-only commute</div><div class="k">Phone numbers stay hidden</div></div><div class="sw on"></div></div></div></div>
+ <div class="card"><div class="core"><div class="row"><div><div class="v">Exam mode</div><div class="k">Temporary times for 2 weeks</div></div><div class="sw"></div></div></div></div>
+ <div class="btn p" style="margin-top:6px;min-height:56px">Save weekly schedule</div>
+</div></div></div>
+
+<div class="col"><h2>3. Live trip tracking</h2><div class="phone">
+ <svg class="map" viewBox="0 0 390 390" width="390">
+  <rect width="390" height="390" fill="#0e1424"/>
+  <g stroke="#1c2539" stroke-width="9" fill="none"><path d="M-10 70H400M-10 190H400M-10 300H400M70 -10V400M200 -10V400M320 -10V400M-10 380L400 40"/></g>
+  <path d="M70 330V300H200V190H320V90" stroke="#10b981" stroke-opacity=".16" stroke-width="46" fill="none" stroke-linejoin="round"/>
+  <path d="M70 330V300H200V190H320V90" stroke="#10b981" stroke-width="5" fill="none" stroke-linejoin="round"/>
+  <circle cx="200" cy="240" r="17" fill="#10b981" fill-opacity=".3"/><circle cx="200" cy="240" r="8" fill="#f1f5f9"/>
+  <circle cx="320" cy="90" r="9" fill="#0b0f19" stroke="#10b981" stroke-width="4"/>
+  <text x="305" y="68" fill="#94a3b8" font-size="12" text-anchor="middle">COMSATS</text>
+ </svg>
+ <div style="position:absolute;top:18px;left:16px;right:16px" class="row"><div class="dot" style="background:rgba(11,15,25,.85)">&#8592;</div><span class="chip g" style="background:rgba(11,15,25,.85)">Trip in progress</span></div>
+ <div class="sheet" style="height:470px">
+  <div class="row" style="margin-bottom:12px"><div><div class="k">Arrival at campus</div><div class="big">08:24 AM</div></div><span class="chip g">On time</span></div>
+  <div class="card"><div class="core"><div class="row"><div class="dot">B</div><div style="flex:1"><div class="v">Bilal &middot; 4.9 &#9733;</div><div class="k">White Suzuki Cultus &middot; LEA-1234</div></div><span class="chip g">Verified</span></div></div></div>
+  <div class="card"><div class="core"><div class="route"><div class="stop"><div class="v">Picked up</div><div class="k">Wapda Town, 08:02 AM</div></div><div class="stop"><div class="v">COMSATS Lahore</div><div class="k">About 9 minutes</div></div></div></div></div>
+  <div class="row" style="margin-bottom:12px"><div class="btn">Chat</div><div class="btn">Share live link</div></div>
+  <div class="btn s" style="min-height:56px">Emergency SOS</div>
+ </div></div></div>
+
+<div class="col"><h2>4. Safety and SOS</h2><div class="phone"><div class="pad">
+ <div class="top"><div><h1>Safety</h1><div class="sub">Active trip &middot; Wapda Town to COMSATS</div></div><div class="dot">&#8592;</div></div>
+ <div class="ring"><div>SOS</div></div>
+ <div class="v" style="text-align:center">Hold for 3 seconds</div>
+ <div class="sub" style="text-align:center;margin:4px 20px 16px">Alerts the dispatcher and your emergency contacts with your live location</div>
+ <div class="row" style="margin-bottom:12px"><div class="btn">Send SMS</div><div class="btn">Call Police 15</div></div>
+ <div class="card"><div class="core"><div class="row"><div><div class="v">Ammi</div><div class="k">Emergency contact</div></div><span class="chip g">Added</span></div></div></div>
+ <div class="card"><div class="core"><div class="row"><div><div class="v">Hamza</div><div class="k">Emergency contact</div></div><span class="chip g">Added</span></div></div></div>
+ <div class="card"><div class="core"><div class="row"><div><div class="v">Route monitoring</div><div class="k">300 m corridor and long stops</div></div><span class="chip g">On</span></div></div></div>
+</div></div></div>
+</body></html>

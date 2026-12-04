@@ -1,0 +1,9 @@
+%%{init: {'flowchart': {'wrappingWidth': 420}}}%%
+flowchart TD
+    S([Start: alert raised]) --> A["Alert enters dispatcher queue with state NEW"]
+    A --> B["On-duty dispatcher acknowledges; state ACKNOWLEDGED"]
+    B --> C["Dispatcher investigates; reveals CNIC, photo or phone number"]
+    C --> D["Append-only write issued to sensitive_access_log"]
+    D --> E["Dispatcher resolves with resolution note; state RESOLVED"]
+    E --> F["Backend persists incident state and notifies the commuter"]
+    F --> E1([End: incident closed])

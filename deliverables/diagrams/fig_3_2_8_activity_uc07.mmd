@@ -1,0 +1,12 @@
+%%{init: {'flowchart': {'wrappingWidth': 420}}}%%
+flowchart TD
+    S([Start: nightly batch]) --> A["Worker trains calibrated logistic regression on lead time, history and weather"]
+    A --> B["Model outputs P no-show for each confirmed rider"]
+    B --> C{"P no-show at least 0.65?"}
+    C -- No --> D["Rider remains on primary assignment"]
+    C -- Yes --> E["High-priority interactive reminder 60 minutes before pickup"]
+    E --> F{"Rider confirms within 15 minutes?"}
+    F -- Yes --> D
+    F -- No --> G["Nearest standby backup driver pre-alerted from the pool"]
+    G --> D
+    D --> E1([End: no-show risk mitigated])

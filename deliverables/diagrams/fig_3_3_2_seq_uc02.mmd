@@ -1,0 +1,21 @@
+sequenceDiagram
+    actor D as Driver
+    participant M as Flutter App
+    participant B as FastAPI Backend
+    participant S as Cloudflare R2
+    participant DB as PostgreSQL
+    actor A as Dispatcher
+    participant W as Web Admin
+    D->>M: Capture CNIC, license, vehicle scans
+    M->>B: Request pre-signed upload URL
+    B-->>M: Signed URL (15 min TTL)
+    M->>S: Upload compressed documents
+    M->>B: POST driver profile + document keys
+    B->>DB: INSERT driver_profiles status=PENDING_REVIEW
+    A->>W: Open review queue
+    W->>B: GET pending driver documents
+    B-->>W: Temporary signed URLs
+    A->>W: Approve or reject with canned reason
+    W->>B: POST verification decision
+    B->>DB: UPDATE status, INSERT sensitive_access_log
+    B-->>M: FCM notification of decision

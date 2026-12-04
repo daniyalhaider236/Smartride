@@ -1,0 +1,323 @@
+﻿=== PARAGRAPHS ===
+[0] Style='Normal': Style Guidelines for Final Year Project ReportsSmartRide 
+[1] Style='Subtitle': Final Year Project Proposal
+[2] Style='Subtitle': Session 2023-2027
+[3] Style='Author': A 4th Year Student
+[5] Style='Block Text': A project submitted in partial fulfillment of the requirements for the Degree
+[6] Style='Block Text': of 
+[7] Style='Block Text': BSc. (Hons.)BS in Software Engineering
+[11] Style='Dept': Department of Computer Science
+[12] Style='Dept': COMSATS University Islamabad (CUI), Lahore Campus
+[15] Style='Dept': Project Registration
+[16] Style='Dept': Plagiarism Free Certificate
+[17] Style='Body Text Indent': This is to certify that, I am __Daniyal Haider__ S/D/o __Iftikhar Haider__, group leader of FYP under registration no CUI /FA23-BSE-107/LHR at the Computer Science Department, COMSATS Institute of Information Technology, Lahore. I declare that my FYP proposal is checked by my supervisor and the simi
+[18] Style='Normal': Date: 09-03-2026   Name of Group Leader: _Daniyal Haider_    Signature: 
+[19] Style='Normal': Name of Supervisor: _____Tahir Maqsood_____ Co-Supervisor (if any):_________________
+[20] Style='Normal': Designation:	_____________________ 	Designation:	_____________________
+[21] Style='Normal': Signature:	_____________________ 	Signature:	_____________________
+[23] Style='Normal': ABSTRACT
+[25] Style='Normal': Urban ride hailing services like Uber, Careem and inDrive have revolutionized the way people move by allowing ride booking on demand through mobile apps. These platforms mainly focus on single trip ride requests and dynamic pricing which works pretty good for occasional travel but is not efficient f
+[26] Style='Normal': The problem which has been dealt with in this project is the lack of an intelligent ride scheduling system with the capability of long-term ride scheduling and automatic driver assignment for daily commute. Existing ride hailing platforms do not have specific facilities for monthly ride subscription
+[27] Style='Normal': This project proposes the development of SmartRide which is a mobile application that allows users to book rides on a daily or monthly basis and drivers are able to choose preferred riding areas and availability timings. It includes a Hybrid AI-Driven Scoring Mechanism that combines a rule-based heu
+[28] Style='Normal': The expected outcome of the project is having a fully functional prototype, mobile application, demonstrating intelligent ride assignment, monthly ride schedule, and efficient driver match to solve recurring transportation needs.
+[29] Style='Heading 1': Introduction
+[30] Style='Normal (Web)': Urban ride-hailing platforms have revolutionized the way people travel in their private vehicles by matching people who need rides and those who are willing to drive. Apps like Uber, Careem, and inDrive are efficiently providing on-demand rides but are primarily for users who want a single trip tran
+[31] Style='Normal (Web)': This project is motivated by the need for a system that supports the repetitive scheduling of rides as well as the automated assignment of drivers. SmartRide is trying to make the commuting process easier through the service that lets users book rides for a week, a month or any recurring schedule. D
+[32] Style='Normal (Web)': The scope of SmartRide covers mobile app development, intelligent ride assignment, monthly ride subscribing, driver availability management, carpooling, and matching riders with drivers (optional) based on gender for better comfort and safety. Features that are not included are real-time traffic nav
+[33] Style='Normal (Web)': The solution expected is a working mobile application that will automate the recurrent management of rides, drivers and schedules and give a user-friendly interface. Outcomes include a smooth monthly ride subscription system, less manual intervention and the option for cost-sharing through carpoolin
+[35] Style='Heading 1': Problem Statement
+[36] Style='Normal': Ride-hailing applications such as Uber, Careem, and inDrive have improved urban mobility by enabling users to quickly request rides through mobile platforms. However, these systems are primarily designed for on-demand single trips, requiring users to book a new ride each time they travel. This is no
+[37] Style='Heading 1': Project Objectives
+[38] Style='Normal (Web)': The main objective of SmartRide is to develop a smart, subscription-based mobile platform that automates the daily commute. The specific objectives are as follows:
+[39] Style='Normal (Web)': To develop a recurring ride subscription system that will allow riding without having to make a daily booking manually by enabling the riders to plan on weekly or monthly commutes.
+[40] Style='Normal (Web)': To allow for a baseline rule-based approach to be used for a short period of time to score drivers during periods of cold start, and then switch to the supervised machine-learning approach using the logged matching results, to gradually improve the long-term driver assignment accuracy.
+[41] Style='Normal (Web)': To put into practice a Probabilistic ETA and Buffer Prediction Model to analyze previous traffic data of regular routes to advise on the most optimal times to pick up a passenger, ensure that commuters, who are time-sensitive, arrive on time.
+[42] Style='Normal (Web)': The concept of carpool grouping will be modeled as a multi constraints optimization problem through the use of a GA model which will maximize the route overlap (groups) while strictly enforcing hard constraints: the vehicle capacity, the overlapping time window between the routes, the maximum detour
+[43] Style='Normal (Web)': To improve safety and comfort by implementing a Gender-Specific Security Constraint allowing female drivers to have a specific feature to see only the ride requests by female commuters or riders and to accept them.
+[44] Style='Normal (Web)': To develop a Rider No-Show & Cancellation Risk Prediction Model which uses booking lead time, historical Rider cancellations and weather conditions to proactively match a backup car with those riders most likely to fail to show up and/or to send a reminder to them.
+[45] Style='Normal (Web)': To create a Real-Time Anomaly Detection System automatically identifying the major deviations or unscheduled stops as potential security hazards by comparing the real-time GPS positions with the predetermined recurring route.
+[46] Style='Normal (Web)': To put in place an Automated Driver Reassignment Logic for automatically switching the subscription to a common ride request to a high-ranking driver as backup after anticipating possible "No-Shows" using real-time tracking.
+[47] Style='Normal (Web)': To offer a Fare Negotiation Interface backed by a "Market-Fair" recommendation that utilizes fuel and distance indices in order to facilitate speedy financial transactions between passengers and drivers.
+[48] Style='Heading 1': Related work
+[49] Style='Normal': GPS-enabled mobile applications are used by mobile ride-hailing services to connect drivers and passengers. Users of services like Uber and Careem can request a ride, receive a fare estimate, and use location-based algorithms to automatically match with the closest drivers [1], [2]. Rather than bein
+[50] Style='Normal': inDrive presents a model of fare negotiations where the riders offer a price and the drivers can accept or counter the offer  to facilitate flexible pricing of the two parties. Similar to this, regional companies like Bykea provide inexpensive on-demand transportation by utilizing mobile apps to lin
+[51] Style='Normal': Ride-sharing system research has focused on improving shared mobility and matching drivers and passengers more effectively. Ma and others. proposed real-time ride-sharing algorithms to reduce waiting times and travel costs by matching passengers with similar routes [5], and Santi et al. shown that r
+[53] Style='Heading 2': Comparison Table
+[55] Style='Heading 1': Proposed Methodology and Architecture
+[56] Style='Heading 2': Development Methodology: Agile (Scrum)
+[57] Style='Normal': The Agile Scrum model will be used in the project to enable the project to be developed iteratively and receive feedback frequently. This guarantees that complicated elements such as the AI scoring system can be tested and improved in a cyclic manner.
+[58] Style='Normal': Requirements Analysis: Collection of particular requirements in recurrent ride booking and carpooling.
+[59] Style='Normal': Sprint Planning: Divides the development into two-weeks of work on particular modules such as, User Authentication or Subscription Management.
+[60] Style='Normal': Prototyping: The creation of a mobile prototype that works to reveal basic matching and scheduling features.
+[61] Style='Heading 2': System Architecture:
+[62] Style='Normal': The SmartRide system is based on Client-Server architecture meant to be used in real-time mobile communications.
+[63] Style='Normal': Mobile Front-End: built on cross-platform frameworks (e.g., Flutter or React Native) to work with both Android and iOS users.
+[64] Style='Normal': Backend Server: A Python or Node.js server to perform business operations, fare negotiation, and auto-assignment of drivers.
+[65] Style='Normal': Cloud Database: A real time database (e.g. Firebase or MongoDB) that will store rider profiles, driver availability schedules and preferred areas of operation.
+[66] Style='Normal': External APIs: Google Maps API is used to check compatibility with route, as well as calculate distance.
+[67] Style='Heading 2': Operational Logic & Algorithms:
+[68] Style='Normal': The system is based on an intelligent matching system of Rule-Based AI Scoring Mechanism.
+[69] Style='Normal': Input: This process starts once a rider has booked a repeated ride and selects pickup point as well as destination point and the days of the week.
+[70] Style='Normal': Filtering & Scoring: Identify drivers with available schedule to match the rider's route. A Hybrid AI-Driven Scoring Mechanism is used for Driver assignment. Supervised machine learning classifier (Logistic Regression or Random Forest) is trained using logged matched data from beta testing. A learne
+[71] Style='Normal': Final Score = a . RuleScore + (1 - a) . MLScore 
+[72] Style='Normal': The blending weight 'a' will automatically diminish with the number of training samples, and the system can learn non-linear interactions safely over time. Cancellation Risk Prediction: A binary classi∩¼üer is used to predict riders who are not showing up for a ride based on historical cancellation ra
+[73] Style='Normal': Carpooling Logic: Grouping is activated and works as a combinatorial search using a Genetic Algorithm (DEAP library). The first filter that the candidate groups have to pass is against hard constraints: vehicle capacity, strict time window overlap, a maximum detour limit and the gender-safety prefer
+[74] Style='Heading 2': Implementation Roadmap:
+[75] Style='Normal': Phase 1: registering users and schema design of the database.
+[76] Style='Normal': Phase 2: Introduction of the booking interface recurrence and driver availability management.
+[77] Style='Normal': Phase 3: Phase of AI matching algorithm and fare negotiation chat integration.
+[78] Style='Normal': Phase 4: Testing Carpooling rationale and Gender-based matching filters.
+[80] Style='Heading 1': Success Criterion 
+[81] Style='Normal': 6.1 Functional Benchmarks
+[82] Style='Normal': The success of the project will be determined if the following functional aspects of the application prototype are available when the final evaluation is conducted:
+[83] Style='Normal': User Management: Successful user registration and profile development for both riders and drivers.
+[84] Style='Normal': Recurring Scheduling: Successful registration of pickup locations, destination locations, and designated weekdays for long-term commutes for the riders.
+[85] Style='Normal': Availability Tracking: Successful storage and recall of driver-specific information, such as operating locations and time slots.
+[86] Style='Normal': Intelligent Matching: Successful implementation of the intelligent matching algorithm, which correctly identifies compatible drivers for the rider.
+[87] Style='Normal': Automated Reassignment: Successful implementation of the applicationΓÇÖs ability to automatically reassign a ride to an alternate driver if the original driver is unavailable.
+[88] Style='Normal': Fare Negotiation: Successful implementation of the communication module for fare negotiation.
+[89] Style='Normal': Carpooling Efficiency: Successful implementation of the applicationΓÇÖs ability to create groups of riders with similar routes and time schedules.
+[90] Style='Normal': Notification System: Successful implementation of the applicationΓÇÖs ability to send notifications to both parties for the upcoming ride for the following day
+[91] Style='Normal (Web)': ∩é╖  Safety: "The Anomaly Detection module must identify route deviations with 95% accuracy in simulated tests."
+[92] Style='Normal (Web)': ∩é╖  Punctuality: "The Probabilistic ETA must reduce the 'late-arrival' rate by at least 20% compared to standard distance/speed estimates."
+[93] Style='Normal': 6.2 Verification and Acceptance
+[94] Style='Normal': Success is ultimately verified through:
+[95] Style='Normal': Objective Alignment: Confirming all features satisfy the goals listed in Section 3 of this proposal.
+[96] Style='Normal': Supervisor Demonstration: Providing a live demonstration of the functional mobile application to the project supervisor.
+[97] Style='Heading 1': Team Roles and Responsibilites 
+[98] Style='Normal': The following table 1 details the individual activities and tentative deadlines for each team member throughout the project lifecycle 
+[99] Style='Caption': Table 1. Individual Tasks
+[102] Style='Heading 1': Comparison Picture
+[107] Style='Heading 1': Tools and Technologies
+[108] Style='Normal': This section provides a list of the specific tools and technologies the FYP group plans to utilize for the development, testing, and management of SmartRide.
+[109] Style='Normal': 9.1 Development Frameworks & Languages
+[110] Style='Normal': Flutter / React Native: For building a cross-platform mobile application that ensures a consistent user experience on both Android and iOS.
+[111] Style='Normal': Node.js / Python: To develop the backend server responsible for processing the AI matching logic and fare negotiation.
+[112] Style='Normal': Dart / JavaScript: Basic languages of programming for both frontend and backend development.
+[113] Style='Normal (Web)': Machine Learning: TensorFlow Lite for Anomaly models; Scikit-Learn for ETA, Hybrid Scoring, and Cancellation Risk models; DEAP (Distributed Evolutionary Algorithms in Python) for the Genetic Algorithm optimization.
+[114] Style='Normal (Web)': Data Handling: Libraries like Pandas and NumPy for processing historical traffic data.
+[115] Style='Normal (Web)': Geospatial: Google Maps Roads API (to enhance the detection of anomalies through the ΓÇÿsnapΓÇÖ of GPS positions to the actual road).
+[116] Style='Normal': 9.2 Database & Cloud Services
+[117] Style='Normal': Firebase / MongoDB: A real-time database to store riders, drivers, recurring schedules, and driver availability keeping them in sync.
+[118] Style='Normal': Google Maps Platform API: Used for real-time location tracking, route compatibility analysis for carpooling, and distance calculations.
+[119] Style='Normal': Firebase Cloud Messaging (FCM): To handle daily ride confirmation notifications for both riders and drivers.
+[120] Style='Normal': 9.3 Design & Management Tools
+[121] Style='Normal': Figma / Adobe XD: To design UI/UX, wireframe, and develop the visual prototype of the mobile application.
+[122] Style='Normal': Microsoft Project / Jira: Used for project scheduling, resource allocation, and maintaining the project timeline.
+[123] Style='Normal': GitHub / GitLab: For version control and collaborative code management between team members.
+[124] Style='Normal': 9.4 Documentation & Testing
+[125] Style='Normal': Microsoft Word: Used for drafting the project lifespan (proposal and final report).
+[126] Style='Normal': Turnitin: An important tool to evaluate the AI similarity index and plagiarism in project report's.
+[127] Style='Normal': Postman: To debug and test the algorithm logic and backend APIs.
+[133] Style='Normal': Appendix A
+[134] Style='Normal': Turnitin Plagiarism Report:
+[139] Style='Normal': Appendix B
+[140] Style='Normal': Turnitin AI Report
+
+=== TABLES ===
+Table 0: 11 rows x 7 cols
+  [0,0]: Project ID (for office use)
+  [0,1]: Project ID (for office use)
+  [0,2]: Project ID (for office use)
+  [1,0]: Type of project
+  [1,1]: Type of project
+  [1,2]: Type of project
+  [1,3]: [ x ] Traditional   	          [  ] Industrial		[  ] Continuing
+  [1,4]: [ x ] Traditional   	          [  ] Industrial		[  ] Continuing
+  [1,5]: [ x ] Traditional   	          [  ] Industrial		[  ] Continuing
+  [1,6]: [ x ] Traditional   	          [  ] Industrial		[  ] Continuing
+  [2,0]: Nature of project
+  [2,1]: Nature of project
+  [2,2]: Nature of project
+  [2,3]: [ x ] Development            [  ] Research & Development
+  [2,4]: [ x ] Development            [  ] Research & Development
+  [2,5]: [ x ] Development            [  ] Research & Development
+  [2,6]: [ x ] Development            [  ] Research & Development
+  [3,0]: Sustainable Development Goals(SDGs)
+  [3,1]: Sustainable Development Goals(SDGs)
+  [3,2]: Sustainable Development Goals(SDGs)
+  [3,3]: [  ] Good Health and Well-Being                      [  ] Quality Education 
+[x  ]  Industry, Innovation, and Infrastructure     [  ] Gender Equality
+[  ] Decent Work and Economic Growth           [  
+  [3,4]: [  ] Good Health and Well-Being                      [  ] Quality Education 
+[x  ]  Industry, Innovation, and Infrastructure     [  ] Gender Equality
+[  ] Decent Work and Economic Growth           [  
+  [3,5]: [  ] Good Health and Well-Being                      [  ] Quality Education 
+[x  ]  Industry, Innovation, and Infrastructure     [  ] Gender Equality
+[  ] Decent Work and Economic Growth           [  
+  [3,6]: [  ] Good Health and Well-Being                      [  ] Quality Education 
+[x  ]  Industry, Innovation, and Infrastructure     [  ] Gender Equality
+[  ] Decent Work and Economic Growth           [  
+  [4,0]: Area of specialization
+  [4,1]: Area of specialization
+  [4,2]: Area of specialization
+  [4,3]: [  ] Artificial Intelligence (AI)      [  ] Blockchain               [  ] Cybersecurity
+[  ] Data Science and Analytics    [  ] Game Development
+[  ] Internet of Things (IoT)          [  ]  Natural La
+  [4,4]: [  ] Artificial Intelligence (AI)      [  ] Blockchain               [  ] Cybersecurity
+[  ] Data Science and Analytics    [  ] Game Development
+[  ] Internet of Things (IoT)          [  ]  Natural La
+  [4,5]: [  ] Artificial Intelligence (AI)      [  ] Blockchain               [  ] Cybersecurity
+[  ] Data Science and Analytics    [  ] Game Development
+[  ] Internet of Things (IoT)          [  ]  Natural La
+  [4,6]: [  ] Artificial Intelligence (AI)      [  ] Blockchain               [  ] Cybersecurity
+[  ] Data Science and Analytics    [  ] Game Development
+[  ] Internet of Things (IoT)          [  ]  Natural La
+  [5,0]: Project Group Members
+  [5,1]: Project Group Members
+  [5,2]: Project Group Members
+  [5,3]: Project Group Members
+  [5,4]: Project Group Members
+  [5,5]: Project Group Members
+  [5,6]: Project Group Members
+  [6,0]: Sr.#
+  [6,1]: Reg. #
+  [6,2]: Student Name
+  [6,3]: Student Name
+  [6,4]: Email ID
+  [6,5]: Phone #
+  [6,6]: Signature
+  [7,0]: (i)
+  [7,1]: Group Leader
+  [7,2]: Daniyal Haider
+  [7,3]: Daniyal Haider
+  [7,4]: fa23-bse-107@cuilahore.edu.pk
+  [7,5]: 03004740253
+  [8,0]: (ii)
+  [8,2]: Umer Khalid
+  [8,3]: Umer Khalid
+  [8,4]: fa23-bse-188@cuilahore.edu.pk
+  [8,5]: 03266618138
+  [9,0]: (iii)
+  [10,0]: Declaration:┬áFYP group members have cleared all prerequisite courses For FYP-I  as per their degree requirements.
+For BS (Computer Science), BS (Software Engineering), and BS (Artificial Intelligence)
+  [10,1]: Declaration:┬áFYP group members have cleared all prerequisite courses For FYP-I  as per their degree requirements.
+For BS (Computer Science), BS (Software Engineering), and BS (Artificial Intelligence)
+  [10,2]: Declaration:┬áFYP group members have cleared all prerequisite courses For FYP-I  as per their degree requirements.
+For BS (Computer Science), BS (Software Engineering), and BS (Artificial Intelligence)
+  [10,3]: Declaration:┬áFYP group members have cleared all prerequisite courses For FYP-I  as per their degree requirements.
+For BS (Computer Science), BS (Software Engineering), and BS (Artificial Intelligence)
+  [10,4]: Declaration:┬áFYP group members have cleared all prerequisite courses For FYP-I  as per their degree requirements.
+For BS (Computer Science), BS (Software Engineering), and BS (Artificial Intelligence)
+  [10,5]: Declaration:┬áFYP group members have cleared all prerequisite courses For FYP-I  as per their degree requirements.
+For BS (Computer Science), BS (Software Engineering), and BS (Artificial Intelligence)
+  [10,6]: Declaration:┬áFYP group members have cleared all prerequisite courses For FYP-I  as per their degree requirements.
+For BS (Computer Science), BS (Software Engineering), and BS (Artificial Intelligence)
+Table 1: 11 rows x 7 cols
+  [0,0]: Feature
+  [0,1]: SmartRide (Proposed)
+  [0,2]: Uber
+  [0,3]: Careem
+  [0,4]: inDrive
+  [0,5]: Bykea
+  [0,6]: Ride-Sharing Lit. (Ma et al.)
+  [1,0]: Instant / On-Demand Booking
+  [1,1]: Γ£ö∩╕Å
+  [1,2]: Γ£ö∩╕Å
+  [1,3]: Γ£ö∩╕Å
+  [1,4]: Γ£ö∩╕Å
+  [1,5]: Γ£ö∩╕Å
+  [1,6]: Γ£ö∩╕Å
+  [2,0]: Recurring Scheduling
+  [2,1]: Γ£ö∩╕Å
+  [2,2]: Γ¥î
+  [2,3]: Γ¥î
+  [2,4]: Γ¥î
+  [2,5]: Γ¥î
+  [2,6]: Γ¥î
+  [3,0]: Automated Driver Reassignment
+  [3,1]: Γ£ö∩╕Å
+  [3,2]: Γ¥î
+  [3,3]: Γ¥î
+  [3,4]: Γ¥î
+  [3,5]: Γ¥î
+  [3,6]: Γ¥î
+  [4,0]: Fare Negotiation Interface
+  [4,1]: Γ£ö∩╕Å
+  [4,2]: Γ¥î
+  [4,3]: Γ¥î
+  [4,4]: Γ£ö∩╕Å
+  [4,5]: Γ¥î
+  [4,6]: Γ¥î
+  [5,0]: Organized Carpooling / Route Clustering
+  [5,1]: Γ£ö∩╕Å
+  [5,2]: Γ¥î
+  [5,3]: Γ¥î
+  [5,4]: Γ¥î
+  [5,5]: Γ¥î
+  [5,6]: Γ£ö∩╕Å
+  [6,0]: Real-Time Route Anomaly Detection
+  [6,1]: Γ£ö∩╕Å
+  [6,2]: Γ¥î
+  [6,3]: Γ¥î
+  [6,4]: Γ¥î
+  [6,5]: Γ¥î
+  [6,6]: Γ¥î
+  [7,0]: Gender-Specific Security Constraint
+  [7,1]: Γ£ö∩╕Å
+  [7,2]: Γ¥î
+  [7,3]: Γ¥î
+  [7,4]: Γ¥î
+  [7,5]: Γ¥î
+  [7,6]: Γ¥î
+  [8,0]: Hybrid ML Driver Scoring
+  [8,1]: Γ£ö∩╕Å
+  [8,2]: Γ¥î
+  [8,3]: Γ¥î
+  [8,4]: Γ¥î
+  [8,5]: Γ¥î
+  [8,6]: Γ¥î
+  [9,0]: Predictive Cancellation Risk Mitigation
+  [9,1]: Γ£ö∩╕Å
+  [9,2]: Γ¥î
+  [9,3]: Γ¥î
+  [9,4]: Γ¥î
+  [9,5]: Γ¥î
+  [9,6]: Γ¥î
+  [10,0]: Constraint-Based Genetic Carpool Optimization
+  [10,1]: Γ£ö∩╕Å
+  [10,2]: Γ¥î
+  [10,3]: Γ¥î
+  [10,4]: Γ¥î
+  [10,5]: Γ¥î
+  [10,6]: Γ¥î
+Table 2: 17 rows x 3 cols
+  [0,0]: Team Member
+  [0,1]: Activity
+  [0,2]: Tentative Date
+  [1,0]: Team Member 1
+  [1,1]: Activity 01: Literature survey and Software Requirement Specification (SRS) documentation.
+  [1,2]: August 2026
+  [2,0]: (Group Leader & Backend Architect)
+  [2,1]: Activity 02: Design of Modular Database Schema (User, Subscription, Ride, and Payment modules).
+  [2,2]: September 2026
+  [3,1]: Activity 03: Development of the Authentication & Gender-Verification Module (Firebase/Identity logic).
+  [3,2]: October 2026
+  [4,1]: Activity 04: Coding the Hybrid AI-Driven Scoring Mechanism, data logging pipeline, and Rider Cancellation Risk Prediction Model.
+  [4,2]: November 2026
+  [5,1]: Activity 05: Implementation of the Route Anomaly Detection Module using spatial-temporal analysis.
+  [5,2]: January 2027
+  [6,1]: Activity 06: Creation of RESTful API Endpoints for frontend-backend communication and synchronization.
+  [6,2]: March 2027
+  [7,1]: Activity 07: Performing Unit & Integration Testing on all backend micro-services.
+  [7,2]: April 2027
+  [8,1]: Activity 08: Documentation of code, final project report, and system deployment.
+  [8,2]: May 2027
+  [9,0]: Team Member 2
+  [9,1]: Activity 01: Analysis of existing UI/UX frameworks and high-level System Design (UML Diagrams).
+  [9,2]: August 2026
+  [10,0]: (Lead Developer & AI Specialist)
+  [10,1]: Activity 02: Development of the Rider/Driver UI Components (Modular design system).
+  [10,2]: October 2026
+  [11,1]: Activity 03: Coding the Subscription Management Dashboard for weekly/monthly ride tracking.
+  [11,2]: November 2026
+  [12,1]: Activity 04: Developing the Fare Negotiation & Bidding Module with suggested pricing logic.
+  [12,2]: December 2026
+  [13,1]: Activity 05: Integration of Probabilistic ETA Prediction using historical traffic data models.
+  [13,2]: February 2027
+  [14,1]: Activity 06: Implementation of the Multi-Constraint Carpool Optimization algorithm using the DEAP library.
+  [14,2]: March 2027
+  [15,1]: Activity 07: Designing the Admin Monitoring Dashboard for real-time anomaly tracking.
+  [15,2]: April 2027
+  [16,1]: Activity 08: Final UI/UX refinement, Beta Testing, and generating Turnitin/AI reports.
+  [16,2]: May 2027

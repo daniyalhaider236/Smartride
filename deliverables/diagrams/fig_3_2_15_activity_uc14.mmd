@@ -1,0 +1,8 @@
+%%{init: {'flowchart': {'wrappingWidth': 420}}}%%
+flowchart TD
+    S([Start: trip completed]) --> A["Rider and driver submit two-way 5-star ratings with behaviour tags"]
+    A --> B["Ratings stored against the daily ride instance"]
+    B --> C["Scoring service recomputes explainable RuleScore components"]
+    C --> D["Nightly recalibration updates the alpha-decay blended score"]
+    D --> E["Backend updates punctuality_score and future matching priority"]
+    E --> E1([End: scores refreshed])

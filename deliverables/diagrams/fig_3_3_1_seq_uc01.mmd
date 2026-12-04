@@ -1,0 +1,19 @@
+sequenceDiagram
+    actor U as Rider/Driver
+    participant M as Flutter App
+    participant F as Firebase Auth
+    participant B as FastAPI Backend
+    participant DB as PostgreSQL
+    participant R as Redis
+    U->>M: Enter phone number
+    M->>F: Request SMS OTP
+    F-->>U: SMS code
+    U->>M: Enter OTP
+    M->>F: Verify OTP, obtain ID token
+    M->>B: POST /api/v1/auth/exchange-firebase-token
+    B->>F: Verify ID token (Admin SDK)
+    B->>DB: SELECT or INSERT user record
+    B->>B: Sign SmartRide JWT pair
+    B-->>M: access_token (15 min), refresh_token (30 days)
+    M->>M: Store tokens in flutter_secure_storage
+    Note over B,R: Revoked refresh tokens blacklisted in Redis

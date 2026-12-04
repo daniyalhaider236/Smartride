@@ -1,0 +1,10 @@
+%%{init: {'flowchart': {'wrappingWidth': 420}}}%%
+flowchart TD
+    S([Start: 20:00 PKT]) --> A["Worker sends evening confirmation push via FCM"]
+    A --> B{"Rider acts before 22:00?"}
+    B -- Tap Skip --> C["Backend extends subscription or credits simulated wallet"]
+    B -- Confirm or silence --> D["22:00 backend locks ride instance status as CONFIRMED"]
+    C --> E["Roster adjusted for the next nightly run"]
+    D --> F["22:15 rider included in binding GA roster"]
+    E --> E1([End: daily roster finalised])
+    F --> E1

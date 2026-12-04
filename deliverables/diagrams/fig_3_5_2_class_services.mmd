@@ -1,0 +1,37 @@
+classDiagram
+    direction LR
+    class CarpoolGroup {
+        +UUID id
+        +int available_seats
+        +float detour_km
+    }
+    class DailyRideInstance {
+        +UUID id
+        +UUID subscription_id
+        +UUID carpool_group_id
+        +date service_date
+        +string status
+        +Decimal fare_agreed
+    }
+    class Booking {
+        +UUID id
+        +UUID ride_instance_id
+        +UUID rider_id
+        +string status
+    }
+    class TelemetryLog {
+        +UUID ride_id
+        +Point location
+        +float speed
+        +datetime event_time
+        +datetime received_at
+    }
+    class TripAnomaly {
+        +UUID ride_id
+        +string anomaly_type
+        +string state
+    }
+    CarpoolGroup "1" --> "*" DailyRideInstance : schedules
+    DailyRideInstance "1" --> "*" Booking : reserves
+    DailyRideInstance "1" --> "*" TelemetryLog : records
+    DailyRideInstance "1" --> "*" TripAnomaly : may raise

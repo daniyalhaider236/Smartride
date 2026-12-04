@@ -1,0 +1,271 @@
+{
+  "task_id": "SMART-RIDE-PROPOSAL-UPDATE",
+  "source": "D:\\UBERMENSCH\\SmartRide (Final Version).docx",
+  "output": "D:\\UBERMENSCH\\SmartRide Proposal Final Version - Updated.docx",
+  "source_sha256": "7ff7d4a10a2046392d18de490f2373ac697ca664ea4e4b78a91bd261cc080c3c",
+  "output_sha256": "a2d67313b191dc7a353522aa4052f9a8bbef8f20bd2a79539672442d329f2c16",
+  "replacement_count": 29,
+  "changes": [
+    {
+      "id": "C01",
+      "location": "P027",
+      "old": "and maximizing the sharing of the routes in the booking",
+      "new": "and minimizing cumulative detour while accounting for cost savings and driver safety ratings",
+      "source": "AIDR-0001 §2.2",
+      "paragraph_before": "This project proposes the development of SmartRide which is a mobile application that allows users to book rides on a daily or monthly basis and drivers are able to choose preferred riding areas and availability timings. It includes a Hybrid AI-Driven Scoring Mechanism that combines a rule-based heuristic with a supervised machine learning classifier to optimally assign drivers and gradually increase their accuracy based on acquired beta test data. To guarantee reliability, the platform has a predictive risk model designed to predict and reduce driver and rider “no-shows”. Furthermore, the system allows for optional carpooling, which is realized by a Multi-Constraint Optimization Algorithm, taking care of all the constraints: capacity, time-window and gender-safety, and maximizing the sharing of the routes in the booking, using a Genetic Algorithm as an optimization algorithm.",
+      "paragraph_after": "This project proposes the development of SmartRide which is a mobile application that allows users to book rides on a daily or monthly basis and drivers are able to choose preferred riding areas and availability timings. It includes a Hybrid AI-Driven Scoring Mechanism that combines a rule-based heuristic with a supervised machine learning classifier to optimally assign drivers and gradually increase their accuracy based on acquired beta test data. To guarantee reliability, the platform has a predictive risk model designed to predict and reduce driver and rider “no-shows”. Furthermore, the system allows for optional carpooling, which is realized by a Multi-Constraint Optimization Algorithm, taking care of all the constraints: capacity, time-window and gender-safety, and minimizing cumulative detour while accounting for cost savings and driver safety ratings, using a Genetic Algorithm as an optimization algorithm."
+    },
+    {
+      "id": "C02",
+      "location": "P031",
+      "old": "Logistic Regression or Random Forests",
+      "new": "Logistic Regression or Gradient Boosting",
+      "source": "AIDR-0002 §2.2",
+      "paragraph_before": "This project is motivated by the need for a system that supports the repetitive scheduling of rides as well as the automated assignment of drivers. SmartRide is trying to make the commuting process easier through the service that lets users book rides for a week, a month or any recurring schedule. Drivers can allocate the preferred operating areas and the time slots to be available, which addresses better utilization of driver's resources and satisfaction. A Hybrid AI-Driven Scoring Mechanism is based upon algorithms such as Logistic Regression or Random Forests that are able to rank and match drivers based on their real driving data. The platform further moves from a reactive to a proactive system reliability, with a Rider No-Show & Cancellation Risk Prediction Model, avoiding the waste of driver resources.",
+      "paragraph_after": "This project is motivated by the need for a system that supports the repetitive scheduling of rides as well as the automated assignment of drivers. SmartRide is trying to make the commuting process easier through the service that lets users book rides for a week, a month or any recurring schedule. Drivers can allocate the preferred operating areas and the time slots to be available, which addresses better utilization of driver's resources and satisfaction. A Hybrid AI-Driven Scoring Mechanism is based upon algorithms such as Logistic Regression or Gradient Boosting that are able to rank and match drivers based on their real driving data. The platform further moves from a reactive to a proactive system reliability, with a Rider No-Show & Cancellation Risk Prediction Model, avoiding the waste of driver resources."
+    },
+    {
+      "id": "C03",
+      "location": "P040",
+      "old": "and then switch to the supervised machine-learning approach",
+      "new": "and then blend it with the supervised machine-learning approach",
+      "source": "AIDR-0002 §2.1",
+      "paragraph_before": "To allow for a baseline rule-based approach to be used for a short period of time to score drivers during periods of cold start, and then switch to the supervised machine-learning approach using the logged matching results, to gradually improve the long-term driver assignment accuracy.",
+      "paragraph_after": "To allow for a baseline rule-based approach to be used for a short period of time to score drivers during periods of cold start, and then blend it with the supervised machine-learning approach using the logged matching results, to gradually improve the long-term driver assignment accuracy."
+    },
+    {
+      "id": "C04",
+      "location": "P042",
+      "old": "which will maximize the route overlap (groups)",
+      "new": "which will minimize cumulative detour while accounting for cost savings and driver safety ratings",
+      "source": "AIDR-0001 §2.2",
+      "paragraph_before": "The concept of carpool grouping will be modeled as a multi constraints optimization problem through the use of a GA model which will maximize the route overlap (groups) while strictly enforcing hard constraints: the vehicle capacity, the overlapping time window between the routes, the maximum detour between the routes and the preferences for security based on gender.",
+      "paragraph_after": "The concept of carpool grouping will be modeled as a multi constraints optimization problem through the use of a GA model which will minimize cumulative detour while accounting for cost savings and driver safety ratings while strictly enforcing hard constraints: the vehicle capacity, the overlapping time window between the routes, the maximum detour between the routes and the preferences for security based on gender."
+    },
+    {
+      "id": "C05",
+      "location": "P045",
+      "old": "automatically identifying the major deviations or unscheduled stops as potential security hazards by comparing the real-time GPS positions with the predetermined recurring route.",
+      "new": "automatically identifying the major deviations or unscheduled stops as potential security hazards by comparing the real-time GPS positions with the predetermined recurring route. Route deviations require at least 60 seconds outside a 300-meter corridor, and unplanned stops require speed below 3 km/h for at least 300 seconds outside scheduled zones. SOS and anomaly events are persisted before alerts are sent to the dispatcher and emergency contacts, with an Android SMS Intent fallback containing a live tracking URL.",
+      "source": "AIDR-0003 §§2.1–2.3; ADR-0003 §2.3; ADR-0002 §2.3",
+      "paragraph_before": "To create a Real-Time Anomaly Detection System automatically identifying the major deviations or unscheduled stops as potential security hazards by comparing the real-time GPS positions with the predetermined recurring route.",
+      "paragraph_after": "To create a Real-Time Anomaly Detection System automatically identifying the major deviations or unscheduled stops as potential security hazards by comparing the real-time GPS positions with the predetermined recurring route. Route deviations require at least 60 seconds outside a 300-meter corridor, and unplanned stops require speed below 3 km/h for at least 300 seconds outside scheduled zones. SOS and anomaly events are persisted before alerts are sent to the dispatcher and emergency contacts, with an Android SMS Intent fallback containing a live tracking URL."
+    },
+    {
+      "id": "C06",
+      "location": "P063",
+      "old": " built on cross-platform frameworks (e.g., Flutter or React Native) to work with both Android and iOS users.",
+      "new": " Flutter 3.24+ (Dart 3.5+) with Riverpod 2.x, using one codebase for Android and iOS and prioritizing Android for live campus trials.",
+      "source": "ADR-0003 §§2.1, 3",
+      "paragraph_before": "Mobile Front-End: built on cross-platform frameworks (e.g., Flutter or React Native) to work with both Android and iOS users.",
+      "paragraph_after": "Mobile Front-End: Flutter 3.24+ (Dart 3.5+) with Riverpod 2.x, using one codebase for Android and iOS and prioritizing Android for live campus trials."
+    },
+    {
+      "id": "C07",
+      "location": "P064",
+      "old": " A Python or Node.js server to perform business operations, fare negotiation, and auto-assignment of drivers.",
+      "new": " A Python 3.12 + FastAPI modular monolith to perform business operations, fare negotiation, and auto-assignment of drivers.",
+      "source": "ADR-0001 §§2.1, 3",
+      "paragraph_before": "Backend Server: A Python or Node.js server to perform business operations, fare negotiation, and auto-assignment of drivers.",
+      "paragraph_after": "Backend Server: A Python 3.12 + FastAPI modular monolith to perform business operations, fare negotiation, and auto-assignment of drivers."
+    },
+    {
+      "id": "C08",
+      "location": "P065",
+      "old": " A real time database (e.g. Firebase or MongoDB) that will store rider profiles, driver availability schedules and preferred areas of operation.",
+      "new": " PostgreSQL 16 with PostGIS 3.4 to store rider profiles, driver availability schedules and preferred areas of operation.",
+      "source": "ADR-0002 §§2.1–2.2",
+      "paragraph_before": "Cloud Database: A real time database (e.g. Firebase or MongoDB) that will store rider profiles, driver availability schedules and preferred areas of operation.",
+      "paragraph_after": "Cloud Database: PostgreSQL 16 with PostGIS 3.4 to store rider profiles, driver availability schedules and preferred areas of operation."
+    },
+    {
+      "id": "C09",
+      "location": "P068",
+      "old": "Rule-Based AI Scoring Mechanism",
+      "new": "Hybrid AI-Driven Scoring Mechanism",
+      "source": "AIDR-0002 §2",
+      "paragraph_before": "The system is based on an intelligent matching system of Rule-Based AI Scoring Mechanism.",
+      "paragraph_after": "The system is based on an intelligent matching system of Hybrid AI-Driven Scoring Mechanism."
+    },
+    {
+      "id": "C10",
+      "location": "P070",
+      "old": "Supervised machine learning classifier (Logistic Regression or Random Forest) is trained",
+      "new": "A calibrated supervised machine-learning classifier (Logistic Regression or Gradient Boosting) is trained",
+      "source": "AIDR-0002 §2.2",
+      "paragraph_before": "Filtering & Scoring: Identify drivers with available schedule to match the rider's route. A Hybrid AI-Driven Scoring Mechanism is used for Driver assignment. Supervised machine learning classifier (Logistic Regression or Random Forest) is trained using logged matched data from beta testing. A learned score is combined with a cold-start score fallback, according to the following formula: ",
+      "paragraph_after": "Filtering & Scoring: Identify drivers with available schedule to match the rider's route. A Hybrid AI-Driven Scoring Mechanism is used for Driver assignment. A calibrated supervised machine-learning classifier (Logistic Regression or Gradient Boosting) is trained using logged matched data from beta testing. A learned score is combined with a cold-start score fallback, according to the following formula: "
+    },
+    {
+      "id": "C11",
+      "location": "P072",
+      "old": "The blending weight 'a' will automatically diminish with the number of training samples, and the system can learn non-linear interactions safely over time.",
+      "new": "The blending weight 'a' is max(0.2, 1.0 - N_trips/30), so the heuristic contribution decreases with completed trips while retaining a 20% minimum.",
+      "source": "AIDR-0002 §2.1",
+      "paragraph_before": "The blending weight 'a' will automatically diminish with the number of training samples, and the system can learn non-linear interactions safely over time. Cancellation Risk Prediction: A binary classiﬁer is used to predict riders who are not showing up for a ride based on historical cancellation rates and booking lead times of the riders. Any high-risk output is automatically followed by proactive interventions, like providing the driver with a backup carpool match offer.Automated Assignment: This is notified to the highest-ranking driver and in case of unavailability, the system will assign the ride to the next best match automatically.",
+      "paragraph_after": "The blending weight 'a' is max(0.2, 1.0 - N_trips/30), so the heuristic contribution decreases with completed trips while retaining a 20% minimum. Cancellation Risk Prediction: A binary classiﬁer is used to predict riders who are not showing up for a ride based on historical cancellation rates and booking lead times of the riders. Any high-risk output is automatically followed by proactive interventions, like providing the driver with a backup carpool match offer.Automated Assignment: This is notified to the highest-ranking driver and in case of unavailability, the system will assign the ride to the next best match automatically."
+    },
+    {
+      "id": "C12",
+      "location": "P073",
+      "old": "Only feasible groups are then optimized to maximize overlap of routes and to minimize added distance.",
+      "new": "Only feasible groups are then optimized to minimize cumulative detour while maximizing cost savings and driver safety ratings.",
+      "source": "AIDR-0001 §2.2",
+      "paragraph_before": "Carpooling Logic: Grouping is activated and works as a combinatorial search using a Genetic Algorithm (DEAP library). The first filter that the candidate groups have to pass is against hard constraints: vehicle capacity, strict time window overlap, a maximum detour limit and the gender-safety preference. Only feasible groups are then optimized to maximize overlap of routes and to minimize added distance.",
+      "paragraph_after": "Carpooling Logic: Grouping is activated and works as a combinatorial search using a Genetic Algorithm (DEAP library). The first filter that the candidate groups have to pass is against hard constraints: vehicle capacity, strict time window overlap, a maximum detour limit and the gender-safety preference. Only feasible groups are then optimized to minimize cumulative detour while maximizing cost savings and driver safety ratings."
+    },
+    {
+      "id": "C13",
+      "location": "P077",
+      "old": " Phase of AI matching algorithm and fare negotiation chat integration.",
+      "new": " AI matching algorithm and fare negotiation chat integration, with a dedicated APScheduler 3.x worker running provisional matching at 20:00 and binding optimization at 22:15 after the 22:00 confirmation lock.",
+      "source": "ADR-0005 §§2.1–2.2",
+      "paragraph_before": "Phase 3: Phase of AI matching algorithm and fare negotiation chat integration.",
+      "paragraph_after": "Phase 3: AI matching algorithm and fare negotiation chat integration, with a dedicated APScheduler 3.x worker running provisional matching at 20:00 and binding optimization at 22:15 after the 22:00 confirmation lock."
+    },
+    {
+      "id": "C14",
+      "location": "P086",
+      "old": " Successful implementation of the intelligent matching algorithm, which correctly identifies compatible drivers for the rider.",
+      "new": " Successful implementation of the intelligent matching algorithm, which correctly identifies compatible drivers for the rider. Driver risk classifiers must achieve a Brier Score below 0.15 with reliability diagrams.",
+      "source": "AIDR-0002 §2.2",
+      "paragraph_before": "Intelligent Matching: Successful implementation of the intelligent matching algorithm, which correctly identifies compatible drivers for the rider.",
+      "paragraph_after": "Intelligent Matching: Successful implementation of the intelligent matching algorithm, which correctly identifies compatible drivers for the rider. Driver risk classifiers must achieve a Brier Score below 0.15 with reliability diagrams."
+    },
+    {
+      "id": "C15",
+      "location": "P089",
+      "old": " Successful implementation of the application’s ability to create groups of riders with similar routes and time schedules.",
+      "new": " Successful implementation of the application’s ability to create groups of riders with similar routes and time schedules. The Genetic Algorithm must demonstrate at least 65% route overlap efficiency improvement and lower mean detour time than the greedy baseline on synthetic and real campus commute rosters.",
+      "source": "AIDR-0001 §2.3",
+      "paragraph_before": "Carpooling Efficiency: Successful implementation of the application’s ability to create groups of riders with similar routes and time schedules.",
+      "paragraph_after": "Carpooling Efficiency: Successful implementation of the application’s ability to create groups of riders with similar routes and time schedules. The Genetic Algorithm must demonstrate at least 65% route overlap efficiency improvement and lower mean detour time than the greedy baseline on synthetic and real campus commute rosters."
+    },
+    {
+      "id": "C16",
+      "location": "T2R3C1",
+      "old": " (Firebase/Identity logic).",
+      "new": " (Firebase Phone OTP with FastAPI JWT exchange).",
+      "source": "ADR-0001 §2.3",
+      "paragraph_before": "Activity 03: Development of the Authentication & Gender-Verification Module (Firebase/Identity logic).",
+      "paragraph_after": "Activity 03: Development of the Authentication & Gender-Verification Module (Firebase Phone OTP with FastAPI JWT exchange)."
+    },
+    {
+      "id": "C17",
+      "location": "T2R7C1",
+      "old": " on all backend micro-services.",
+      "new": " on all backend modular-monolith modules.",
+      "source": "ADR-0001 §§2, 3",
+      "paragraph_before": "Activity 07: Performing Unit & Integration Testing on all backend micro-services.",
+      "paragraph_after": "Activity 07: Performing Unit & Integration Testing on all backend modular-monolith modules."
+    },
+    {
+      "id": "C18",
+      "location": "T2R15C1",
+      "old": "Admin Monitoring Dashboard",
+      "new": "Web Admin & Operations Dispatcher Portal (Vite + React + MapLibre GL JS)",
+      "source": "ADR-0004 §§2.1–2.3",
+      "paragraph_before": "Activity 07: Designing the Admin Monitoring Dashboard for real-time anomaly tracking.",
+      "paragraph_after": "Activity 07: Designing the Web Admin & Operations Dispatcher Portal (Vite + React + MapLibre GL JS) for real-time anomaly tracking."
+    },
+    {
+      "id": "C19",
+      "location": "T2R15C2",
+      "old": "April 2027",
+      "new": "March 2027",
+      "source": "ADR-0004 §2.4",
+      "paragraph_before": "April 2027",
+      "paragraph_after": "March 2027"
+    },
+    {
+      "id": "C20",
+      "location": "P110",
+      "old": "Flutter / React Native",
+      "new": "Flutter 3.24+ (Dart 3.5+)",
+      "source": "ADR-0003 §2.1",
+      "paragraph_before": "Flutter / React Native: For building a cross-platform mobile application that ensures a consistent user experience on both Android and iOS.",
+      "paragraph_after": "Flutter 3.24+ (Dart 3.5+): For building a cross-platform mobile application that ensures a consistent user experience on both Android and iOS."
+    },
+    {
+      "id": "C21",
+      "location": "P111",
+      "old": "Node.js / Python",
+      "new": "Python 3.12 + FastAPI",
+      "source": "ADR-0001 §2.1",
+      "paragraph_before": "Node.js / Python: To develop the backend server responsible for processing the AI matching logic and fare negotiation.",
+      "paragraph_after": "Python 3.12 + FastAPI: To develop the backend server responsible for processing the AI matching logic and fare negotiation."
+    },
+    {
+      "id": "C22a",
+      "location": "P112",
+      "old": "Dart / JavaScript",
+      "new": "Dart / Python / TypeScript",
+      "source": "ADR-0001 §2.1; ADR-0004 §2.1; ADR-0005 §2.1",
+      "paragraph_before": "Dart / JavaScript: Basic languages of programming for both frontend and backend development.",
+      "paragraph_after": "Dart / Python / TypeScript: Basic languages of programming for both frontend and backend development."
+    },
+    {
+      "id": "C22b",
+      "location": "P112",
+      "old": "Basic languages of programming for both frontend and backend development.",
+      "new": "Used for the Flutter mobile app, FastAPI backend and worker, and Vite + React web admin portal.",
+      "source": "ADR-0001 §2.1; ADR-0004 §2.1; ADR-0005 §2.1",
+      "paragraph_before": "Dart / Python / TypeScript: Basic languages of programming for both frontend and backend development.",
+      "paragraph_after": "Dart / Python / TypeScript: Used for the Flutter mobile app, FastAPI backend and worker, and Vite + React web admin portal."
+    },
+    {
+      "id": "C23a",
+      "location": "P113",
+      "old": "Machine Learning:",
+      "new": "Geospatial Analysis & Machine Learning:",
+      "source": "AIDR-0003 §2",
+      "paragraph_before": "Machine Learning: TensorFlow Lite for Anomaly models; Scikit-Learn for ETA, Hybrid Scoring, and Cancellation Risk models; DEAP (Distributed Evolutionary Algorithms in Python) for the Genetic Algorithm optimization.",
+      "paragraph_after": "Geospatial Analysis & Machine Learning: TensorFlow Lite for Anomaly models; Scikit-Learn for ETA, Hybrid Scoring, and Cancellation Risk models; DEAP (Distributed Evolutionary Algorithms in Python) for the Genetic Algorithm optimization."
+    },
+    {
+      "id": "C23b",
+      "location": "P113",
+      "old": "TensorFlow Lite for Anomaly models; Scikit-Learn for ETA, Hybrid Scoring, and Cancellation Risk models;",
+      "new": "Shapely/PostGIS for deterministic route anomaly detection; Scikit-Learn for ETA and calibrated Logistic Regression / Gradient Boosting for Hybrid Scoring and Cancellation Risk models;",
+      "source": "AIDR-0003 §2; AIDR-0002 §2.2",
+      "paragraph_before": "Geospatial Analysis & Machine Learning: TensorFlow Lite for Anomaly models; Scikit-Learn for ETA, Hybrid Scoring, and Cancellation Risk models; DEAP (Distributed Evolutionary Algorithms in Python) for the Genetic Algorithm optimization.",
+      "paragraph_after": "Geospatial Analysis & Machine Learning: Shapely/PostGIS for deterministic route anomaly detection; Scikit-Learn for ETA and calibrated Logistic Regression / Gradient Boosting for Hybrid Scoring and Cancellation Risk models; DEAP (Distributed Evolutionary Algorithms in Python) for the Genetic Algorithm optimization."
+    },
+    {
+      "id": "C24",
+      "location": "P115",
+      "old": "Google Maps Roads API (to enhance the detection of anomalies through the ‘snap’ of GPS positions to the actual road).",
+      "new": "Google Maps Roads API is used only for deferred background road snapping for trip summaries and audit evidence, never for real-time anomaly detection.",
+      "source": "AIDR-0003 §2.2",
+      "paragraph_before": "Geospatial: Google Maps Roads API (to enhance the detection of anomalies through the ‘snap’ of GPS positions to the actual road).",
+      "paragraph_after": "Geospatial: Google Maps Roads API is used only for deferred background road snapping for trip summaries and audit evidence, never for real-time anomaly detection."
+    },
+    {
+      "id": "C25a",
+      "location": "P117",
+      "old": "Firebase / MongoDB",
+      "new": "PostgreSQL 16 + PostGIS 3.4",
+      "source": "ADR-0002 §2.1",
+      "paragraph_before": "Firebase / MongoDB: A real-time database to store riders, drivers, recurring schedules, and driver availability keeping them in sync.",
+      "paragraph_after": "PostgreSQL 16 + PostGIS 3.4: A real-time database to store riders, drivers, recurring schedules, and driver availability keeping them in sync."
+    },
+    {
+      "id": "C25b",
+      "location": "P117",
+      "old": ": A real-time database to store riders, drivers, recurring schedules, and driver availability keeping them in sync.",
+      "new": ": The primary relational and geospatial database for riders, drivers, recurring schedules, and driver availability. Redis 7.x is limited to ephemeral GPS cursors and API rate limiting.",
+      "source": "ADR-0002 §§2.1–2.3",
+      "paragraph_before": "PostgreSQL 16 + PostGIS 3.4: A real-time database to store riders, drivers, recurring schedules, and driver availability keeping them in sync.",
+      "paragraph_after": "PostgreSQL 16 + PostGIS 3.4: The primary relational and geospatial database for riders, drivers, recurring schedules, and driver availability. Redis 7.x is limited to ephemeral GPS cursors and API rate limiting."
+    },
+    {
+      "id": "C26",
+      "location": "P118",
+      "old": ": Used for real-time location tracking, route compatibility analysis for carpooling, and distance calculations.",
+      "new": ": Used for initial route distance calculations, route compatibility analysis for carpooling, and polyline generation.",
+      "source": "config/project-profile.json §6; AIDR-0003 §2.2",
+      "paragraph_before": "Google Maps Platform API: Used for real-time location tracking, route compatibility analysis for carpooling, and distance calculations.",
+      "paragraph_after": "Google Maps Platform API: Used for initial route distance calculations, route compatibility analysis for carpooling, and polyline generation."
+    }
+  ]
+}

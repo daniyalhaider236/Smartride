@@ -1,0 +1,10 @@
+%%{init: {'flowchart': {'wrappingWidth': 420}}}%%
+flowchart TD
+    S([Start: 45 min before pickup]) --> A["Monitor detects primary driver has not initiated the route"]
+    A --> B["Primary driver alerted; still inactive at 30 minutes"]
+    B --> C["Backend queries top-3 ranked backup drivers from hybrid scoring pool"]
+    C --> D{"A backup accepts by 20 minutes?"}
+    D -- Yes --> E["Subscription transferred; rider notified of new captain and ETA"]
+    D -- No --> F["Trip converted to surge single broadcast across the corridor"]
+    F --> E
+    E --> E1([End: subscription reassigned])

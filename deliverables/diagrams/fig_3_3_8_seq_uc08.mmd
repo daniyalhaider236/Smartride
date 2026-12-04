@@ -1,0 +1,20 @@
+sequenceDiagram
+    participant B as FastAPI Backend
+    participant DB as PostgreSQL
+    participant F as FCM
+    actor DR as Primary Driver
+    actor BK as Backup Driver
+    actor R as Rider
+    B->>DB: Check primary driver activity at pickup minus 45 min
+    alt Primary inactive
+        B->>F: Alert primary driver
+        B->>DB: Re-check at pickup minus 30 min
+        alt Still inactive
+            B->>DB: Query top-3 backups by hybrid score
+            B->>F: Offer trip to backups
+            BK-->>B: Accept (first wins, FOR UPDATE lock)
+            B->>DB: Reassign ride instance
+            B->>F: Notify rider of new driver
+        end
+    end
+    Note over B,DB: If no backup accepts by pickup minus 20 min: surge single broadcast

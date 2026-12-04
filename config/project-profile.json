@@ -1,0 +1,231 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "name": "SmartRide Project Profile Specification",
+  "version": "2.1.0",
+  "description": "Architectural passport governing the SmartRide platform under Heisenberg OS v3.0.0.",
+  
+  "project_meta": {
+    "project_name": "SmartRide: Intelligent Recurring Ride Scheduling & Carpooling Platform",
+    "project_slug": "smartride",
+    "institution": "COMSATS University Islamabad, Lahore Campus",
+    "team_mode": "team",
+    "team_members": [
+      {
+        "name": "Daniyal Haider",
+        "role": "Lead Backend, Database, Infrastructure & Core Algorithm Optimizer"
+      },
+      {
+        "name": "Umer Khalid",
+        "role": "Lead Mobile App (Flutter), AI Integration & Web Admin Dispatcher"
+      }
+    ],
+    "supervisor": "Dr. Tahir Maqsood",
+    "repository_url": "https://github.com/DaniyalHaider/smartride"
+  },
+
+  "1_runtimes_and_tooling": {
+    "python_version": ">=3.12.0",
+    "flutter_version": ">=3.24.0",
+    "node_version": ">=20.11.0",
+    "package_managers": {
+      "backend": "pip / uv / poetry",
+      "mobile": "flutter pub",
+      "web_admin": "pnpm"
+    },
+    "enforce_strict_engines": true
+  },
+
+  "2_architecture_and_topology": {
+    "pattern": "Contract-First Modular Monolith (FastAPI) + Dedicated Worker Container (APScheduler) + Flutter Riverpod Clean Architecture",
+    "core_domain_isolation": "Core domain logic in services/backend/app/domain/ must have zero external vendor SDK dependencies.",
+    "directory_map": {
+      "backend_api_root": "services/backend",
+      "worker_root": "services/worker",
+      "mobile_app_root": "apps/mobile",
+      "web_admin_root": "apps/web-admin",
+      "shared_contracts": "packages/contracts",
+      "design_tokens": "design-system/tokens.json",
+      "database_migrations": "services/backend/migrations",
+      "docs_and_adr": "docs/adr"
+    }
+  },
+
+  "3_database_and_migrations": {
+    "engine": "PostgreSQL 16 with PostGIS 3.4 Extension",
+    "orm_or_query_builder": "SQLAlchemy 2.0 (asyncio) + GeoAlchemy2 + asyncpg",
+    "migration_tool": "alembic",
+    "migration_command": "alembic upgrade head",
+    "prohibit_raw_ddl_scripts": true,
+    "require_down_migrations": true,
+    "spatial_correctness_rule": "Never buffer EPSG:4326 by a meter integer directly; always cast to geography or project to metric EPSG:3857."
+  },
+
+  "4_auth_and_session_strategy": {
+    "auth_flow": "Firebase Phone Auth OTP -> Backend JWT Exchange (POST /api/v1/auth/exchange-firebase-token)",
+    "session_transport": "Authorization: Bearer <access_token>",
+    "token_rotation_enabled": true,
+    "jwt_storage_rules": {
+      "mobile": "flutter_secure_storage (encrypted keychain/keystore)",
+      "web_admin": "HttpOnly Secure Cookie or in-memory React state"
+    }
+  },
+
+  "5_api_contracts_and_envelopes": {
+    "standard_error_envelope": {
+      "success": false,
+      "error": {
+        "code": "STRING_ENUM_UPPERCASE",
+        "message": "Human-readable error description",
+        "details": {}
+      },
+      "meta": {
+        "request_id": "uuid_v4",
+        "timestamp": "ISO_8601_UTC"
+      }
+    },
+    "standard_success_envelope": {
+      "success": true,
+      "data": "T",
+      "meta": {
+        "request_id": "uuid_v4",
+        "timestamp": "ISO_8601_UTC"
+      }
+    },
+    "correlation_id_headers": ["X-Request-ID", "X-Correlation-ID"],
+    "validation_engine": "Pydantic v2 (Python) / Freezed (Dart) / Zod (TypeScript)"
+  },
+
+  "6_third_party_quotas_and_limits": {
+    "external_apis": [
+      {
+        "service": "Google Directions / Distance Matrix API",
+        "usage": "Initial route distance and polyline generation only",
+        "circuit_breaker": "Fallback to PostGIS ST_Distance geodesic estimate"
+      },
+      {
+        "service": "Google Roads API",
+        "usage": "Lazy batch snapping for trip evidence; NEVER on real-time anomaly hot path (Delta D11)"
+      },
+      {
+        "service": "Firebase Authentication & FCM",
+        "usage": "SMS OTP and commuter push notifications"
+      }
+    ]
+  },
+
+  "7_security_and_pii_blacklist": {
+    "forbidden_in_logs_and_index": [
+      "password",
+      "token",
+      "refresh_token",
+      "cnic",
+      "cnic_image",
+      "secret",
+      "license_image",
+      "phone_number"
+    ],
+    "sql_parameterization_mandatory": true,
+    "sensitive_data_policy": "CNIC images stored in private S3/R2 with 15-minute presigned URLs; every admin access logged in sensitive_access_log (Delta D9, D22)."
+  },
+
+  "8_environment_variables_inventory": {
+    "example_file_path": ".env.example",
+    "required_server_vars": [
+      "DATABASE_URL",
+      "REDIS_URL",
+      "JWT_SECRET",
+      "FIREBASE_SERVICE_ACCOUNT_JSON"
+    ],
+    "prohibit_secrets_in_client_bundle": true
+  },
+
+  "9_file_storage_and_uploads": {
+    "max_file_size_mb": 15,
+    "allowed_mime_types": ["image/png", "image/jpeg", "image/webp", "application/pdf"],
+    "storage_adapter": "S3StorageAdapter (Cloudflare R2 / AWS S3)"
+  },
+
+  "10_caching_and_invalidation": {
+    "engine": "Redis 7.x (Standalone)",
+    "roles": [
+      "Ephemeral Live Driver GPS Cursor (GEOADD with 30s TTL)",
+      "API Rate Limiting (slowapi)"
+    ],
+    "safety_rule": "Durable PostgreSQL persistence BEFORE any Redis Pub/Sub message broadcast (Delta D16, Amendment A1)."
+  },
+
+  "11_background_jobs_and_queues": {
+    "runner_engine": "APScheduler 3.x in Dedicated Worker Container",
+    "concurrency_pool": "ProcessPoolExecutor (spawn context) for DEAP Genetic Algorithm",
+    "schedules": {
+      "provisional_matching": "20:00 PKT daily (advisory preview)",
+      "skip_confirmation_lock": "22:00 PKT daily (silence = confirmed)",
+      "binding_ga_matching": "22:15 PKT daily (final carpool roster)",
+      "database_backup": "03:00 PKT daily"
+    },
+    "fallback_policy": "If 22:15 GA times out (>120s) or crashes, worker automatically executes greedy_baseline_matcher() so zero riders are left unassigned (ADR-0005)."
+  },
+
+  "12_swappable_adapters_and_seams": {
+    "geospatial": "IGeocodingProvider (GoogleMapsAdapter | OpenStreetMapAdapter)",
+    "storage": "IStorageProvider (S3Adapter | LocalDiskAdapter)",
+    "notifications": "INotificationProvider (FCMAdapter | MockNotificationAdapter)",
+    "sms": "ISMSProvider (TwilioAdapter | AndroidLocalIntentAdapter)"
+  },
+
+  "13_design_system_and_styling": {
+    "framework": "Tailwind CSS (Web) / Flutter ThemeData (Mobile)",
+    "tokens_file": "design-system/tokens.json",
+    "active_aesthetic_archetype": "hybrid-light-teal",
+    "archetype_scope": "mobile: hybrid-light-teal (FDR-0002); web admin: ethereal-glass (FDR-0001)",
+    "banned_styles": {
+      "raw_hex_codes": true,
+      "arbitrary_pixel_values": true,
+      "un-tokenized_fonts": true
+    },
+    "mandatory_interactive_states": ["default", "hover", "active", "focus-visible", "disabled", "loading"]
+  },
+
+  "14_timestamp_and_localization": {
+    "storage_timezone": "UTC",
+    "timestamp_format": "ISO 8601 (YYYY-MM-DDTHH:mm:ss.sssZ)",
+    "database_type": "TIMESTAMPTZ",
+    "default_locale": "en-PK"
+  },
+
+  "15_frontend_state_management": {
+    "mobile": "Riverpod 2.x (StateNotifier / AsyncNotifier with code generation)",
+    "web_admin": "TanStack Query v5 (server cache) + Zustand (client state)"
+  },
+
+  "16_network_and_cors": {
+    "allowed_origins": [
+      "http://localhost:3000",
+      "http://127.0.0.1:3000",
+      "https://admin.smartride.pk"
+    ],
+    "credentials_allowed": true
+  },
+
+  "17_seed_and_local_dev_data": {
+    "seed_command": "python scripts/seed_db.py",
+    "test_fixtures": "20 student commuters, 5 verified drivers along Lahore routes, 1 month commute history"
+  },
+
+  "18_input_sanitization_and_validation": {
+    "sanitize_incoming_html": true,
+    "strip_unknown_body_keys": true,
+    "max_string_length": 5000
+  },
+
+  "19_disaster_recovery_and_rollback": {
+    "database_rollback_command": "alembic downgrade -1",
+    "git_revert_convention": "git revert <commit_hash> -m 1"
+  },
+
+  "20_testing_and_verification_rules": {
+    "zero_unsolicited_terminal_tests": true,
+    "static_verification_mandatory": true,
+    "test_runner_command_on_user_request": "pytest"
+  }
+}

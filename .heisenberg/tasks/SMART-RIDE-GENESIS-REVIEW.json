@@ -1,0 +1,35 @@
+{
+  "task_id": "SMART-RIDE-GENESIS-REVIEW",
+  "task_type": "architecture",
+  "status": "planned",
+  "selected_skills": [
+    "concept-to-code-bridge",
+    "narrsistic-pluto",
+    "codebase-design",
+    "cs-domain-learning",
+    "testing-verification"
+  ],
+  "required_artifacts": [
+    "understanding.md",
+    "architecture-analysis.md",
+    "design.md",
+    "cs-concepts.md",
+    "verification.md"
+  ],
+  "required_before_edit": [
+    "understanding.md",
+    "architecture-analysis.md",
+    "design.md",
+    "cs-concepts.md"
+  ],
+  "files_in_scope": [
+    "docs/genesis/README.md",
+    "docs/genesis/01-frontend-web-genesis.md",
+    "docs/genesis/02-mobile-app-genesis.md",
+    "docs/genesis/03-user-perspective-genesis.md",
+    "docs/genesis/04-ai-ml-integration-genesis.md",
+    "docs/genesis/05-system-backend-design-genesis.md",
+    "docs/genesis/06-ui-ux-hci-genesis.md"
+  ],
+  "requires_graperoot": false
+}

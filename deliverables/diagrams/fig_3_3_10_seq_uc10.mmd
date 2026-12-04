@@ -1,0 +1,18 @@
+sequenceDiagram
+    actor D as Driver
+    participant M as Driver App (Foreground Service)
+    participant B as WebSocket Gateway
+    participant R as Redis
+    participant DB as PostgreSQL
+    actor RI as Rider
+    actor G as Guardian
+    loop Every 3 s while moving
+        M->>B: GPS ping (event_time, speed, heading)
+        B->>R: GEOADD active_drivers, TTL 30 s
+        B-->>M: ACK
+    end
+    RI->>B: Subscribe to ride channel
+    B-->>RI: Live position + ETA updates
+    G->>B: Open share link (read-only web view)
+    B-->>G: Live map stream
+    Note over B,DB: On trip end, telemetry batch persisted to telemetry_logs

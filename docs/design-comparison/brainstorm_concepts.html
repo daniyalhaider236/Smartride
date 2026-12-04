@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>SmartRide design brainstorm (ideas, not approved)</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*,*:before,*:after{box-sizing:border-box}
+*{margin:0;padding:0}
+body{background:#cfd6df;font-family:'Plus Jakarta Sans',system-ui,sans-serif;width:2062px;padding:16px;display:flex;gap:16px;color:#131a22}
+h2{font-size:15px;margin-bottom:8px;height:22px}
+.p{width:390px;height:844px;overflow:hidden;position:relative;border-radius:28px;border:1px solid #98a2b3;padding:22px 18px}
+h1{font-size:26px;font-weight:800;letter-spacing:-.02em;line-height:1.15}
+.k{font-size:13px;opacity:.75;font-weight:600}.v{font-size:15px;font-weight:700}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.btn{min-height:56px;border-radius:16px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:15px;flex:1;border:2px solid currentColor}
+.card{border-radius:20px;padding:16px;background:#fff;margin-top:12px}
+/* A: transit line */
+.a{background:#fffdf7}
+.line{margin-top:22px;position:relative;padding-left:78px}
+.line:before{content:"";position:absolute;left:57px;top:8px;bottom:30px;width:8px;background:#0f766e;border-radius:8px}
+.s{position:relative;padding-bottom:42px;padding-left:6px}
+.s:before{content:"";position:absolute;left:-30px;top:2px;width:22px;height:22px;border-radius:50%;background:#fff;border:5px solid #0f766e}
+.s.you:before{background:#f59e0b;border-color:#131a22;box-shadow:0 0 0 7px #fde68a}
+.s time{position:absolute;left:-78px;top:3px;font-weight:800;font-size:14px}
+/* B: commute pass */
+.b{background:#312e81;color:#fff}
+.pass{background:#fff;color:#131a22;border-radius:24px;margin-top:18px;overflow:hidden}
+.pass .in{padding:20px}
+.cut{border-top:3px dashed #c7d2fe;position:relative}
+.cut:before,.cut:after{content:"";position:absolute;top:-14px;width:26px;height:26px;border-radius:50%;background:#312e81}
+.cut:before{left:-13px}.cut:after{right:-13px}
+.code{font-size:52px;font-weight:800;letter-spacing:-.04em}
+.wk{display:flex;gap:8px;margin-top:14px}
+.wk div{flex:1;border-radius:14px;padding:10px 0;text-align:center;font-size:12px;font-weight:700;background:rgba(255,255,255,.12)}
+.wk .done{background:#a7f3d0;color:#064e3b}.wk .next{background:#fbbf24;color:#451a03}
+/* C: map first */
+.c{padding:0;background:#e9efe6}
+.float{position:absolute;left:14px;right:14px;background:#fff;border-radius:22px;padding:16px;box-shadow:0 10px 30px rgba(0,0,0,.16)}
+/* D: bargaining */
+.d{background:#f5f7f8}
+.fare{font-size:68px;font-weight:800;text-align:center;letter-spacing:-.04em;margin-top:6px}
+.gauge{display:flex;height:16px;border-radius:99px;overflow:hidden;margin:34px 0 8px}
+.chips{display:flex;gap:10px;margin-top:14px}
+.chips div{flex:1;min-height:50px;border-radius:99px;background:#fff;border:2px solid #d0d5dd;display:grid;place-items:center;font-weight:800}
+/* E: safety check */
+.e{background:#451a03;color:#fff;display:flex;flex-direction:column}
+.count{width:190px;height:190px;border-radius:50%;margin:30px auto;display:grid;place-items:center;font-size:72px;font-weight:800;background:radial-gradient(#451a03 62%,transparent 63%),conic-gradient(#fbbf24 0 73%,rgba(255,255,255,.18) 73%)}
+</style></head><body>
+
+<div><h2>A. "Your line": commute as a bus route</h2><div class="p a">
+ <div class="k">Tomorrow, Tuesday</div><h1>You are stop 2 of 3</h1>
+ <div class="line">
+  <div class="s"><time>07:45</time><div class="v">Driver starts</div><div class="k">Johar Town side</div></div>
+  <div class="s you"><time>08:00</time><div class="v">You board</div><div class="k">Wapda Town, main gate</div></div>
+  <div class="s"><time>08:08</time><div class="v">One more rider</div><div class="k">Verified, first name only</div></div>
+  <div class="s"><time>08:30</time><div class="v">COMSATS Lahore</div><div class="k">Planned arrival</div></div>
+ </div>
+ <div class="row"><div class="btn" style="color:#475467">Skip</div><div class="btn" style="background:#0f766e;border-color:#0f766e;color:#fff;flex:2">I'm riding</div></div>
+</div></div>
+
+<div><h2>B. "Commute pass": a ticket for each day</h2><div class="p b">
+ <h1>This week</h1>
+ <div class="wk"><div class="done">Mon<br>&#10003;</div><div class="next">Tue<br>next</div><div>Wed</div><div>Thu</div><div>Fri</div></div>
+ <div class="pass"><div class="in"><div class="k">Tuesday morning</div><div class="row"><div class="code">08:00</div><div style="text-align:right"><div class="k">Seat</div><div class="v">Reserved</div></div></div><div class="v">Wapda Town &#8594; COMSATS</div></div>
+  <div class="cut"></div>
+  <div class="in"><div class="row"><div><div class="v">Bilal &middot; 4.9 &#9733;</div><div class="k">White Suzuki Cultus</div></div><div style="border:2px solid #131a22;border-radius:8px;padding:6px 10px;font-weight:800">LEA-1234</div></div></div></div>
+ <div class="row" style="margin-top:16px"><div class="btn">Skip this day</div><div class="btn">Message</div></div>
+ <div class="card" style="color:#131a22"><div class="v">Evening return 16:30</div><div class="k">Matched with the same driver</div></div>
+</div></div>
+
+<div><h2>C. "Map first": see the pickup walk</h2><div class="p c">
+ <svg width="390" height="844" viewBox="0 0 390 844">
+  <g stroke="#fff" stroke-width="14" fill="none"><path d="M-10 190H400M-10 330H400M-10 480H400M90 -10V860M260 -10V860M-10 620L400 200"/></g>
+  <path d="M90 480V330H260V190" stroke="#1d4ed8" stroke-width="7" fill="none"/>
+  <path d="M170 410L90 410" stroke="#131a22" stroke-width="4" stroke-dasharray="2 9" stroke-linecap="round" fill="none"/>
+  <circle cx="170" cy="410" r="10" fill="#131a22"/><circle cx="90" cy="410" r="17" fill="#f59e0b" stroke="#fff" stroke-width="5"/>
+  <text x="176" y="440" font-size="14" font-weight="700">You</text><text x="30" y="380" font-size="14" font-weight="700">Smart corner</text>
+ </svg>
+ <div class="float" style="top:16px"><div class="k">Tomorrow 08:00</div><div class="v">Wapda Town to COMSATS Lahore</div></div>
+ <div class="float" style="bottom:16px"><h1>Short walk to your corner</h1><div class="k" style="margin:6px 0 14px">Meet at the main road so the car skips narrow lanes</div><div class="row"><div class="btn" style="color:#475467">Change</div><div class="btn" style="background:#1d4ed8;border-color:#1d4ed8;color:#fff">Use this corner</div></div></div>
+</div></div>
+
+<div><h2>D. Fare offer with fair-price gauge</h2><div class="p d">
+ <div class="k">Wapda Town &#8594; COMSATS</div><h1>Make your offer</h1>
+ <div class="card"><div class="row"><div class="k">Estimated fuel cost</div><div class="v">PKR 320</div></div><div class="row"><div class="k">Fair range</div><div class="v">PKR 380 to 480</div></div></div>
+ <div class="k" style="text-align:center;margin-top:28px">Your offer, PKR</div><div class="fare">430</div>
+ <div style="position:relative"><div class="gauge"><div style="flex:5;background:#16a36a"></div><div style="flex:3;background:#f59e0b"></div><div style="flex:2;background:#d92d20"></div></div><div style="position:absolute;left:25%;top:-6px;width:28px;height:28px;border-radius:50%;background:#fff;border:6px solid #131a22"></div></div>
+ <div class="row k"><span>Fair</span><span>Higher incentive</span><span>Too high</span></div>
+ <div class="chips"><div>+50</div><div>+100</div><div>+150</div></div>
+ <div class="btn" style="margin-top:28px;background:#07546a;border-color:#07546a;color:#fff">Send offer</div>
+ <div class="btn" style="margin-top:10px;color:#07546a">Accept the standard fare</div>
+</div></div>
+
+<div><h2>E. Route changed: "Are you safe?"</h2><div class="p e">
+ <div class="k">Route check</div><h1>Your car left the usual route. Are you safe?</h1>
+ <div class="count">22</div>
+ <div class="k" style="text-align:center">No answer alerts the safety dispatcher</div>
+ <div style="margin-top:auto"><div class="btn" style="background:#fff;border-color:#fff;color:#131a22;min-height:80px;font-size:19px">I'm safe</div><div class="btn" style="background:#d92d20;border-color:#fff;margin-top:14px;min-height:80px;font-size:19px">Send SOS now</div></div>
+</div></div>
+</body></html>

@@ -1,0 +1,47 @@
+classDiagram
+    direction LR
+    class BiddingSession {
+        +UUID ride_id
+        +Decimal rider_offer
+        +Decimal driver_counter
+        +string status
+    }
+    class Rating {
+        +UUID rater_id
+        +int stars
+        +string[] tags
+    }
+    class WalletLedgerEntry {
+        +UUID ride_id
+        +Decimal amount
+        +string entry_type
+        +date settlement_week
+    }
+    class HybridScoringService {
+        +score(driver) float
+        +alpha_decay(n_trips) float
+        +nightly_batch()
+    }
+    class CarpoolOptimizer {
+        +run_ga(roster) Chromosome
+        +greedy_fallback(roster)
+        +hard_filter(candidates)
+    }
+    class CorridorEngine {
+        +buffer_route(polyline) Polygon
+        +check_ping(point) bool
+        +check_stop(velocity) bool
+    }
+    class NotificationService {
+        +send_fcm(user, payload)
+        +send_sms(contact, link)
+    }
+    DailyRideInstance "1" --> "0..1" BiddingSession : negotiates
+    DailyRideInstance "1" --> "*" Rating : collects
+    DailyRideInstance "1" --> "*" WalletLedgerEntry : settles
+    HybridScoringService ..> DriverProfile : scores
+    CarpoolOptimizer ..> CarpoolGroup : assigns
+    CarpoolOptimizer ..> HybridScoringService : uses scores
+    CorridorEngine ..> TelemetryLog : evaluates
+    CorridorEngine ..> TripAnomaly : persists
+    NotificationService ..> TripAnomaly : broadcasts

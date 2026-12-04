@@ -1,0 +1,19 @@
+sequenceDiagram
+    actor A as Dispatcher
+    participant W as Web Admin (React + MapLibre)
+    participant B as FastAPI Backend
+    participant DB as PostgreSQL
+    B-->>W: Alert arrives in persistent queue (NEW)
+    W-->>A: Red banner + audio beacon + map focus
+    A->>W: Acknowledge alert
+    W->>B: POST state ACKNOWLEDGED
+    opt Sensitive data needed
+        A->>W: Reveal CNIC or phone
+        W->>B: POST reveal request with reason
+        B->>DB: INSERT sensitive_access_log (append-only)
+    end
+    A->>W: Investigate telemetry, contact parties
+    W->>B: POST state INVESTIGATING
+    A->>W: Resolve with notes
+    W->>B: POST state RESOLVED
+    B->>DB: Persist state history

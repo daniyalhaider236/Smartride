@@ -1,0 +1,18 @@
+sequenceDiagram
+    participant W as Worker (nightly batch)
+    participant ML as Calibrated Classifier
+    participant DB as PostgreSQL
+    participant F as FCM
+    actor R as Rider
+    participant B as FastAPI Backend
+    W->>DB: Load rider features (lead time, history, weather)
+    W->>ML: Predict P(No-Show) per rider
+    ML-->>W: Calibrated probability
+    W->>DB: Cache risk scores
+    alt P(No-Show) >= 0.65
+        W->>F: High-priority push 60 min before pickup
+        F-->>R: Please confirm your ride
+        alt No confirmation within 15 min
+            W->>B: Pre-alert nearest standby driver
+        end
+    end

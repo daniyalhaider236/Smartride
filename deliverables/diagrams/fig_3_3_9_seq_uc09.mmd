@@ -1,0 +1,18 @@
+sequenceDiagram
+    actor R as Rider
+    actor D as Driver
+    participant M as Flutter App
+    participant B as FastAPI Backend
+    participant DB as PostgreSQL
+    M-->>R: Market-Fair range (fuel index baseline)
+    R->>M: Set offer (slider / quick chips)
+    M->>B: WebSocket: bidding_sessions offer
+    B->>DB: Persist offer
+    B-->>M: Forward to driver
+    D->>M: Accept or counter-offer
+    M->>B: WebSocket: counter
+    B->>DB: Persist counter
+    alt Agreement reached
+        B->>DB: fare_agreed on ride instance, wallet escrow entry
+        B->>DB: Flag if deviation > 30 percent from baseline
+    end

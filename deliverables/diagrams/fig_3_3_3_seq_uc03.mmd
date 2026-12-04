@@ -1,0 +1,14 @@
+sequenceDiagram
+    actor R as Rider
+    participant M as Flutter App
+    participant B as FastAPI Backend
+    participant DB as PostgreSQL+PostGIS
+    R->>M: Pick pickup and dropoff on map
+    M-->>R: Suggest Smart Corner within 200 m
+    R->>M: Select weekdays, AM/PM times, women-only toggle
+    M->>B: POST /api/v1/subscriptions
+    B->>B: Validate Pydantic schema from contracts package
+    B->>DB: INSERT recurring_subscriptions (pickup_geom, dropoff_geom, days_mask)
+    DB-->>B: GiST indexes updated
+    B-->>M: 201 Created, subscription ACTIVE
+    Note over B,DB: Women-only flag enforced at query level for all future matching

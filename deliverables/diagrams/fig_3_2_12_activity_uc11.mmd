@@ -1,0 +1,12 @@
+%%{init: {'flowchart': {'wrappingWidth': 420}}}%%
+flowchart TD
+    S([Start: GPS ping received]) --> A["Raw point evaluated in memory against the 300 m Shapely corridor"]
+    A --> B{"Point inside corridor?"}
+    B -- Yes --> C["Ping appended to telemetry log; no alert"]
+    B -- Outside 60 s --> D["Flag DEVIATION_ANOMALY after 20 consecutive pings"]
+    B -- Under 3 km/h 300 s --> E["Flag UNSCHEDULED_STOP outside scheduled zones"]
+    D --> F["Incident committed to trip_anomalies BEFORE any fanout"]
+    E --> F
+    F --> G["Dispatcher console alert queue enters NEW with banner and audio beacon"]
+    C --> E1([End: ping processed])
+    G --> E1

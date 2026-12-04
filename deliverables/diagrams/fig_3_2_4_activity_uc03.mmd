@@ -1,0 +1,15 @@
+%%{init: {'flowchart': {'wrappingWidth': 420}}}%%
+flowchart TD
+    S([Start]) --> A["Rider selects pickup and dropoff points on the map"]
+    A --> B["App suggests Smart Corner pickup within 200 m walking radius"]
+    B --> C["Rider selects recurring weekdays and morning / evening times"]
+    C --> D{"Women-only commute requested?"}
+    D -- Yes --> E["Subscription flagged women_only; filtered at database level"]
+    D -- No --> F["Standard subscription"]
+    E --> G{"Exam mode active?"}
+    F --> G
+    G -- Yes --> H["Temporary pickup time window applied for the selected period"]
+    G -- No --> I["Subscription saved with days_mask and geometry columns"]
+    H --> I
+    I --> J["PostGIS GiST R-tree indexes pickup_geom and dropoff_geom"]
+    J --> E1([End: subscription ACTIVE])

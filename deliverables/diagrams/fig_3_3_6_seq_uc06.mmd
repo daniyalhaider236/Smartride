@@ -1,0 +1,20 @@
+sequenceDiagram
+    participant W as Worker Scheduler
+    participant P as ProcessPool (DEAP GA)
+    participant DB as PostgreSQL+PostGIS
+    participant S as Scoring Cache
+    participant F as FCM
+    W->>DB: Load confirmed riders + active drivers
+    W->>P: Dispatch binding GA (120 s watchdog)
+    P->>P: Hard filters: gender, 1.5 km detour, seats
+    P->>S: Read precomputed hybrid driver scores
+    P->>P: Evolve P=100, G=50, cx 0.8, mut 0.15
+    alt GA succeeds
+        P-->>W: Optimized chromosome
+        W->>DB: Commit carpool_assignments, job_runs SEV-0
+    else Crash, OOM, or timeout
+        W->>W: greedy_baseline_matcher (ST_DWithin)
+        W->>DB: Commit baseline roster, job_runs SEV-2
+        W->>F: ALGORITHM_FALLBACK dispatcher alert
+    end
+    W->>F: Assignment pushes before 22:30

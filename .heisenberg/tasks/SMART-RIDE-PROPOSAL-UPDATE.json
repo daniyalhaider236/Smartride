@@ -1,0 +1,31 @@
+{
+  "task_id": "SMART-RIDE-PROPOSAL-UPDATE",
+  "task_type": "architecture",
+  "status": "complete",
+  "selected_skills": [
+    "concept-to-code-bridge",
+    "narrsistic-pluto",
+    "codebase-design",
+    "cs-domain-learning",
+    "testing-verification"
+  ],
+  "required_artifacts": [
+    "understanding.md",
+    "architecture-analysis.md",
+    "design.md",
+    "cs-concepts.md",
+    "verification.md"
+  ],
+  "required_before_edit": [
+    "understanding.md",
+    "architecture-analysis.md",
+    "design.md",
+    "cs-concepts.md"
+  ],
+  "files_in_scope": [
+    "SmartRide Proposal Final Version - Updated.docx",
+    "docs/SmartRide Proposal Final Version - Change Report.md",
+    "docs/SmartRide Proposal Final Version - Validation Report.md"
+  ],
+  "requires_graperoot": false
+}

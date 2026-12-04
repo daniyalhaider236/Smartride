@@ -1,0 +1,19 @@
+sequenceDiagram
+    participant B as Telemetry Gateway
+    participant C as Corridor Engine (Shapely)
+    participant DB as PostgreSQL
+    participant W as Dispatcher Console
+    participant F as FCM
+    actor R as Rider
+    B->>C: Raw GPS point
+    C->>C: Test against 300 m corridor (< 1 ms)
+    alt 20 consecutive pings outside (>= 60 s)
+        C->>DB: INSERT trip_anomalies (persist-before-fanout)
+        DB-->>C: Committed
+        C->>W: WebSocket alert (banner, audio, map focus)
+        C->>F: Rider prompt: Are you safe? (30 s)
+        alt No rider response
+            C->>W: Escalate to safety queue
+        end
+    end
+    Note over C: Roads API snapping deferred to async batch enrichment

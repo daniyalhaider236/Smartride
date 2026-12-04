@@ -1,0 +1,17 @@
+%%{init: {'flowchart': {'wrappingWidth': 420}}}%%
+flowchart LR
+    SCH["1: NightlyWorkerScheduler"]
+    DB[("2: PostgreSQL")]
+    OPT["3: CarpoolOptimizer (DEAP GA)"]
+    SCR["4: HybridScoringService"]
+    NS["5: NotificationService"]
+    RAPP["6: Rider App"]
+    DAPP["7: Driver App"]
+    SCH -- "1.1 load confirmed roster (22:15)" --> DB
+    SCH -- "1.2 dispatch GA (120 s watchdog)" --> OPT
+    OPT -- "1.3 read precomputed scores" --> SCR
+    OPT -- "1.4 commit assignments" --> DB
+    OPT -- "1.5 fallback: greedy matcher on failure" --> DB
+    SCH -- "1.6 push assignments before 22:30" --> NS
+    NS -- "1.7 FCM assignment notice" --> RAPP
+    NS -- "1.8 FCM assignment notice" --> DAPP

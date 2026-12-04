@@ -1,0 +1,10 @@
+sequenceDiagram
+    actor D as Driver
+    participant M as Flutter App
+    participant B as FastAPI Backend
+    participant DB as PostgreSQL+PostGIS
+    D->>M: Set origin, destination, departure window, detour tolerance, seats
+    M->>B: PUT /api/v1/drivers/availability
+    B->>DB: UPDATE driver_profiles, UPSERT carpool_routes route_line
+    DB-->>B: GiST index on route_line updated
+    B-->>M: 200 OK, driver in candidate pool

@@ -1,0 +1,36 @@
+erDiagram
+    USERS ||--o| DRIVER_PROFILES : "extends"
+    USERS ||--o{ RECURRING_SUBSCRIPTIONS : subscribes
+    DRIVER_PROFILES ||--o{ CARPOOL_GROUPS : operates
+    USERS {
+        uuid id PK
+        varchar role
+        varchar phone UK
+        varchar gender
+        boolean is_verified
+        float punctuality_score
+    }
+    DRIVER_PROFILES {
+        uuid user_id "PK, FK"
+        varchar license_no
+        int capacity
+        geometry current_location
+        varchar verification_status
+    }
+    RECURRING_SUBSCRIPTIONS {
+        uuid id PK
+        uuid rider_id FK
+        int days_mask
+        geometry pickup_geom
+        geometry dropoff_geom
+        boolean women_only
+        varchar status
+    }
+    CARPOOL_GROUPS {
+        uuid id PK
+        uuid driver_id FK
+        int capacity
+        int available_seats
+        geometry route_polyline
+        varchar gender_filter
+    }

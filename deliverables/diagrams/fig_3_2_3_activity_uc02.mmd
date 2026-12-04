@@ -1,0 +1,13 @@
+%%{init: {'flowchart': {'wrappingWidth': 420}}}%%
+flowchart TD
+    S([Start]) --> A["Driver switches to Driver mode and captures CNIC and license with guided scanner"]
+    A --> B["App compresses scans under 500 KB and uploads via pre-signed URL"]
+    B --> C["Documents stored as private objects in Cloudflare R2"]
+    C --> D["Backend creates verification case with status PENDING"]
+    D --> E["Dispatcher opens side-by-side review of form fields and high-res scans"]
+    E --> F{"Documents acceptable?"}
+    F -- No --> G["Dispatcher applies canned rejection reason; driver notified to re-upload"]
+    G --> A
+    F -- Yes --> H["Backend sets verification_status and writes sensitive_access_log entry"]
+    H --> I["Driver receives approval notification"]
+    I --> E1([End: driver verified])

@@ -1,0 +1,11 @@
+%%{init: {'flowchart': {'wrappingWidth': 420}}}%%
+flowchart TD
+    S([Start]) --> A["Rider views Market-Fair baseline computed from fuel and distance index"]
+    A --> B["Rider submits offer via bottom-sheet slider and quick-increment chips"]
+    B --> C["Backend flags bids deviating over 30 percent from the baseline"]
+    C --> D["Driver accepts or sends a counter-offer"]
+    D --> E{"Agreement reached?"}
+    E -- No --> B
+    E -- Yes --> F["Agreed fare recorded on the daily ride instance"]
+    F --> G["Simulated escrow entry written; weekly cash settlement ledger updated"]
+    G --> E1([End: fare settled])

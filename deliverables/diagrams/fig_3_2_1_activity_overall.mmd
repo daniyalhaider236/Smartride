@@ -1,0 +1,16 @@
+%%{init: {'flowchart': {'wrappingWidth': 420}}}%%
+flowchart TD
+    S([Start]) --> R1["Rider registers with phone OTP; driver uploads CNIC, license and vehicle documents"]
+    R1 --> V1["Dispatcher verifies driver documents in the web admin console"]
+    V1 --> ROLE{"User role?"}
+    ROLE -- Rider --> R2["Rider creates recurring subscription: pickup, dropoff, weekdays, times"]
+    ROLE -- Driver --> D2["Driver configures operating zone, departure window and detour tolerance"]
+    R2 --> N1["20:00 PKT evening confirmation push; rider confirms or skips before 22:00"]
+    D2 --> N1
+    N1 --> G1["22:15 binding DEAP GA assigns carpool groups; FCM notices before 22:30"]
+    G1 --> T1["Trip day: driver streams 3 s GPS telemetry; corridor engine monitors"]
+    T1 --> AN{"Anomaly or SOS?"}
+    AN -- Yes --> A1["Incident persisted before fanout; dispatcher triages queue to RESOLVED"]
+    AN -- No --> C1["Trip completes; fare settled to wallet ledger; two-way rating"]
+    A1 --> C1
+    C1 --> N1

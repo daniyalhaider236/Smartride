@@ -1,0 +1,121 @@
+{
+  "renderer": "Microsoft Word ExportAsFixedFormat via existing instance",
+  "docx": "D:\\UBERMENSCH\\SmartRide Proposal Final Version - Updated.docx",
+  "pdf": "D:\\UBERMENSCH\\.heisenberg\\artifacts\\SMART-RIDE-PROPOSAL-UPDATE\\render-updated\\updated.pdf",
+  "pdf_page_count": 16,
+  "pages": [
+    {
+      "page": 1,
+      "width_points": 595.3200073242188,
+      "height_points": 841.9199829101562,
+      "text_characters": 272,
+      "image": "D:\\UBERMENSCH\\.heisenberg\\artifacts\\SMART-RIDE-PROPOSAL-UPDATE\\render-updated\\page-01.png"
+    },
+    {
+      "page": 2,
+      "width_points": 595.3200073242188,
+      "height_points": 841.9199829101562,
+      "text_characters": 2157,
+      "image": "D:\\UBERMENSCH\\.heisenberg\\artifacts\\SMART-RIDE-PROPOSAL-UPDATE\\render-updated\\page-02.png"
+    },
+    {
+      "page": 3,
+      "width_points": 595.3200073242188,
+      "height_points": 841.9199829101562,
+      "text_characters": 4045,
+      "image": "D:\\UBERMENSCH\\.heisenberg\\artifacts\\SMART-RIDE-PROPOSAL-UPDATE\\render-updated\\page-03.png"
+    },
+    {
+      "page": 4,
+      "width_points": 595.3200073242188,
+      "height_points": 841.9199829101562,
+      "text_characters": 3452,
+      "image": "D:\\UBERMENSCH\\.heisenberg\\artifacts\\SMART-RIDE-PROPOSAL-UPDATE\\render-updated\\page-04.png"
+    },
+    {
+      "page": 5,
+      "width_points": 595.3200073242188,
+      "height_points": 841.9199829101562,
+      "text_characters": 3300,
+      "image": "D:\\UBERMENSCH\\.heisenberg\\artifacts\\SMART-RIDE-PROPOSAL-UPDATE\\render-updated\\page-05.png"
+    },
+    {
+      "page": 6,
+      "width_points": 595.3200073242188,
+      "height_points": 841.9199829101562,
+      "text_characters": 677,
+      "image": "D:\\UBERMENSCH\\.heisenberg\\artifacts\\SMART-RIDE-PROPOSAL-UPDATE\\render-updated\\page-06.png"
+    },
+    {
+      "page": 7,
+      "width_points": 595.3200073242188,
+      "height_points": 841.9199829101562,
+      "text_characters": 2996,
+      "image": "D:\\UBERMENSCH\\.heisenberg\\artifacts\\SMART-RIDE-PROPOSAL-UPDATE\\render-updated\\page-07.png"
+    },
+    {
+      "page": 8,
+      "width_points": 595.3200073242188,
+      "height_points": 841.9199829101562,
+      "text_characters": 2699,
+      "image": "D:\\UBERMENSCH\\.heisenberg\\artifacts\\SMART-RIDE-PROPOSAL-UPDATE\\render-updated\\page-08.png"
+    },
+    {
+      "page": 9,
+      "width_points": 595.3200073242188,
+      "height_points": 841.9199829101562,
+      "text_characters": 2038,
+      "image": "D:\\UBERMENSCH\\.heisenberg\\artifacts\\SMART-RIDE-PROPOSAL-UPDATE\\render-updated\\page-09.png"
+    },
+    {
+      "page": 10,
+      "width_points": 595.3200073242188,
+      "height_points": 841.9199829101562,
+      "text_characters": 519,
+      "image": "D:\\UBERMENSCH\\.heisenberg\\artifacts\\SMART-RIDE-PROPOSAL-UPDATE\\render-updated\\page-10.png"
+    },
+    {
+      "page": 11,
+      "width_points": 595.3200073242188,
+      "height_points": 841.9199829101562,
+      "text_characters": 47,
+      "image": "D:\\UBERMENSCH\\.heisenberg\\artifacts\\SMART-RIDE-PROPOSAL-UPDATE\\render-updated\\page-11.png"
+    },
+    {
+      "page": 12,
+      "width_points": 595.3200073242188,
+      "height_points": 841.9199829101562,
+      "text_characters": 2392,
+      "image": "D:\\UBERMENSCH\\.heisenberg\\artifacts\\SMART-RIDE-PROPOSAL-UPDATE\\render-updated\\page-12.png"
+    },
+    {
+      "page": 13,
+      "width_points": 595.3200073242188,
+      "height_points": 841.9199829101562,
+      "text_characters": 1319,
+      "image": "D:\\UBERMENSCH\\.heisenberg\\artifacts\\SMART-RIDE-PROPOSAL-UPDATE\\render-updated\\page-13.png"
+    },
+    {
+      "page": 14,
+      "width_points": 595.3200073242188,
+      "height_points": 841.9199829101562,
+      "text_characters": 65,
+      "image": "D:\\UBERMENSCH\\.heisenberg\\artifacts\\SMART-RIDE-PROPOSAL-UPDATE\\render-updated\\page-14.png"
+    },
+    {
+      "page": 15,
+      "width_points": 595.3200073242188,
+      "height_points": 841.9199829101562,
+      "text_characters": 56,
+      "image": "D:\\UBERMENSCH\\.heisenberg\\artifacts\\SMART-RIDE-PROPOSAL-UPDATE\\render-updated\\page-15.png"
+    },
+    {
+      "page": 16,
+      "width_points": 595.3200073242188,
+      "height_points": 841.9199829101562,
+      "text_characters": 18,
+      "image": "D:\\UBERMENSCH\\.heisenberg\\artifacts\\SMART-RIDE-PROPOSAL-UPDATE\\render-updated\\page-16.png"
+    }
+  ],
+  "user_word_instance_left_open": true
+}

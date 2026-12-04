@@ -1,0 +1,300 @@
+{
+  "task_id": "SMART-RIDE-PROPOSAL-UPDATE",
+  "source_sha256": "7ff7d4a10a2046392d18de490f2373ac697ca664ea4e4b78a91bd261cc080c3c",
+  "updated_sha256": "a2d67313b191dc7a353522aa4052f9a8bbef8f20bd2a79539672442d329f2c16",
+  "source_hash_matches_edit_log": true,
+  "zip_reopen": "PASS",
+  "package_part_count": 29,
+  "unchanged_non_document_parts": 28,
+  "unchanged_media_parts": [
+    {
+      "part": "word/media/image4.png",
+      "sha256": "247568f52f8d6e74768133989b50736e9c32d8991be64381042519555db0ed8c"
+    },
+    {
+      "part": "word/media/image2.png",
+      "sha256": "2c499a406bed5b167cd3ca45691f3254d54c39eae329dc99ddee7b08ba01db50"
+    },
+    {
+      "part": "word/media/image5.png",
+      "sha256": "d0b81b61a3e9f31fa4798151c09f2f4a68032d88facbabdb767681efea95757f"
+    },
+    {
+      "part": "word/media/image3.png",
+      "sha256": "2eba0b4fda558ff3866fcecc82e7abb91aec99179bc645c63f875247ff9c0f86"
+    },
+    {
+      "part": "word/media/image6.png",
+      "sha256": "5e0ed27fd80a5b950925ea0e9a4ac907b27842ca64fbbeff8cc400a4967fd25e"
+    },
+    {
+      "part": "word/media/image7.png",
+      "sha256": "7093e90888cb9b3a9ecd38de5108825c1512d2c171b3f0704abaf0e5cc10885c"
+    },
+    {
+      "part": "word/media/image1.jpeg",
+      "sha256": "2b13c3dcab28c1905e894eb6d56834bcdeeb099ce9111e521ce31e778b060971"
+    }
+  ],
+  "body_paragraphs": 143,
+  "tables": 3,
+  "inline_shapes": 2,
+  "sections": 1,
+  "styles": 94,
+  "authorized_locations": [
+    "P027",
+    "P031",
+    "P040",
+    "P042",
+    "P045",
+    "P063",
+    "P064",
+    "P065",
+    "P068",
+    "P070",
+    "P072",
+    "P073",
+    "P077",
+    "P086",
+    "P089",
+    "P110",
+    "P111",
+    "P112",
+    "P113",
+    "P115",
+    "P117",
+    "P118",
+    "T2R15C1",
+    "T2R15C2",
+    "T2R3C1",
+    "T2R7C1"
+  ],
+  "authorized_location_count": 26,
+  "replacement_count": 29,
+  "changed_text_nodes": 42,
+  "xml_space_attribute_changes": [
+    {
+      "path": "/w:document/w:body/w:p[114]/w:r[6]/w:t",
+      "before": null,
+      "after": "preserve"
+    }
+  ],
+  "structural_differences": [],
+  "all_xml_except_text_and_xml_space_preserved": true,
+  "all_non_target_text_preserved": true,
+  "all_non_document_package_parts_byte_identical": true,
+  "semantic_zip_entry_metadata_preserved": true,
+  "container_metadata_differences": [
+    {
+      "part": "[Content_Types].xml",
+      "flag_bits_before": 6,
+      "flag_bits_after": 0,
+      "external_attr_before": 0,
+      "external_attr_after": 25165824
+    },
+    {
+      "part": "_rels/.rels",
+      "flag_bits_before": 6,
+      "flag_bits_after": 0,
+      "external_attr_before": 0,
+      "external_attr_after": 25165824
+    },
+    {
+      "part": "word/_rels/document.xml.rels",
+      "flag_bits_before": 6,
+      "flag_bits_after": 0,
+      "external_attr_before": 0,
+      "external_attr_after": 25165824
+    },
+    {
+      "part": "word/document.xml",
+      "flag_bits_before": 6,
+      "flag_bits_after": 0,
+      "external_attr_before": 0,
+      "external_attr_after": 25165824
+    },
+    {
+      "part": "word/footnotes.xml",
+      "flag_bits_before": 6,
+      "flag_bits_after": 0,
+      "external_attr_before": 0,
+      "external_attr_after": 25165824
+    },
+    {
+      "part": "word/endnotes.xml",
+      "flag_bits_before": 6,
+      "flag_bits_after": 0,
+      "external_attr_before": 0,
+      "external_attr_after": 25165824
+    },
+    {
+      "part": "word/footer1.xml",
+      "flag_bits_before": 6,
+      "flag_bits_after": 0,
+      "external_attr_before": 0,
+      "external_attr_after": 25165824
+    },
+    {
+      "part": "word/media/image4.png",
+      "flag_bits_before": 0,
+      "flag_bits_after": 0,
+      "external_attr_before": 0,
+      "external_attr_after": 25165824
+    },
+    {
+      "part": "word/media/image2.png",
+      "flag_bits_before": 0,
+      "flag_bits_after": 0,
+      "external_attr_before": 0,
+      "external_attr_after": 25165824
+    },
+    {
+      "part": "word/media/image5.png",
+      "flag_bits_before": 0,
+      "flag_bits_after": 0,
+      "external_attr_before": 0,
+      "external_attr_after": 25165824
+    },
+    {
+      "part": "word/media/image3.png",
+      "flag_bits_before": 0,
+      "flag_bits_after": 0,
+      "external_attr_before": 0,
+      "external_attr_after": 25165824
+    },
+    {
+      "part": "word/media/image6.png",
+      "flag_bits_before": 0,
+      "flag_bits_after": 0,
+      "external_attr_before": 0,
+      "external_attr_after": 25165824
+    },
+    {
+      "part": "word/media/image7.png",
+      "flag_bits_before": 0,
+      "flag_bits_after": 0,
+      "external_attr_before": 0,
+      "external_attr_after": 25165824
+    },
+    {
+      "part": "word/theme/theme1.xml",
+      "flag_bits_before": 6,
+      "flag_bits_after": 0,
+      "external_attr_before": 0,
+      "external_attr_after": 25165824
+    },
+    {
+      "part": "word/media/image1.jpeg",
+      "flag_bits_before": 0,
+      "flag_bits_after": 0,
+      "external_attr_before": 0,
+      "external_attr_after": 25165824
+    },
+    {
+      "part": "word/attachedToolbars.bin",
+      "flag_bits_before": 6,
+      "flag_bits_after": 0,
+      "external_attr_before": 0,
+      "external_attr_after": 25165824
+    },
+    {
+      "part": "word/_rels/customizations.xml.rels",
+      "flag_bits_before": 6,
+      "flag_bits_after": 0,
+      "external_attr_before": 0,
+      "external_attr_after": 25165824
+    },
+    {
+      "part": "word/customizations.xml",
+      "flag_bits_before": 6,
+      "flag_bits_after": 0,
+      "external_attr_before": 0,
+      "external_attr_after": 25165824
+    },
+    {
+      "part": "word/settings.xml",
+      "flag_bits_before": 6,
+      "flag_bits_after": 0,
+      "external_attr_before": 0,
+      "external_attr_after": 25165824
+    },
+    {
+      "part": "customXml/_rels/item1.xml.rels",
+      "flag_bits_before": 6,
+      "flag_bits_after": 0,
+      "external_attr_before": 0,
+      "external_attr_after": 25165824
+    },
+    {
+      "part": "customXml/itemProps1.xml",
+      "flag_bits_before": 6,
+      "flag_bits_after": 0,
+      "external_attr_before": 0,
+      "external_attr_after": 25165824
+    },
+    {
+      "part": "word/numbering.xml",
+      "flag_bits_before": 6,
+      "flag_bits_after": 0,
+      "external_attr_before": 0,
+      "external_attr_after": 25165824
+    },
+    {
+      "part": "customXml/item1.xml",
+      "flag_bits_before": 6,
+      "flag_bits_after": 0,
+      "external_attr_before": 0,
+      "external_attr_after": 25165824
+    },
+    {
+      "part": "docProps/custom.xml",
+      "flag_bits_before": 6,
+      "flag_bits_after": 0,
+      "external_attr_before": 0,
+      "external_attr_after": 25165824
+    },
+    {
+      "part": "docProps/app.xml",
+      "flag_bits_before": 6,
+      "flag_bits_after": 0,
+      "external_attr_before": 0,
+      "external_attr_after": 25165824
+    },
+    {
+      "part": "docProps/core.xml",
+      "flag_bits_before": 6,
+      "flag_bits_after": 0,
+      "external_attr_before": 0,
+      "external_attr_after": 25165824
+    },
+    {
+      "part": "word/styles.xml",
+      "flag_bits_before": 6,
+      "flag_bits_after": 0,
+      "external_attr_before": 0,
+      "external_attr_after": 25165824
+    },
+    {
+      "part": "word/fontTable.xml",
+      "flag_bits_before": 6,
+      "flag_bits_after": 0,
+      "external_attr_before": 0,
+      "external_attr_after": 25165824
+    },
+    {
+      "part": "word/webSettings.xml",
+      "flag_bits_before": 6,
+      "flag_bits_after": 0,
+      "external_attr_before": 0,
+      "external_attr_after": 25165824
+    }
+  ],
+  "section_settings_preserved": true,
+  "paragraph_styles_and_run_counts_preserved": true,
+  "firebase_references_retained": [
+    "Activity 03: Development of the Authentication & Gender-Verification Module (Firebase Phone OTP with FastAPI JWT exchange).",
+    "Firebase Cloud Messaging (FCM): To handle daily ride confirmation notifications for both riders and drivers."
+  ],
+  "superseded_terms_absent": true,
+  "required_terms_present": true
+}

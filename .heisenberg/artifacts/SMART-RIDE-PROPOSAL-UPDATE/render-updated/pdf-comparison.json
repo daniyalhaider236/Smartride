@@ -1,0 +1,328 @@
+{
+  "original_pdf": "D:\\UBERMENSCH\\.heisenberg\\artifacts\\SMART-RIDE-PROPOSAL-UPDATE\\render-original\\original.pdf",
+  "updated_pdf": "D:\\UBERMENSCH\\.heisenberg\\artifacts\\SMART-RIDE-PROPOSAL-UPDATE\\render-updated\\updated.pdf",
+  "original_page_count": 15,
+  "updated_page_count": 16,
+  "original_pages": [
+    {
+      "page": 1,
+      "width_points": 595.3200073242188,
+      "height_points": 841.9199829101562,
+      "text_characters": 272,
+      "images": 1,
+      "blank_or_footer_only": false,
+      "text_spans_outside_page": [],
+      "image": "D:\\UBERMENSCH\\.heisenberg\\artifacts\\SMART-RIDE-PROPOSAL-UPDATE\\render-original\\page-01.png"
+    },
+    {
+      "page": 2,
+      "width_points": 595.3200073242188,
+      "height_points": 841.9199829101562,
+      "text_characters": 2157,
+      "images": 1,
+      "blank_or_footer_only": false,
+      "text_spans_outside_page": [],
+      "image": "D:\\UBERMENSCH\\.heisenberg\\artifacts\\SMART-RIDE-PROPOSAL-UPDATE\\render-original\\page-02.png"
+    },
+    {
+      "page": 3,
+      "width_points": 595.3200073242188,
+      "height_points": 841.9199829101562,
+      "text_characters": 4005,
+      "images": 0,
+      "blank_or_footer_only": false,
+      "text_spans_outside_page": [],
+      "image": "D:\\UBERMENSCH\\.heisenberg\\artifacts\\SMART-RIDE-PROPOSAL-UPDATE\\render-original\\page-03.png"
+    },
+    {
+      "page": 4,
+      "width_points": 595.3200073242188,
+      "height_points": 841.9199829101562,
+      "text_characters": 3397,
+      "images": 0,
+      "blank_or_footer_only": false,
+      "text_spans_outside_page": [],
+      "image": "D:\\UBERMENSCH\\.heisenberg\\artifacts\\SMART-RIDE-PROPOSAL-UPDATE\\render-original\\page-04.png"
+    },
+    {
+      "page": 5,
+      "width_points": 595.3200073242188,
+      "height_points": 841.9199829101562,
+      "text_characters": 2954,
+      "images": 0,
+      "blank_or_footer_only": false,
+      "text_spans_outside_page": [],
+      "image": "D:\\UBERMENSCH\\.heisenberg\\artifacts\\SMART-RIDE-PROPOSAL-UPDATE\\render-original\\page-05.png"
+    },
+    {
+      "page": 6,
+      "width_points": 595.3200073242188,
+      "height_points": 841.9199829101562,
+      "text_characters": 677,
+      "images": 0,
+      "blank_or_footer_only": false,
+      "text_spans_outside_page": [],
+      "image": "D:\\UBERMENSCH\\.heisenberg\\artifacts\\SMART-RIDE-PROPOSAL-UPDATE\\render-original\\page-06.png"
+    },
+    {
+      "page": 7,
+      "width_points": 595.3200073242188,
+      "height_points": 841.9199829101562,
+      "text_characters": 2789,
+      "images": 0,
+      "blank_or_footer_only": false,
+      "text_spans_outside_page": [],
+      "image": "D:\\UBERMENSCH\\.heisenberg\\artifacts\\SMART-RIDE-PROPOSAL-UPDATE\\render-original\\page-07.png"
+    },
+    {
+      "page": 8,
+      "width_points": 595.3200073242188,
+      "height_points": 841.9199829101562,
+      "text_characters": 2478,
+      "images": 0,
+      "blank_or_footer_only": false,
+      "text_spans_outside_page": [],
+      "image": "D:\\UBERMENSCH\\.heisenberg\\artifacts\\SMART-RIDE-PROPOSAL-UPDATE\\render-original\\page-08.png"
+    },
+    {
+      "page": 9,
+      "width_points": 595.3200073242188,
+      "height_points": 841.9199829101562,
+      "text_characters": 2085,
+      "images": 0,
+      "blank_or_footer_only": false,
+      "text_spans_outside_page": [],
+      "image": "D:\\UBERMENSCH\\.heisenberg\\artifacts\\SMART-RIDE-PROPOSAL-UPDATE\\render-original\\page-09.png"
+    },
+    {
+      "page": 10,
+      "width_points": 595.3200073242188,
+      "height_points": 841.9199829101562,
+      "text_characters": 385,
+      "images": 2,
+      "blank_or_footer_only": false,
+      "text_spans_outside_page": [],
+      "image": "D:\\UBERMENSCH\\.heisenberg\\artifacts\\SMART-RIDE-PROPOSAL-UPDATE\\render-original\\page-10.png"
+    },
+    {
+      "page": 11,
+      "width_points": 595.3200073242188,
+      "height_points": 841.9199829101562,
+      "text_characters": 2134,
+      "images": 0,
+      "blank_or_footer_only": false,
+      "text_spans_outside_page": [],
+      "image": "D:\\UBERMENSCH\\.heisenberg\\artifacts\\SMART-RIDE-PROPOSAL-UPDATE\\render-original\\page-11.png"
+    },
+    {
+      "page": 12,
+      "width_points": 595.3200073242188,
+      "height_points": 841.9199829101562,
+      "text_characters": 1321,
+      "images": 0,
+      "blank_or_footer_only": false,
+      "text_spans_outside_page": [],
+      "image": "D:\\UBERMENSCH\\.heisenberg\\artifacts\\SMART-RIDE-PROPOSAL-UPDATE\\render-original\\page-12.png"
+    },
+    {
+      "page": 13,
+      "width_points": 595.3200073242188,
+      "height_points": 841.9199829101562,
+      "text_characters": 65,
+      "images": 2,
+      "blank_or_footer_only": false,
+      "text_spans_outside_page": [],
+      "image": "D:\\UBERMENSCH\\.heisenberg\\artifacts\\SMART-RIDE-PROPOSAL-UPDATE\\render-original\\page-13.png"
+    },
+    {
+      "page": 14,
+      "width_points": 595.3200073242188,
+      "height_points": 841.9199829101562,
+      "text_characters": 52,
+      "images": 1,
+      "blank_or_footer_only": false,
+      "text_spans_outside_page": [],
+      "image": "D:\\UBERMENSCH\\.heisenberg\\artifacts\\SMART-RIDE-PROPOSAL-UPDATE\\render-original\\page-14.png"
+    },
+    {
+      "page": 15,
+      "width_points": 595.3200073242188,
+      "height_points": 841.9199829101562,
+      "text_characters": 18,
+      "images": 0,
+      "blank_or_footer_only": true,
+      "text_spans_outside_page": [],
+      "image": "D:\\UBERMENSCH\\.heisenberg\\artifacts\\SMART-RIDE-PROPOSAL-UPDATE\\render-original\\page-15.png"
+    }
+  ],
+  "updated_pages": [
+    {
+      "page": 1,
+      "width_points": 595.3200073242188,
+      "height_points": 841.9199829101562,
+      "text_characters": 272,
+      "images": 1,
+      "blank_or_footer_only": false,
+      "text_spans_outside_page": [],
+      "image": "D:\\UBERMENSCH\\.heisenberg\\artifacts\\SMART-RIDE-PROPOSAL-UPDATE\\render-updated\\page-01.png"
+    },
+    {
+      "page": 2,
+      "width_points": 595.3200073242188,
+      "height_points": 841.9199829101562,
+      "text_characters": 2157,
+      "images": 1,
+      "blank_or_footer_only": false,
+      "text_spans_outside_page": [],
+      "image": "D:\\UBERMENSCH\\.heisenberg\\artifacts\\SMART-RIDE-PROPOSAL-UPDATE\\render-updated\\page-02.png"
+    },
+    {
+      "page": 3,
+      "width_points": 595.3200073242188,
+      "height_points": 841.9199829101562,
+      "text_characters": 4045,
+      "images": 0,
+      "blank_or_footer_only": false,
+      "text_spans_outside_page": [],
+      "image": "D:\\UBERMENSCH\\.heisenberg\\artifacts\\SMART-RIDE-PROPOSAL-UPDATE\\render-updated\\page-03.png"
+    },
+    {
+      "page": 4,
+      "width_points": 595.3200073242188,
+      "height_points": 841.9199829101562,
+      "text_characters": 3452,
+      "images": 0,
+      "blank_or_footer_only": false,
+      "text_spans_outside_page": [],
+      "image": "D:\\UBERMENSCH\\.heisenberg\\artifacts\\SMART-RIDE-PROPOSAL-UPDATE\\render-updated\\page-04.png"
+    },
+    {
+      "page": 5,
+      "width_points": 595.3200073242188,
+      "height_points": 841.9199829101562,
+      "text_characters": 3300,
+      "images": 0,
+      "blank_or_footer_only": false,
+      "text_spans_outside_page": [],
+      "image": "D:\\UBERMENSCH\\.heisenberg\\artifacts\\SMART-RIDE-PROPOSAL-UPDATE\\render-updated\\page-05.png"
+    },
+    {
+      "page": 6,
+      "width_points": 595.3200073242188,
+      "height_points": 841.9199829101562,
+      "text_characters": 677,
+      "images": 0,
+      "blank_or_footer_only": false,
+      "text_spans_outside_page": [],
+      "image": "D:\\UBERMENSCH\\.heisenberg\\artifacts\\SMART-RIDE-PROPOSAL-UPDATE\\render-updated\\page-06.png"
+    },
+    {
+      "page": 7,
+      "width_points": 595.3200073242188,
+      "height_points": 841.9199829101562,
+      "text_characters": 2996,
+      "images": 0,
+      "blank_or_footer_only": false,
+      "text_spans_outside_page": [],
+      "image": "D:\\UBERMENSCH\\.heisenberg\\artifacts\\SMART-RIDE-PROPOSAL-UPDATE\\render-updated\\page-07.png"
+    },
+    {
+      "page": 8,
+      "width_points": 595.3200073242188,
+      "height_points": 841.9199829101562,
+      "text_characters": 2699,
+      "images": 0,
+      "blank_or_footer_only": false,
+      "text_spans_outside_page": [],
+      "image": "D:\\UBERMENSCH\\.heisenberg\\artifacts\\SMART-RIDE-PROPOSAL-UPDATE\\render-updated\\page-08.png"
+    },
+    {
+      "page": 9,
+      "width_points": 595.3200073242188,
+      "height_points": 841.9199829101562,
+      "text_characters": 2038,
+      "images": 0,
+      "blank_or_footer_only": false,
+      "text_spans_outside_page": [],
+      "image": "D:\\UBERMENSCH\\.heisenberg\\artifacts\\SMART-RIDE-PROPOSAL-UPDATE\\render-updated\\page-09.png"
+    },
+    {
+      "page": 10,
+      "width_points": 595.3200073242188,
+      "height_points": 841.9199829101562,
+      "text_characters": 519,
+      "images": 1,
+      "blank_or_footer_only": false,
+      "text_spans_outside_page": [],
+      "image": "D:\\UBERMENSCH\\.heisenberg\\artifacts\\SMART-RIDE-PROPOSAL-UPDATE\\render-updated\\page-10.png"
+    },
+    {
+      "page": 11,
+      "width_points": 595.3200073242188,
+      "height_points": 841.9199829101562,
+      "text_characters": 47,
+      "images": 1,
+      "blank_or_footer_only": false,
+      "text_spans_outside_page": [],
+      "image": "D:\\UBERMENSCH\\.heisenberg\\artifacts\\SMART-RIDE-PROPOSAL-UPDATE\\render-updated\\page-11.png"
+    },
+    {
+      "page": 12,
+      "width_points": 595.3200073242188,
+      "height_points": 841.9199829101562,
+      "text_characters": 2392,
+      "images": 0,
+      "blank_or_footer_only": false,
+      "text_spans_outside_page": [],
+      "image": "D:\\UBERMENSCH\\.heisenberg\\artifacts\\SMART-RIDE-PROPOSAL-UPDATE\\render-updated\\page-12.png"
+    },
+    {
+      "page": 13,
+      "width_points": 595.3200073242188,
+      "height_points": 841.9199829101562,
+      "text_characters": 1319,
+      "images": 0,
+      "blank_or_footer_only": false,
+      "text_spans_outside_page": [],
+      "image": "D:\\UBERMENSCH\\.heisenberg\\artifacts\\SMART-RIDE-PROPOSAL-UPDATE\\render-updated\\page-13.png"
+    },
+    {
+      "page": 14,
+      "width_points": 595.3200073242188,
+      "height_points": 841.9199829101562,
+      "text_characters": 65,
+      "images": 2,
+      "blank_or_footer_only": false,
+      "text_spans_outside_page": [],
+      "image": "D:\\UBERMENSCH\\.heisenberg\\artifacts\\SMART-RIDE-PROPOSAL-UPDATE\\render-updated\\page-14.png"
+    },
+    {
+      "page": 15,
+      "width_points": 595.3200073242188,
+      "height_points": 841.9199829101562,
+      "text_characters": 56,
+      "images": 1,
+      "blank_or_footer_only": false,
+      "text_spans_outside_page": [],
+      "image": "D:\\UBERMENSCH\\.heisenberg\\artifacts\\SMART-RIDE-PROPOSAL-UPDATE\\render-updated\\page-15.png"
+    },
+    {
+      "page": 16,
+      "width_points": 595.3200073242188,
+      "height_points": 841.9199829101562,
+      "text_characters": 18,
+      "images": 0,
+      "blank_or_footer_only": true,
+      "text_spans_outside_page": [],
+      "image": "D:\\UBERMENSCH\\.heisenberg\\artifacts\\SMART-RIDE-PROPOSAL-UPDATE\\render-updated\\page-16.png"
+    }
+  ],
+  "updated_page_sizes_match_original": true,
+  "updated_text_spans_outside_page": 0,
+  "contact_sheets": [
+    "D:\\UBERMENSCH\\.heisenberg\\artifacts\\SMART-RIDE-PROPOSAL-UPDATE\\render-updated\\contact-01-04.jpg",
+    "D:\\UBERMENSCH\\.heisenberg\\artifacts\\SMART-RIDE-PROPOSAL-UPDATE\\render-updated\\contact-05-08.jpg",
+    "D:\\UBERMENSCH\\.heisenberg\\artifacts\\SMART-RIDE-PROPOSAL-UPDATE\\render-updated\\contact-09-12.jpg",
+    "D:\\UBERMENSCH\\.heisenberg\\artifacts\\SMART-RIDE-PROPOSAL-UPDATE\\render-updated\\contact-13-16.jpg"
+  ]
+}

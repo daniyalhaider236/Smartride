@@ -1,0 +1,56 @@
+%%{init: {'flowchart': {'wrappingWidth': 420}}}%%
+flowchart LR
+    Rider(["Rider / Commuter"])
+    Driver(["Driver / Captain"])
+    Guardian(["Parent / Guardian"])
+
+    subgraph SYS["SmartRide System"]
+        direction TB
+        subgraph COLA[" "]
+            direction TB
+            UC01("UC01 Register and Verify Account")
+            UC02("UC02 Onboard Driver and Verify Documents")
+            UC03("UC03 Create Recurring Subscription")
+            UC04("UC04 Configure Driver Availability and Zones")
+            UC05("UC05 Confirm or Skip Daily Ride")
+            UC06("UC06 Generate Nightly Carpool Assignments")
+            UC07("UC07 Predict No-Show and Mitigate")
+        end
+        subgraph COLB[" "]
+            direction TB
+            UC08("UC08 Reassign Driver Automatically")
+            UC09("UC09 Negotiate Fare and Settle Wallet")
+            UC10("UC10 Track Ride in Real Time")
+            UC11("UC11 Detect Route Anomaly")
+            UC12("UC12 Trigger Emergency SOS")
+            UC13("UC13 Triage Incidents on Dispatcher Console")
+            UC14("UC14 Rate Ride and Update Scores")
+        end
+        COLA ~~~ COLB
+    end
+
+    Dispatcher(["Dispatcher / Admin"])
+    Scheduler(["Nightly Worker Scheduler"])
+
+    Rider --> UC01
+    Rider --> UC03
+    Rider --> UC05
+    Rider --> UC09
+    Rider --> UC10
+    Rider --> UC12
+    Rider --> UC14
+    Driver --> UC01
+    Driver --> UC02
+    Driver --> UC04
+    Driver --> UC09
+    Driver --> UC10
+    Driver --> UC14
+    Guardian --> UC10
+    Dispatcher --> UC02
+    Dispatcher --> UC13
+    Scheduler --> UC06
+    Scheduler --> UC07
+
+    UC07 -. includes .-> UC08
+    UC10 -. includes .-> UC11
+    UC11 -. extends .-> UC12
