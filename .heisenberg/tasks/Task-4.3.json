@@ -1,0 +1,25 @@
+{
+  "task_id": "Task-4.3",
+  "task_type": "native-mobile-ui",
+  "status": "verifying",
+  "selected_skills": [
+    "codebase-design",
+    "testing-verification"
+  ],
+  "required_artifacts": [
+    "design.md",
+    "verification.md"
+  ],
+  "required_before_edit": [
+    "design.md"
+  ],
+  "files_in_scope": [
+    "apps/mobile/lib/",
+    "apps/mobile/test/",
+    "apps/mobile/android/",
+    "apps/mobile/pubspec.yaml"
+  ],
+  "requires_graperoot": false,
+  "ui_surface": "native-mobile-ui",
+  "platform": "flutter"
+}

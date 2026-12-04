@@ -41,4 +41,7 @@ No security advisory check has been run yet.
 | built_collection | ^5.1.2 | BSD-3-Clause | Generated client |
 | uuid | ^4.6.0 | MIT | Request and device IDs |
 | smartride_api (generated, path package) | 0.1.1 contract | — | ADR-0001 codegen |
+| firebase_core | ^5.2.0 | BSD-3-Clause | ADR-0007 |
+| firebase_auth | ^7.1.0 | BSD-3-Clause | ADR-0007 |
+| Google Services Gradle plugin | 4.6.0 | Apache-2.0 | Firebase config |
 | Plus Jakarta Sans (variable font, bundled) | google/fonts main, fetched 2026-12-05 | SIL OFL 1.1 (`assets/fonts/OFL.txt`) | FDR-0002 |
