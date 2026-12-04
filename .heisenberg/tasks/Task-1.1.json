@@ -1,0 +1,15 @@
+{
+  "task_id": "Task-1.1",
+  "task_type": "feature",
+  "status": "verifying",
+  "selected_skills": [
+    "concept-to-code-bridge",
+    "codebase-design",
+    "cs-domain-learning",
+    "testing-verification"
+  ],
+  "required_artifacts": ["understanding.md", "design.md", "cs-concepts.md", "verification.md"],
+  "required_before_edit": ["understanding.md", "design.md", "cs-concepts.md"],
+  "files_in_scope": [".gitignore", ".env.example", "README.md"],
+  "requires_graperoot": false
+}
