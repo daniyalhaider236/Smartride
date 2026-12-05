@@ -25,7 +25,7 @@ def _app() -> firebase_admin.App:
 class FirebaseIdentityProvider:
     async def verify_id_token(self, token: str) -> VerifiedIdentity:
         def _verify() -> dict:
-            return auth.verify_id_token(token, app=_app(), check_revoked=False)
+            return auth.verify_id_token(token, app=_app(), check_revoked=False, clock_skew_seconds=60)
 
         try:
             claims = await asyncio.to_thread(_verify)

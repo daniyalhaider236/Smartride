@@ -1,0 +1,8 @@
+{
+  "task_id": "Task-4.3",
+  "selected_skills": ["codebase-design", "testing-verification"],
+  "artifacts": [".heisenberg/artifacts/Task-4.3/design.md", ".heisenberg/artifacts/Task-4.3/verification.md"],
+  "files_checked": ["apps/mobile/lib/", "apps/mobile/test/", "apps/mobile/android/", "apps/mobile/pubspec.yaml", "services/backend/app/"],
+  "verification": ["see .heisenberg/artifacts/Task-4.3/verification.md"],
+  "created_at": "2026-12-05"
+}
