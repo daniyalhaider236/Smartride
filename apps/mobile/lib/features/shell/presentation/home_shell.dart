@@ -4,6 +4,7 @@ import 'package:smartride_api/smartride_api.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../../core/theme/tokens.g.dart';
 import '../../../core/widgets/app_card.dart';
+import '../../commute/presentation/rider_home_tab.dart';
 import 'account_tab.dart';
 
 /// Bottom-tab shell. Riders get the light theme, drivers the night theme (FDR-0002).
@@ -29,7 +30,7 @@ class _HomeShellState extends State<HomeShell> {
             AccountTab(user: widget.user),
           ]
         : [
-            _Placeholder(title: 'Hello, $first', line: 'Set up your weekly commute. Coming next.'),
+            RiderHomeTab(firstName: first),
             const _Placeholder(title: 'Rides', line: 'Tomorrow\'s ride and driver will appear here.'),
             AccountTab(user: widget.user),
           ];

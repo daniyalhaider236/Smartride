@@ -1,0 +1,82 @@
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:smartride_api/smartride_api.dart';
+
+import '../../../core/network/api_client.dart';
+import '../../../core/network/api_failure.dart';
+import '../../../core/widgets/location_picker.dart';
+
+/// What the rider fills in on the commute form.
+class CommuteDraft {
+  CommuteDraft({required this.pickup, required this.dropoff, required this.weekdays,
+      required this.outboundTime, this.returnTime, required this.startDate});
+  final PickedPlace pickup;
+  final PickedPlace dropoff;
+  final Set<String> weekdays;
+  final String outboundTime;
+  final String? returnTime;
+  final DateTime startDate;
+}
+
+PickedPlace placeOf(Place p) => PickedPlace(p.point.lat, p.point.lng, p.label ?? '');
+
+Place _place(PickedPlace p) => Place((b) => b
+  ..point.lat = p.lat
+  ..point.lng = p.lng
+  ..label = p.label);
+
+/// Rider commutes and daily rides (contract 0.1.1: /commutes, /rides).
+class CommuteRepository {
+  CommuteRepository(this._api);
+  final SmartrideApi _api;
+
+  Future<T> _guard<T>(Future<T> Function() f) async {
+    try {
+      return await f();
+    } catch (e) {
+      throw ApiFailure.from(e);
+    }
+  }
+
+  Future<List<Commute>> list() =>
+      _guard(() async => (await _api.getCommutesApi().listCommutes()).data!.data!.toList());
+
+  Future<Commute> save(CommuteDraft d, {String? id}) => _guard(() async {
+        final input = $CommuteInput((b) => b
+          ..pickup.replace(_place(d.pickup))
+          ..dropoff.replace(_place(d.dropoff))
+          ..weekdays.replace(d.weekdays.map(Weekday.valueOf))
+          ..outboundTime = d.outboundTime
+          ..returnTime = d.returnTime
+          ..startDate = Date(d.startDate.year, d.startDate.month, d.startDate.day));
+        final api = _api.getCommutesApi();
+        final r = id == null
+            ? await api.createCommute(commuteInput: input)
+            : await api.replaceCommute(commuteId: id, commuteInput: input);
+        return r.data!.data!;
+      });
+
+  Future<Commute> cancel(String id) =>
+      _guard(() async => (await _api.getCommutesApi().cancelCommute(commuteId: id)).data!.data!);
+
+  Future<List<RideInstance>> rides() =>
+      _guard(() async => (await _api.getRidesApi().listRides()).data!.data!.toList());
+
+  Future<RideInstance> choose(String rideId, {required bool travel}) => _guard(() async {
+        final api = _api.getRidesApi();
+        final r = travel ? await api.confirmRide(rideId: rideId) : await api.skipRide(rideId: rideId);
+        return r.data!.data!;
+      });
+}
+
+final commuteRepositoryProvider = Provider<CommuteRepository>((ref) => CommuteRepository(ref.watch(apiProvider)));
+
+/// Active commute of the rider, or null. Prototype riders keep one active commute.
+final activeCommuteProvider = FutureProvider.autoDispose<Commute?>((ref) async {
+  final all = await ref.watch(commuteRepositoryProvider).list();
+  final active = all.where((c) => c.status == CommuteStatusEnum.active).toList();
+  return active.isEmpty ? null : active.last;
+});
+
+/// Today's and tomorrow's rides.
+final ridesProvider = FutureProvider.autoDispose<List<RideInstance>>(
+    (ref) => ref.watch(commuteRepositoryProvider).rides());
