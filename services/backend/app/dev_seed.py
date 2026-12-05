@@ -10,7 +10,8 @@ Three parts:
   every real driver route two demo riders along it.
 - `--reset` first removes every demo account and all trips from today on, and puts real riders' upcoming rides
   back to their pre-matching state (a skip stays a skip). Real accounts, commutes, routes and past trips are kept.
-  `--match` then creates the coming week's rides and runs matching for each day.
+  `--match` then creates the coming week's rides and matches through the real accounts' next ride day;
+  later days stay open for the skip/confirm part of the demo.
 Demo accounts have firebase_uid `demo-...`, no phone number and cannot sign in.
 """
 
@@ -176,16 +177,27 @@ async def reset(now: datetime) -> None:
 
 
 async def match_ahead(now: datetime, days: int = 7) -> dict:
+    """Matches like the nightly run would have: today and each day up to the real accounts' next ride day.
+
+    Later days stay open, so the demo can still show skip and confirm on them.
+    """
     today = local_today(now)
-    total = {"riders_assigned": 0, "trips_created": 0}
+    total = {"riders_assigned": 0, "trips_created": 0, "matched_through": today.isoformat()}
     async with get_sessionmaker()() as session:
         await ensure_rides(session, None, today, today + timedelta(days=days), now)
         await lock_due_rides(session, now)
         for i in range(days + 1):
-            r = await run_matching(session, today + timedelta(days=i), ["outbound", "return"], now,
-                                   job_name="matching_seed")
+            day = today + timedelta(days=i)
+            r = await run_matching(session, day, ["outbound", "return"], now, job_name="matching_seed")
             total["riders_assigned"] += r["riders_assigned"]
             total["trips_created"] += r["trips_created"]
+            total["matched_through"] = day.isoformat()
+            real_ride = (await session.execute(text(
+                "SELECT 1 FROM daily_ride_instances r JOIN users u ON u.id = r.rider_id "
+                "WHERE r.service_date = :d AND u.firebase_uid NOT LIKE 'demo-%' AND u.firebase_uid NOT LIKE 'pytest-%' "
+                "LIMIT 1"), {"d": day})).first()
+            if i > 0 and real_ride:
+                break
         await session.commit()
     return total
 
