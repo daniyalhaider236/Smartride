@@ -61,14 +61,14 @@ flowchart LR
 | **Task-3.1** | Auth API & Firebase ID Token Exchange | Daniyal | `services/backend/app/api/v1/auth.py`, JWT service, exchange endpoint | 3 files | DONE |
 | **Task-3.2** | Subscriptions & Commuter Schedule API | Daniyal | `services/backend/app/api/v1/subscriptions.py`, router, service | 3 files | DONE |
 | **Task-3.3** | Carpool Booking & Seat Reservation API | Daniyal | `services/backend/app/api/v1/rides.py`, booking controllers | 3 files | DONE |
-| **Task-3.4** | Real-Time Driver Telemetry WebSocket Gateway | Daniyal | `services/backend/app/api/v1/telemetry_ws.py`, Redis `GEOADD` cursor manager | 3 files | PENDING |
+| **Task-3.4** | Real-Time Driver Telemetry WebSocket Gateway | Daniyal | `services/backend/app/api/v1/telemetry_ws.py`, Redis `GEOADD` cursor manager | 3 files | DONE (polling, ADR-0010 proposed) |
 | **Task-3.5** | Emergency SOS Dual-Vector API Gateway | Daniyal | `services/backend/app/api/v1/safety_sos.py`, FCM dispatcher | 3 files | PENDING |
 | **Task-3.6** | Dedicated Worker Container & APScheduler | Daniyal | `services/worker/Dockerfile`, `services/worker/app/scheduler.py`, `job_runs` logger | 3 files | DONE (minimal) |
 | **Task-3.7** | GA Failure Watchdog & Greedy Baseline Fallback | Daniyal | `services/worker/app/jobs/final_run.py`, `services/worker/app/jobs/greedy_matcher.py` | 3 files | PENDING |
 | **Task-3.8** | Durable Outbox Relay & Push Notification Worker| Daniyal | `services/worker/app/jobs/outbox_relay.py`, FCM integration adapter | 3 files | PENDING |
 | **Task-3.9** | Driver Availability API (ADR-0006) | Daniyal | Availability model, router, migration | 3 files | DONE |
 | **Task-3.10** | Prototype Proximity Matcher (ADR-0006) | Daniyal | Simple matcher behind the optimiser interface | 3 files | DONE |
-| **Task-3.11** | Shared Trip State API (ADR-0006) | Daniyal | Vehicle trip and `leg` model, trip state router, migration | 3 files | PENDING |
+| **Task-3.11** | Shared Trip State API (ADR-0006) | Daniyal | Vehicle trip and `leg` model, trip state router, migration | 3 files | DONE |
 
 ---
 
@@ -81,8 +81,8 @@ flowchart LR
 | **Task-4.2** | Mobile Design Tokens & Ethereal Glass Theme | Umer | `apps/mobile/lib/theme/tokens.dart`, `app_theme.dart` (zero raw hex/px) | 3 files | DONE |
 | **Task-4.3** | Authentication & Phone OTP Verification Flow | Umer | `apps/mobile/lib/features/auth/` (presentation, state, repository) | 4 files | DONE |
 | **Task-4.4** | Commuter Recurring Ride Subscription View | Umer | `apps/mobile/lib/features/subscriptions/` (screens, map picker) | 4 files | DONE |
-| **Task-4.5** | Background GPS Service & OEM Battery Bypass | Umer | `apps/mobile/lib/features/tracking/background_service.dart`, battery settings screen | 3 files | PENDING |
-| **Task-4.6** | Live Vehicle Tracking & 60fps Route Display | Umer | `apps/mobile/lib/features/tracking/live_map_view.dart`, polyline renderer | 3 files | PENDING |
+| **Task-4.5** | Background GPS Service & OEM Battery Bypass | Umer | `apps/mobile/lib/features/tracking/background_service.dart`, battery settings screen | 3 files | PARTIAL (foreground only) |
+| **Task-4.6** | Live Vehicle Tracking & 60fps Route Display | Umer | `apps/mobile/lib/features/tracking/live_map_view.dart`, polyline renderer | 3 files | DONE |
 | **Task-4.7** | Zero-Delay SOS Screen & Dual-Vector Trigger | Umer | `apps/mobile/lib/features/safety/sos_widget.dart`, native SMS intent | 3 files | PENDING |
 | **Task-4.8** | Web Admin Portal (Vite + React + MapLibre GL) | Umer | `apps/web-admin/` (scaffold, MapLibre fleet map, anomaly alert queue) | 5 files | PENDING |
 | **Task-4.9** | Mobile Network & Session Core | Umer | `apps/mobile/lib/core/network/`, token storage | 4 files | DONE |
@@ -90,7 +90,7 @@ flowchart LR
 | **Task-4.11** | Driver Availability Screen | Umer | `apps/mobile/lib/features/availability/` | 4 files | DONE |
 | **Task-4.12** | Daily Confirm or Skip Screen | Umer | `apps/mobile/lib/features/rides/` confirmation | 3 files | DONE |
 | **Task-4.13** | Match Result Screens | Umer | Rider and driver match views | 4 files | DONE |
-| **Task-4.14** | Trip Completion Flow | Umer | Arrive, on board, complete, summary | 4 files | PENDING |
+| **Task-4.14** | Trip Completion Flow | Umer | Arrive, on board, complete, summary | 4 files | DONE |
 
 ---
 

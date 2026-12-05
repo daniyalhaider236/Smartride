@@ -6,5 +6,5 @@
 | `flutter analyze` | 3 warnings found and fixed (always-false null check); fixed before build |
 | `flutter build apk --debug` with the `location` plugin | Built; installed on the test phone with `adb install -r` |
 
-Not verified: on-device behaviour (map, polling, simulated driver, real GPS permission prompt). Background GPS
+On device (owner, 2026-12-05): simulated driver trip works on the test phone ("it works"). Not verified: real driver GPS sharing and its permission prompt. Background GPS
 with the app closed is not implemented (Task-4.5 remainder).
