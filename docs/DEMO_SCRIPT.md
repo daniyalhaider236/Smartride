@@ -1,6 +1,6 @@
 # SmartRide Prototype Demo Script (Phase F2, Task-5.6)
 
-> Status: **draft for rehearsal (H-9)**. The owner rehearses it, approves the flow and the supervisor-facing
+> Status: **rehearsed: two clean runs on 2026-12-05 (H-9)**. The owner rehearses it, approves the flow and the supervisor-facing
 > wording. Times are about 8 minutes in total.
 
 ## 1. Before the audience arrives (about 5 minutes)
@@ -75,6 +75,6 @@ phone can show both sides."
 | Run | Date | Result | Notes |
 |---|---|---|---|
 | 1 | 2026-12-05 evening | Clean | Owner ran it on the phone. Server log and database: skip then "I'll travel after all" on Tuesday; simulated trip with Bilal completed (46 positions, rider dropped off); driver side: owner started their own Monday trip, marked both demo riders arrived, on board, dropped off, and completed it; real GPS sent 3 fixes (phone was not moving; fixes are sent every 5 m). No app errors; three 401s were token renewals and a developer probe. |
-| 2 | | | |
+| 2 | 2026-12-05 night | Clean | After `reset-demo.ps1` (18:12 UTC): Tuesday skip then "I'll travel after all" (ride ends confirmed); Wednesday to Friday stayed open (scheduled), confirming the ride-lock fix; simulated trip with Bilal completed (46 positions, rider dropped off); driver side: owner's Monday trip started, both riders arrived, on board, dropped off, completed. One 401 was an expired session, renewed and retried automatically. No server errors. |
 
 Done when two runs in a row are clean (roadmap F2).
