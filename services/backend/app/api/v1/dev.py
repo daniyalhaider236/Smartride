@@ -1,0 +1,31 @@
+"""Development-only endpoints; mounted only when APP_ENV=development (decision H-5: demo trigger)."""
+
+from datetime import date, datetime
+from typing import Literal
+
+from fastapi import APIRouter, Depends, Request
+from pydantic import BaseModel, ConfigDict
+from sqlalchemy.ext.asyncio import AsyncSession
+
+from app.api.deps import current_user, get_now, request_id
+from app.core.db import get_session
+from app.core.envelope import success_body
+from app.db.models import User
+from app.services.matching import run_matching
+
+router = APIRouter(prefix="/dev", tags=["dev"])
+
+
+class MatchingRunRequest(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    service_date: date
+    leg: Literal["outbound", "return"] | None = None
+
+
+@router.post("/matching/run")
+async def run_matching_now(body: MatchingRunRequest, request: Request, _: User = Depends(current_user),
+                           session: AsyncSession = Depends(get_session), now: datetime = Depends(get_now)):
+    legs = [body.leg] if body.leg else ["outbound", "return"]
+    summary = await run_matching(session, body.service_date, legs, now, job_name="matching_dev")
+    await session.commit()
+    return success_body(summary, request_id(request))
