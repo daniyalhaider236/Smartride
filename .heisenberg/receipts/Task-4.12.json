@@ -1,0 +1,8 @@
+{
+  "task_id": "Task-4.12",
+  "selected_skills": ["codebase-design", "testing-verification"],
+  "artifacts": [".heisenberg/artifacts/Task-4.12/design.md", ".heisenberg/artifacts/Task-4.12/verification.md"],
+  "files_checked": ["apps/mobile/lib/features/rides/", "apps/mobile/lib/features/commute/data/", "apps/mobile/lib/features/shell/", "apps/mobile/test/features/rides/", "scripts/dev/"],
+  "verification": ["see .heisenberg/artifacts/Task-4.12/verification.md"],
+  "created_at": "2026-12-05"
+}

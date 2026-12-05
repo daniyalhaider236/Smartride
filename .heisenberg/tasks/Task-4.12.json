@@ -1,0 +1,10 @@
+{
+  "task_id": "Task-4.12",
+  "task_type": "native-mobile-ui",
+  "status": "complete",
+  "selected_skills": ["codebase-design", "testing-verification"],
+  "required_artifacts": ["design.md", "verification.md"],
+  "required_before_edit": ["design.md"],
+  "files_in_scope": ["apps/mobile/lib/features/rides/", "apps/mobile/lib/features/commute/data/", "apps/mobile/lib/features/shell/", "apps/mobile/test/features/rides/", "scripts/dev/"],
+  "requires_graperoot": false
+}
