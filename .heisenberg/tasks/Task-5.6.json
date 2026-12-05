@@ -1,0 +1,10 @@
+{
+  "task_id": "Task-5.6",
+  "task_type": "test",
+  "status": "complete",
+  "selected_skills": ["codebase-design", "testing-verification"],
+  "required_artifacts": ["design.md", "verification.md"],
+  "required_before_edit": ["design.md"],
+  "files_in_scope": ["services/backend/tests/test_journey.py","docs/DEMO_SCRIPT.md","services/backend/app/dev_seed.py"],
+  "requires_graperoot": false
+}
