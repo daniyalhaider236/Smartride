@@ -36,7 +36,10 @@ async def client():
     db.get_sessionmaker.cache_clear()
     engine = create_async_engine(get_settings().database_url.get_secret_value())
     async with engine.begin() as conn:
+        test_users = "SELECT id FROM users WHERE firebase_uid LIKE :p"
+        await conn.execute(text(f"DELETE FROM trip_members WHERE rider_id IN ({test_users}) OR trip_id IN (SELECT id FROM trips WHERE driver_id IN ({test_users}))"), {"p": TEST_PREFIX + "%"})
         await conn.execute(text("DELETE FROM daily_ride_instances WHERE rider_id IN (SELECT id FROM users WHERE firebase_uid LIKE :p)"), {"p": TEST_PREFIX + "%"})
+        await conn.execute(text(f"DELETE FROM trips WHERE driver_id IN ({test_users})"), {"p": TEST_PREFIX + "%"})
         await conn.execute(text("DELETE FROM vehicles WHERE driver_id IN (SELECT id FROM users WHERE firebase_uid LIKE :p)"), {"p": TEST_PREFIX + "%"})
         await conn.execute(text("DELETE FROM users WHERE firebase_uid LIKE :p"), {"p": TEST_PREFIX + "%"})
     await engine.dispose()
