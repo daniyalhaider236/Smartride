@@ -1,4 +1,5 @@
 import uuid
+from datetime import UTC, datetime
 
 import pytest
 from httpx import ASGITransport, AsyncClient
@@ -6,7 +7,7 @@ from sqlalchemy import text
 from sqlalchemy.ext.asyncio import create_async_engine
 
 from app.adapters.ports import VerifiedIdentity
-from app.api.deps import get_identity_provider
+from app.api.deps import get_identity_provider, get_now
 from app.core import db
 from app.core.config import get_settings
 from app.main import create_app
@@ -47,3 +48,24 @@ def firebase_token():
         phone = phone or f"+9230{uuid.uuid4().int % 10**8:08d}"
         return f"ok:{TEST_PREFIX}{uuid.uuid4().hex}:{phone}"
     return make
+
+
+# Monday 2026-12-07, 10:00 PKT (05:00 UTC)
+MON_MORNING = datetime(2026, 12, 7, 5, 0, tzinfo=UTC)
+
+
+@pytest.fixture
+def at(client):
+    """Set the server clock: at(datetime)."""
+    app = client._transport.app
+
+    def set_now(when: datetime):
+        app.dependency_overrides[get_now] = lambda: when
+    set_now(MON_MORNING)
+    return set_now
+
+
+@pytest.fixture
+async def rider(client, firebase_token):
+    r = await client.post("/api/v1/auth/exchange-firebase-token", json={"firebase_id_token": firebase_token()})
+    return {"Authorization": f"Bearer {r.json()['data']['access_token']}"}

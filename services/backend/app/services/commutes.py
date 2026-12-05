@@ -211,3 +211,28 @@ async def list_rides(session: AsyncSession, rider_id: uuid.UUID, frm: date | Non
     q = select(r).where(r.rider_id == rider_id, r.service_date >= frm, r.service_date <= to) \
         .order_by(r.service_date, r.leg)
     return list((await session.execute(q)).scalars())
+
+
+async def set_ride_choice(session: AsyncSession, rider_id: uuid.UUID, ride_id: uuid.UUID, choice: str,
+                          now: datetime) -> DailyRideInstance:
+    """Confirm or skip one ride before its 22:00 PKT deadline (Task-3.3).
+
+    The row is locked FOR UPDATE so a concurrent lock job or matcher sees either the old or the new choice,
+    never a half-applied one. Repeating the same choice is a no-op, which makes retries safe.
+    """
+    r = DailyRideInstance
+    ride = (await session.execute(select(r).where(r.id == ride_id, r.rider_id == rider_id)
+                                  .with_for_update())).scalar_one_or_none()
+    if ride is None:
+        raise AppError(ErrorCode.NOT_FOUND, "Ride not found.")
+    if ride.status not in OPEN_STATES:
+        raise AppError(ErrorCode.INVALID_STATE_TRANSITION, f"This ride is already {ride.status}.",
+                       {"status": ride.status})
+    if now >= ride.confirm_deadline:
+        if ride.status == "scheduled":
+            ride.status = "confirmed"  # silence means confirmed
+        raise AppError(ErrorCode.CONFIRMATION_LOCKED, "Changes closed at 22:00 the night before.",
+                       {"status": ride.status, "confirm_deadline": ride.confirm_deadline.isoformat()})
+    ride.status = choice
+    await session.flush()
+    return ride

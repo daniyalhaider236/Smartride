@@ -1,5 +1,6 @@
-"""Rider's daily ride instances (Task-3.2 listing; confirm and skip in Task-3.3)."""
+"""Rider's daily ride instances: listing (Task-3.2), confirm and skip (Task-3.3)."""
 
+import uuid
 from datetime import date, datetime
 
 from fastapi import APIRouter, Depends, Query, Request
@@ -29,3 +30,27 @@ async def list_rides(request: Request, frm: date | None = Query(default=None, al
     data = [ride_out(r) for r in rides]
     await session.commit()
     return success_body(data, request_id(request))
+
+
+async def _choose(ride_id: uuid.UUID, choice: str, request: Request, user: User, session: AsyncSession,
+                  now: datetime):
+    try:
+        ride = await svc.set_ride_choice(session, user.id, ride_id, choice, now)
+    except Exception:
+        await session.commit()  # keep the silence-means-confirmed update made while rejecting
+        raise
+    data = ride_out(ride)
+    await session.commit()
+    return success_body(data, request_id(request))
+
+
+@router.post("/{ride_id}/confirm")
+async def confirm_ride(ride_id: uuid.UUID, request: Request, user: User = Depends(current_user),
+                       session: AsyncSession = Depends(get_session), now: datetime = Depends(get_now)):
+    return await _choose(ride_id, "confirmed", request, user, session, now)
+
+
+@router.post("/{ride_id}/skip")
+async def skip_ride(ride_id: uuid.UUID, request: Request, user: User = Depends(current_user),
+                    session: AsyncSession = Depends(get_session), now: datetime = Depends(get_now)):
+    return await _choose(ride_id, "skipped", request, user, session, now)

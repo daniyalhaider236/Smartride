@@ -1,11 +1,7 @@
-from datetime import UTC, date, datetime
+from datetime import UTC, datetime
 
 import pytest
 
-from app.api.deps import get_now
-
-# Monday 2026-12-07, 10:00 PKT (05:00 UTC)
-MON_MORNING = datetime(2026, 12, 7, 5, 0, tzinfo=UTC)
 LIBERTY = {"point": {"lat": 31.5104, "lng": 74.3436}, "label": "Liberty Market"}
 COMSATS = {"point": {"lat": 31.4005, "lng": 74.2101}, "label": "COMSATS Lahore"}
 
@@ -15,23 +11,6 @@ def commute(**over):
             "outbound_time": "07:30", "return_time": "16:00", "start_date": "2026-12-07"}
     body.update(over)
     return body
-
-
-@pytest.fixture
-def at(client):
-    """Set the server clock: at(datetime)."""
-    app = client._transport.app
-
-    def set_now(when: datetime):
-        app.dependency_overrides[get_now] = lambda: when
-    set_now(MON_MORNING)
-    return set_now
-
-
-@pytest.fixture
-async def rider(client, firebase_token):
-    r = await client.post("/api/v1/auth/exchange-firebase-token", json={"firebase_id_token": firebase_token()})
-    return {"Authorization": f"Bearer {r.json()['data']['access_token']}"}
 
 
 async def test_create_commute_round_trips_and_generates_rides(client, at, rider):
