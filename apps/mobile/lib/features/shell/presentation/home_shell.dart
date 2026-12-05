@@ -6,6 +6,7 @@ import '../../../core/theme/tokens.g.dart';
 import '../../../core/widgets/app_card.dart';
 import '../../availability/presentation/driver_home_tab.dart';
 import '../../commute/presentation/rider_home_tab.dart';
+import '../../rides/presentation/rides_tab.dart';
 import 'account_tab.dart';
 
 /// Bottom-tab shell. Riders get the light theme, drivers the night theme (FDR-0002).
@@ -31,8 +32,8 @@ class _HomeShellState extends State<HomeShell> {
             AccountTab(user: widget.user),
           ]
         : [
-            RiderHomeTab(firstName: first),
-            const _Placeholder(title: 'Rides', line: 'Tomorrow\'s ride and driver will appear here.'),
+            RiderHomeTab(firstName: first, below: const [NextChoiceCard()]),
+            const RidesTab(),
             AccountTab(user: widget.user),
           ];
     return Theme(
