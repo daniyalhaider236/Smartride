@@ -57,6 +57,7 @@ export 'package:smartride_api/src/model/ride_instance.dart';
 export 'package:smartride_api/src/model/ride_status.dart';
 export 'package:smartride_api/src/model/role.dart';
 export 'package:smartride_api/src/model/run_matching_now200_response.dart';
+export 'package:smartride_api/src/model/simulate_request.dart';
 export 'package:smartride_api/src/model/success_envelope.dart';
 export 'package:smartride_api/src/model/time_window.dart';
 export 'package:smartride_api/src/model/token_pair.dart';

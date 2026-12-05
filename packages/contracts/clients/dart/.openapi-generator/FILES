@@ -46,6 +46,7 @@ doc/RideStatus.md
 doc/RidesApi.md
 doc/Role.md
 doc/RunMatchingNow200Response.md
+doc/SimulateRequest.md
 doc/SuccessEnvelope.md
 doc/SystemApi.md
 doc/TimeWindow.md
@@ -117,6 +118,7 @@ lib/src/model/ride_instance.dart
 lib/src/model/ride_status.dart
 lib/src/model/role.dart
 lib/src/model/run_matching_now200_response.dart
+lib/src/model/simulate_request.dart
 lib/src/model/success_envelope.dart
 lib/src/model/time_window.dart
 lib/src/model/token_pair.dart
@@ -176,6 +178,7 @@ test/ride_status_test.dart
 test/rides_api_test.dart
 test/role_test.dart
 test/run_matching_now200_response_test.dart
+test/simulate_request_test.dart
 test/success_envelope_test.dart
 test/system_api_test.dart
 test/time_window_test.dart

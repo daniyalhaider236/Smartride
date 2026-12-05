@@ -52,6 +52,7 @@ import 'package:smartride_api/src/model/ride_instance.dart';
 import 'package:smartride_api/src/model/ride_status.dart';
 import 'package:smartride_api/src/model/role.dart';
 import 'package:smartride_api/src/model/run_matching_now200_response.dart';
+import 'package:smartride_api/src/model/simulate_request.dart';
 import 'package:smartride_api/src/model/success_envelope.dart';
 import 'package:smartride_api/src/model/time_window.dart';
 import 'package:smartride_api/src/model/token_pair.dart';
@@ -107,6 +108,7 @@ part 'serializers.g.dart';
   RideStatus,
   Role,
   RunMatchingNow200Response,
+  SimulateRequest,
   SuccessEnvelope,$SuccessEnvelope,
   TimeWindow,
   TokenPair,

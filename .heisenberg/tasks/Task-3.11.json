@@ -1,0 +1,10 @@
+{
+  "task_id": "Task-3.11",
+  "task_type": "feature",
+  "status": "complete",
+  "selected_skills": ["codebase-design", "testing-verification"],
+  "required_artifacts": ["design.md", "verification.md"],
+  "required_before_edit": ["design.md"],
+  "files_in_scope": ["services/backend/app/services/tracking.py","services/backend/app/services/simulator.py","services/backend/app/api/v1/trips.py","services/backend/app/api/v1/dev.py","services/backend/app/api/v1/schemas.py","services/backend/tests/test_tracking.py","packages/contracts/openapi.yaml","packages/contracts/realtime.md","docs/adr/ADR-0010-prototype-live-positions-postgres.md"],
+  "requires_graperoot": false
+}

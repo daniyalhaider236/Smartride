@@ -134,3 +134,20 @@ class AvailabilityInput(BaseModel):
 class AvailabilityOut(AvailabilityInput):
     id: uuid.UUID
     updated_at: datetime
+
+
+class LocationSample(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    seq: int = Field(ge=0)
+    event_time: datetime
+    lat: float = Field(ge=-90, le=90)
+    lng: float = Field(ge=-180, le=180)
+    accuracy_m: float | None = Field(default=None, ge=0)
+    speed_mps: float | None = Field(default=None, ge=0)
+    heading_deg: float | None = Field(default=None, ge=0, le=360)
+
+
+class LocationBatch(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    device_id: str = Field(min_length=1, max_length=64)
+    samples: list[LocationSample] = Field(min_length=1, max_length=500)
