@@ -104,7 +104,7 @@ flowchart LR
 | **Task-5.3** | Hybrid Driver Scoring & Platt/Brier Calibration | Umer | `services/worker/app/ml/driver_risk_model.py`, calibration curves | 3 files | PENDING |
 | **Task-5.4** | Deterministic 300m Spatial Corridor Anomaly Engine | Daniyal | `services/backend/app/domain/safety/corridor_engine.py`, Shapely buffer | 3 files | PENDING |
 | **Task-5.5** | Lazy Google Roads API Snapping & Batch Enrichment| Umer | `services/worker/app/jobs/roads_snapping.py`, async batch client | 3 files | PENDING |
-| **Task-5.6** | End-to-End System Smoke Verification & Golden Path| Both | Integration test script covering golden commute path (onboard -> match -> track -> complete) | 3 files | PARTIAL (smoke test + demo script; rehearsal pending, H-9) |
+| **Task-5.6** | End-to-End System Smoke Verification & Golden Path| Both | Integration test script covering golden commute path (onboard -> match -> track -> complete) | 3 files | DONE (two clean rehearsal runs, 2026-12-05) |
 
 ---
 
