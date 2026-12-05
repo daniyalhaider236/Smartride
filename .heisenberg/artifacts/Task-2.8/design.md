@@ -17,3 +17,14 @@ the journey (ADR-0006) can be seen on the phone.
 
 ## Later (Phase F)
 A fuller fixture set of Lahore commuters for the rehearsal (Task-2.8 proper, Task-5.6).
+
+## Phase F1 addition (2026-12-05): one-command demo state
+- `scripts/dev/reset-demo.ps1` runs `alembic upgrade head` then `python -m app.dev_seed --reset --match`.
+- City fixture: three fixed Lahore corridors (DHA Phase 5 -> Liberty, Johar Town -> GPO Mall Road,
+  Model Town -> UET), one demo driver (3 seats) and three riders along each, Monday to Saturday. Sundays stay
+  free so the matcher tests keep running.
+- `--reset`: deletes all trips from today on (any account) and every demo account with its data; real riders'
+  upcoming rides go back to scheduled/confirmed by their deadline, and a skip stays a skip. Real accounts,
+  commutes, driver routes and past trips are kept.
+- `--match`: creates rides for the next 7 days, applies the 22:00 lock, and runs matching for each day.
+- Development only (`APP_ENV=development` check).
