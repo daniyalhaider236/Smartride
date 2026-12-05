@@ -54,3 +54,15 @@ async def test_other_rider_cannot_touch_ride(client, firebase_token, tomorrow):
     other = await client.post("/api/v1/auth/exchange-firebase-token", json={"firebase_id_token": firebase_token()})
     h = {"Authorization": f"Bearer {other.json()['data']['access_token']}"}
     assert (await client.post(f"/api/v1/rides/{rid}/confirm", headers=h)).status_code == 404
+
+
+async def test_a_request_never_locks_other_riders_rides(client, at, rider, tomorrow, firebase_token):
+    """Regression: listing rides with a later clock must lock only the caller's rides, not everyone's."""
+    _, rid = tomorrow
+    r = await client.post("/api/v1/auth/exchange-firebase-token", json={"firebase_id_token": firebase_token()})
+    other = {"Authorization": f"Bearer {r.json()['data']['access_token']}"}
+    at(datetime(2026, 12, 20, 5, 0, tzinfo=UTC))  # long after rider's deadline
+    await client.get("/api/v1/rides", headers=other)
+    at(datetime(2026, 12, 7, 5, 0, tzinfo=UTC))   # back to Monday morning
+    rides = (await client.get("/api/v1/rides", headers=rider)).json()["data"]
+    assert next(x for x in rides if x["id"] == rid)["status"] == "scheduled"
