@@ -1,0 +1,69 @@
+"""Nightly jobs (Task-3.6, ADR-0005 timeline, ADR-0006 prototype scope). Times are Asia/Karachi.
+
+20:00 generate tomorrow's rides, 22:00 lock tomorrow (silence means confirmed), 22:15 binding matching run.
+Every job opens its own session, commits on success, and on failure records a failed `job_runs` row with
+the traceback (SEV-1), so a broken night is visible instead of silent.
+"""
+
+import logging
+import traceback
+import uuid
+from datetime import UTC, datetime, timedelta
+
+from app.core.db import get_sessionmaker
+from app.db.models import JobRun
+from app.domain.commutes.recurrence import local_today
+from app.services.commutes import ensure_rides, lock_due_rides
+from app.services.matching import run_matching
+
+log = logging.getLogger("smartride.worker")
+
+
+def _now() -> datetime:
+    return datetime.now(UTC)
+
+
+async def _record_failure(name: str, now: datetime) -> None:
+    async with get_sessionmaker()() as session:
+        session.add(JobRun(id=uuid.uuid4(), job_name=name, service_date=local_today(now) + timedelta(days=1),
+                           status="failed", severity="SEV-1", finished_at=now, traceback=traceback.format_exc()))
+        await session.commit()
+
+
+async def _run(name: str, body, now: datetime | None = None) -> dict | None:
+    now = now or _now()
+    try:
+        async with get_sessionmaker()() as session:
+            result = await body(session, now)
+            await session.commit()
+        log.info("%s ok: %s", name, result)
+        return result
+    except Exception:
+        log.exception("%s failed", name)
+        await _record_failure(name, now)
+        return None
+
+
+async def generate_rides(now: datetime | None = None):
+    async def body(session, now):
+        tomorrow = local_today(now) + timedelta(days=1)
+        await ensure_rides(session, None, tomorrow, tomorrow, now)
+        return {"service_date": tomorrow.isoformat()}
+    return await _run("generate_rides", body, now)
+
+
+async def lock_rides(now: datetime | None = None):
+    async def body(session, now):
+        return {"locked": await lock_due_rides(session, now)}
+    return await _run("lock_rides", body, now)
+
+
+async def nightly_matching(now: datetime | None = None):
+    async def body(session, now):
+        tomorrow = local_today(now) + timedelta(days=1)
+        return await run_matching(session, tomorrow, ["outbound", "return"], now, job_name="matching_nightly")
+    return await _run("matching_nightly", body, now)
+
+
+# (job, hour, minute) in Asia/Karachi
+SCHEDULE = [(generate_rides, 20, 0), (lock_rides, 22, 0), (nightly_matching, 22, 15)]
