@@ -74,7 +74,7 @@ phone can show both sides."
 
 | Run | Date | Result | Notes |
 |---|---|---|---|
-| 1 | | | |
+| 1 | 2026-12-05 evening | Clean | Owner ran it on the phone. Server log and database: skip then "I'll travel after all" on Tuesday; simulated trip with Bilal completed (46 positions, rider dropped off); driver side: owner started their own Monday trip, marked both demo riders arrived, on board, dropped off, and completed it; real GPS sent 3 fixes (phone was not moving; fixes are sent every 5 m). No app errors; three 401s were token renewals and a developer probe. |
 | 2 | | | |
 
 Done when two runs in a row are clean (roadmap F2).

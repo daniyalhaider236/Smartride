@@ -165,11 +165,20 @@ async def cancel_commute(session: AsyncSession, rider_id: uuid.UUID, commute_id:
     await session.flush()
 
 
-async def lock_due_rides(session: AsyncSession, now: datetime) -> int:
-    """Silence means confirmed: scheduled rides past their 22:00 deadline become confirmed."""
+async def lock_due_rides(session: AsyncSession, now: datetime, rider_id: uuid.UUID | None = None,
+                         service_date: date | None = None) -> int:
+    """Silence means confirmed: scheduled rides past their 22:00 deadline become confirmed.
+
+    Request paths pass a scope (the caller's rides, or the date being matched) so a request only touches what it
+    is about; the nightly worker locks everything due.
+    """
     r = DailyRideInstance
-    res = await session.execute(update(r).where(r.status == "scheduled", r.confirm_deadline <= now)
-                                .values(status="confirmed"))
+    q = update(r).where(r.status == "scheduled", r.confirm_deadline <= now)
+    if rider_id is not None:
+        q = q.where(r.rider_id == rider_id)
+    if service_date is not None:
+        q = q.where(r.service_date == service_date)
+    res = await session.execute(q.values(status="confirmed"))
     return res.rowcount or 0
 
 
@@ -205,7 +214,7 @@ async def list_rides(session: AsyncSession, rider_id: uuid.UUID, frm: date | Non
     to = to or today + timedelta(days=1)
     if to < frm or (to - frm).days > MAX_RANGE_DAYS:
         raise AppError(ErrorCode.VALIDATION_ERROR, f"Date range must be 0 to {MAX_RANGE_DAYS} days.")
-    await lock_due_rides(session, now)
+    await lock_due_rides(session, now, rider_id=rider_id)
     await ensure_rides(session, rider_id, frm, to, now)
     r = DailyRideInstance
     q = select(r).where(r.rider_id == rider_id, r.service_date >= frm, r.service_date <= to) \

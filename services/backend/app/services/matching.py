@@ -117,7 +117,7 @@ async def run_matching(session: AsyncSession, service_date: date, legs: list[str
     if service_date < rec.local_today(now):
         raise AppError(ErrorCode.VALIDATION_ERROR, "Cannot match a past date.")
     started = clock.monotonic()
-    await lock_due_rides(session, now)
+    await lock_due_rides(session, now, service_date=service_date)
     await ensure_rides(session, None, service_date, service_date, now)
     run = JobRun(id=uuid.uuid4(), job_name=job_name, service_date=service_date, status="running")
     session.add(run)
