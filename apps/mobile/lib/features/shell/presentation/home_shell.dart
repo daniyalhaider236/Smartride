@@ -2,11 +2,10 @@ import 'package:flutter/material.dart';
 import 'package:smartride_api/smartride_api.dart';
 
 import '../../../core/theme/app_theme.dart';
-import '../../../core/theme/tokens.g.dart';
-import '../../../core/widgets/app_card.dart';
 import '../../availability/presentation/driver_home_tab.dart';
 import '../../commute/presentation/rider_home_tab.dart';
 import '../../rides/presentation/rides_tab.dart';
+import '../../trips/presentation/driver_trips_tab.dart';
 import 'account_tab.dart';
 
 /// Bottom-tab shell. Riders get the light theme, drivers the night theme (FDR-0002).
@@ -28,7 +27,7 @@ class _HomeShellState extends State<HomeShell> {
     final tabs = isDriver
         ? [
             DriverHomeTab(firstName: first),
-            const _Placeholder(title: 'Trips', line: 'Your matched riders will appear here after 10:15 PM.'),
+            const DriverTripsTab(),
             AccountTab(user: widget.user),
           ]
         : [
@@ -53,25 +52,6 @@ class _HomeShellState extends State<HomeShell> {
           ),
         ),
       ),
-    );
-  }
-}
-
-class _Placeholder extends StatelessWidget {
-  const _Placeholder({required this.title, required this.line});
-  final String title;
-  final String line;
-
-  @override
-  Widget build(BuildContext context) {
-    final t = Theme.of(context).textTheme;
-    return ListView(
-      padding: const EdgeInsets.all(Tokens.spaceXl),
-      children: [
-        Text(title, style: t.headlineMedium),
-        const SizedBox(height: Tokens.spaceXxl),
-        AppCard(child: Text(line, style: t.bodyMedium!.copyWith(color: AppColors.of(context).textMuted))),
-      ],
     );
   }
 }

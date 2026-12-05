@@ -101,7 +101,9 @@ class _DayChoiceCardState extends ConsumerState<DayChoiceCard> {
           Text(legs, style: t.bodyMedium!.copyWith(color: c.textMuted)),
           const SizedBox(height: Tokens.spaceMd),
           if (locked || !allOpen)
-            Text(locked ? 'Choices closed at 10:00 PM the night before.' : 'Your ride for this day is being arranged.',
+            Text(rides.any((r) => r.status == RideStatus.assigned)
+                    ? 'Your driver is set for this day.'
+                    : locked ? 'Choices closed at 10:00 PM the night before.' : 'Your ride for this day is being arranged.',
                 style: t.bodySmall)
           else ...[
             Text('You can change this until ${TimeOfDay.fromDateTime(deadline).format(context)} '
