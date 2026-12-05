@@ -110,3 +110,27 @@ class RideOut(BaseModel):
     pickup_time: str
     confirm_deadline: datetime
     trip_id: uuid.UUID | None
+
+
+# --- Driver availability (Task-3.9) ---
+
+class TimeWindow(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    start: str = Field(pattern=LOCAL_TIME)
+    end: str = Field(pattern=LOCAL_TIME)
+
+
+class AvailabilityInput(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    origin: Place
+    destination: Place
+    weekdays: list[Weekday] = Field(min_length=1, max_length=7)
+    outbound_window: TimeWindow
+    return_window: TimeWindow | None = None
+    seats: int = Field(ge=1, le=4)
+    is_active: bool = True
+
+
+class AvailabilityOut(AvailabilityInput):
+    id: uuid.UUID
+    updated_at: datetime

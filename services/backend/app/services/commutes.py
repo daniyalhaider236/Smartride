@@ -43,15 +43,15 @@ def parse_hhmm(s: str | None) -> time | None:
     return time(int(h), int(m))
 
 
-def validate_route(pickup, dropoff) -> None:
+def validate_route(pickup, dropoff, names: tuple[str, str] = ("pickup", "dropoff")) -> None:
     """Shared by commutes and driver availability: both ends in Lahore and far enough apart."""
-    for name, p in (("pickup", pickup), ("dropoff", dropoff)):
+    for name, p in zip(names, (pickup, dropoff), strict=True):
         if not rec.in_service_area(p.lat, p.lng):
             raise AppError(ErrorCode.OUTSIDE_SERVICE_AREA, "SmartRide currently serves Lahore only.",
                            {"field": name})
     if rec.distance_metres(pickup.lat, pickup.lng, dropoff.lat, dropoff.lng) < rec.MIN_TRIP_METRES:
         raise AppError(ErrorCode.VALIDATION_ERROR, "Pickup and drop-off are too close together.",
-                       {"fields": [{"field": "dropoff", "message": "at least 300 m from pickup"}]})
+                       {"fields": [{"field": names[1], "message": f"at least 300 m from {names[0]}"}]})
 
 
 def _validate(body, today: date, keep_start: date | None = None) -> None:
