@@ -1,0 +1,10 @@
+{
+  "task_id": "Task-3.2",
+  "task_type": "api-backend",
+  "status": "complete",
+  "selected_skills": ["codebase-design", "testing-verification"],
+  "required_artifacts": ["design.md", "verification.md"],
+  "required_before_edit": ["design.md"],
+  "files_in_scope": ["services/backend/app/", "services/backend/tests/", "services/backend/pyproject.toml", "docs/DEPENDENCIES.md"],
+  "requires_graperoot": false
+}

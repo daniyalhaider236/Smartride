@@ -1,4 +1,6 @@
-"""Shared request dependencies: identity provider, current user."""
+"""Shared request dependencies: identity provider, clock, current user."""
+
+from datetime import UTC, datetime
 
 from fastapi import Depends, Request
 from sqlalchemy.ext.asyncio import AsyncSession
@@ -15,6 +17,11 @@ def get_identity_provider() -> IIdentityProvider:
     from app.adapters.firebase_identity import FirebaseIdentityProvider
 
     return FirebaseIdentityProvider()
+
+
+def get_now() -> datetime:
+    """Current UTC instant. Overridden in tests to exercise the 22:00 lock."""
+    return datetime.now(UTC)
 
 
 def request_id(request: Request) -> str:
