@@ -1,0 +1,8 @@
+{
+  "task_id": "Task-4.11",
+  "selected_skills": ["codebase-design", "testing-verification"],
+  "artifacts": [".heisenberg/artifacts/Task-4.11/design.md", ".heisenberg/artifacts/Task-4.11/verification.md"],
+  "files_checked": ["apps/mobile/lib/features/availability/", "apps/mobile/lib/features/shell/", "apps/mobile/test/features/availability/"],
+  "verification": ["see .heisenberg/artifacts/Task-4.11/verification.md"],
+  "created_at": "2026-12-05"
+}
