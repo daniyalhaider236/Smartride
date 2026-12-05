@@ -17,6 +17,7 @@ Libraries added under `AGENTS.md`. Versions are pinned where installed; licences
 | pyjwt | 2.15.1 | MIT | Supporting (ADR-0001 JWT) |
 | firebase-admin | 7.8.0 | Apache-2.0 | ADR-0001 |
 | tzdata | 2026.6 | Apache-2.0 | Supporting (IANA zone data so Asia/Karachi resolves on Windows) |
+| apscheduler | 3.11.3 | MIT | ADR-0001 / ADR-0005 worker scheduler |
 | httpx (dev) | 0.28.1 | BSD-3-Clause | Testing |
 | pytest (dev) | 9.2.0 | MIT | PROFILE test runner |
 | pytest-asyncio (dev) | 1.5.0 | Apache-2.0 | Testing |
