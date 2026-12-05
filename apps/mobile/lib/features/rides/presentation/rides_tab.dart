@@ -8,7 +8,7 @@ import '../../commute/data/commute_repository.dart';
 import '../../commute/presentation/rider_home_tab.dart' show ErrorCard;
 import 'day_choice_card.dart';
 
-/// Today's and tomorrow's rides with the travel-or-skip choice (Task-4.12).
+/// The coming week's rides with the travel-or-skip choice (Task-4.12).
 class RidesTab extends ConsumerWidget {
   const RidesTab({super.key});
 
@@ -31,7 +31,7 @@ class RidesTab extends ConsumerWidget {
             error: (e, _) =>
                 [ErrorCard(message: ApiFailure.from(e).message, onRetry: () => ref.invalidate(ridesProvider))],
             data: (list) => list.isEmpty
-                ? [AppCard(child: Text('No rides today or tomorrow. Set up your commute on the Home tab.',
+                ? [AppCard(child: Text('No rides this week. Set up your commute on the Home tab.',
                     style: t.bodyMedium))]
                 : [
                     for (final e in ridesByDay(list).entries) ...[
@@ -56,8 +56,9 @@ class NextChoiceCard extends ConsumerWidget {
     if (rides == null || rides.isEmpty) return const SizedBox.shrink();
     final days = ridesByDay(rides);
     final now = DateTime.now();
+    // The earliest day still open for a choice; otherwise the earliest day (today, locked).
     final open = days.entries.where((e) => now.isBefore(e.value.first.confirmDeadline.toLocal()));
-    final pick = open.isNotEmpty ? open.first : days.entries.last;
+    final pick = open.isNotEmpty ? open.first : days.entries.first;
     return Padding(
       padding: const EdgeInsets.only(top: Tokens.spaceLg),
       child: DayChoiceCard(day: pick.key, rides: pick.value),

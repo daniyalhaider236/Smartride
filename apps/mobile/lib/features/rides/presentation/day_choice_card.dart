@@ -105,7 +105,7 @@ class _DayChoiceCardState extends ConsumerState<DayChoiceCard> {
                 style: t.bodySmall)
           else ...[
             Text('You can change this until ${TimeOfDay.fromDateTime(deadline).format(context)} '
-                '${dayName(DateTime(deadline.year, deadline.month, deadline.day), _now).toLowerCase()}. '
+                '${_whenWord(dayName(DateTime(deadline.year, deadline.month, deadline.day), _now))}. '
                 'If you do nothing, you are going.', style: t.bodySmall),
             const SizedBox(height: Tokens.spaceLg),
             skipped
@@ -131,6 +131,12 @@ class _DayChoiceCardState extends ConsumerState<DayChoiceCard> {
     );
   }
 }
+
+String _whenWord(String day) => switch (day) {
+      'Today' => 'tonight',
+      'Tomorrow' => 'tomorrow',
+      _ => 'on $day',
+    };
 
 /// Groups rides by service date, earliest first.
 Map<DateTime, List<RideInstance>> ridesByDay(Iterable<RideInstance> rides) {

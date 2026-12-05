@@ -58,8 +58,14 @@ class CommuteRepository {
   Future<Commute> cancel(String id) =>
       _guard(() async => (await _api.getCommutesApi().cancelCommute(commuteId: id)).data!.data!);
 
-  Future<List<RideInstance>> rides() =>
-      _guard(() async => (await _api.getRidesApi().listRides()).data!.data!.toList());
+  /// Rides from today through the next [days] days, so a weekday commute shows Monday's ride at the weekend.
+  Future<List<RideInstance>> rides({int days = 7}) => _guard(() async {
+        final now = DateTime.now();
+        final to = now.add(Duration(days: days));
+        final r = await _api.getRidesApi().listRides(
+            from: Date(now.year, now.month, now.day), to: Date(to.year, to.month, to.day));
+        return r.data!.data!.toList();
+      });
 
   Future<RideInstance> choose(String rideId, {required bool travel}) => _guard(() async {
         final api = _api.getRidesApi();
@@ -77,6 +83,6 @@ final activeCommuteProvider = FutureProvider.autoDispose<Commute?>((ref) async {
   return active.isEmpty ? null : active.last;
 });
 
-/// Today's and tomorrow's rides.
+/// Rides for today and the next 7 days.
 final ridesProvider = FutureProvider.autoDispose<List<RideInstance>>(
     (ref) => ref.watch(commuteRepositoryProvider).rides());
