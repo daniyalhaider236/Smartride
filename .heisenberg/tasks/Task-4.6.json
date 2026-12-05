@@ -1,0 +1,10 @@
+{
+  "task_id": "Task-4.6",
+  "task_type": "feature",
+  "status": "complete",
+  "selected_skills": ["codebase-design", "testing-verification"],
+  "required_artifacts": ["design.md", "verification.md"],
+  "required_before_edit": ["design.md"],
+  "files_in_scope": ["apps/mobile/lib/features/trips/application/trip_progress.dart","apps/mobile/lib/features/trips/presentation/live_trip_screen.dart","apps/mobile/lib/features/trips/presentation/trip_cards.dart","apps/mobile/lib/features/trips/data/trip_repository.dart","apps/mobile/test/features/trips/trip_progress_test.dart","apps/mobile/pubspec.yaml","docs/DEPENDENCIES.md"],
+  "requires_graperoot": false
+}
