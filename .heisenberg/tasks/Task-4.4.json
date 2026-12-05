@@ -1,0 +1,10 @@
+{
+  "task_id": "Task-4.4",
+  "task_type": "native-mobile-ui",
+  "status": "complete",
+  "selected_skills": ["codebase-design", "testing-verification"],
+  "required_artifacts": ["design.md", "verification.md"],
+  "required_before_edit": ["design.md"],
+  "files_in_scope": ["apps/mobile/lib/", "apps/mobile/test/", "apps/mobile/pubspec.yaml", "apps/mobile/android/", "docs/DEPENDENCIES.md"],
+  "requires_graperoot": false
+}
