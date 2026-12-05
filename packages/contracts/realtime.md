@@ -1,5 +1,7 @@
 # SmartRide Real-Time Contract (prototype)
 
+> **Prototype status (ADR-0010, proposed):** the WebSocket below is not built for the prototype. Clients poll `GET /api/v1/trips/{id}` and `GET /api/v1/trips/{id}/position` every 3 s; drivers upload samples with `POST /api/v1/trips/{id}/locations`.
+
 WebSocket endpoint: `GET /ws/v1/trips/{tripId}?token=<access token>`
 
 The token is passed as a query parameter because mobile WebSocket clients cannot always set headers. The server closes with code `4401` if the token is invalid or expired, and `4403` if the caller is not the trip's driver or one of its riders.

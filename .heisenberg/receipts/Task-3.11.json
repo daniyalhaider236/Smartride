@@ -1,0 +1,8 @@
+{
+  "task_id": "Task-3.11",
+  "selected_skills": ["codebase-design", "testing-verification"],
+  "artifacts": [".heisenberg/artifacts/Task-3.11/design.md", ".heisenberg/artifacts/Task-3.11/verification.md"],
+  "files_checked": ["services/backend/app/services/tracking.py","services/backend/app/services/simulator.py","services/backend/app/api/v1/trips.py","services/backend/app/api/v1/dev.py","services/backend/app/api/v1/schemas.py","services/backend/tests/test_tracking.py","packages/contracts/openapi.yaml","packages/contracts/realtime.md","docs/adr/ADR-0010-prototype-live-positions-postgres.md"],
+  "verification": ["see .heisenberg/artifacts/Task-3.11/verification.md"],
+  "created_at": "2026-12-05"
+}

@@ -1,7 +1,7 @@
 openapi: 3.0.3
 info:
   title: SmartRide Prototype API
-  version: 0.1.1
+  version: 0.1.2
   description: >
     Contract for the 30% prototype journey (ADR-0006). Every JSON response is
     wrapped in SuccessEnvelope or ErrorEnvelope (ADR-0001). Real-time messages
@@ -381,6 +381,26 @@ paths:
                       data: { $ref: "#/components/schemas/VehiclePosition" }
         "403": { $ref: "#/components/responses/Error" }
         "404": { $ref: "#/components/responses/Error" }
+
+  /api/v1/dev/trips/{tripId}/simulate:
+    parameters:
+      - $ref: "#/components/parameters/TripId"
+    post:
+      tags: [dev]
+      operationId: simulateTrip
+      description: >
+        Development only (ADR-0010 proposal). A simulated driver drives the trip along its route in about
+        duration_s seconds: start, positions, pickups, drop-offs, complete. A trip that already ran is reset first.
+        The caller must be the trip's driver or one of its riders.
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/SimulateRequest" }
+      responses:
+        "200": { $ref: "#/components/responses/TripResponse" }
+        "403": { $ref: "#/components/responses/Error" }
+        "409": { $ref: "#/components/responses/Error" }
 
   /api/v1/dev/matching/run:
     post:
@@ -843,6 +863,11 @@ components:
         speed_mps: { type: number }
         event_time: { type: string, format: date-time }
         received_at: { type: string, format: date-time }
+
+    SimulateRequest:
+      type: object
+      properties:
+        duration_s: { type: integer, minimum: 10, maximum: 600, default: 90 }
 
     MatchingRunRequest:
       type: object
