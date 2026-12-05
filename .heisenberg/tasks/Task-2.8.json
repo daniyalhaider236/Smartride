@@ -1,0 +1,10 @@
+{
+  "task_id": "Task-2.8",
+  "task_type": "api-backend",
+  "status": "complete",
+  "selected_skills": ["codebase-design", "testing-verification"],
+  "required_artifacts": ["design.md", "verification.md"],
+  "required_before_edit": ["design.md"],
+  "files_in_scope": ["services/backend/app/dev_seed.py", "scripts/dev/seed-demo.ps1"],
+  "requires_graperoot": false
+}
