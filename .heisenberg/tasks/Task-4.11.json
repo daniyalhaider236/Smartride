@@ -1,0 +1,10 @@
+{
+  "task_id": "Task-4.11",
+  "task_type": "native-mobile-ui",
+  "status": "complete",
+  "selected_skills": ["codebase-design", "testing-verification"],
+  "required_artifacts": ["design.md", "verification.md"],
+  "required_before_edit": ["design.md"],
+  "files_in_scope": ["apps/mobile/lib/features/availability/", "apps/mobile/lib/features/shell/", "apps/mobile/test/features/availability/"],
+  "requires_graperoot": false
+}
