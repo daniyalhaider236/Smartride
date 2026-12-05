@@ -4,6 +4,7 @@ import 'package:smartride_api/smartride_api.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../../core/theme/tokens.g.dart';
 import '../../../core/widgets/app_card.dart';
+import '../../availability/presentation/driver_home_tab.dart';
 import '../../commute/presentation/rider_home_tab.dart';
 import 'account_tab.dart';
 
@@ -25,7 +26,7 @@ class _HomeShellState extends State<HomeShell> {
     final first = widget.user.displayName ?? '';
     final tabs = isDriver
         ? [
-            _Placeholder(title: 'Hello, $first', line: 'Set your route, seats and times. Coming next.'),
+            DriverHomeTab(firstName: first),
             const _Placeholder(title: 'Trips', line: 'Your matched riders will appear here after 10:15 PM.'),
             AccountTab(user: widget.user),
           ]
