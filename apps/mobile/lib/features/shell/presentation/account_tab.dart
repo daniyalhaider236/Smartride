@@ -10,6 +10,7 @@ import '../../../core/widgets/app_button.dart';
 import '../../../core/widgets/app_card.dart';
 import '../../auth/application/session_controller.dart';
 import '../../auth/data/auth_repository.dart';
+import '../../trips/presentation/dev_matching_card.dart';
 
 class AccountTab extends ConsumerStatefulWidget {
   const AccountTab({super.key, required this.user});
@@ -73,6 +74,8 @@ class _AccountTabState extends ConsumerState<AccountTab> {
             ],
           ),
         ),
+        const SizedBox(height: Tokens.spaceLg),
+        const DevMatchingCard(),
         const SizedBox(height: Tokens.spaceLg),
         AppButton(
           label: 'Sign out',

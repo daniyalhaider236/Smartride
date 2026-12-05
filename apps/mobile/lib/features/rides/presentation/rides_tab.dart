@@ -1,11 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:smartride_api/smartride_api.dart';
 
 import '../../../core/network/api_failure.dart';
 import '../../../core/theme/tokens.g.dart';
 import '../../../core/widgets/app_card.dart';
 import '../../commute/data/commute_repository.dart';
 import '../../commute/presentation/rider_home_tab.dart' show ErrorCard;
+import '../../trips/data/trip_repository.dart';
+import '../../trips/presentation/trip_cards.dart';
 import 'day_choice_card.dart';
 
 /// The coming week's rides with the travel-or-skip choice (Task-4.12).
@@ -37,6 +40,10 @@ class RidesTab extends ConsumerWidget {
                     for (final e in ridesByDay(list).entries) ...[
                       DayChoiceCard(day: e.key, rides: e.value),
                       const SizedBox(height: Tokens.spaceLg),
+                      for (final trip in tripsOn(ref, e.key)) ...[
+                        RiderTripCard(trip: trip),
+                        const SizedBox(height: Tokens.spaceLg),
+                      ],
                     ],
                   ],
           ),
@@ -61,7 +68,20 @@ class NextChoiceCard extends ConsumerWidget {
     final pick = open.isNotEmpty ? open.first : days.entries.first;
     return Padding(
       padding: const EdgeInsets.only(top: Tokens.spaceLg),
-      child: DayChoiceCard(day: pick.key, rides: pick.value),
+      child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+        DayChoiceCard(day: pick.key, rides: pick.value),
+        for (final trip in tripsOn(ref, pick.key)) ...[
+          const SizedBox(height: Tokens.spaceLg),
+          RiderTripCard(trip: trip),
+        ],
+      ]),
     );
   }
+}
+
+/// The rider's matched trips on [day], morning first (empty while loading or on error).
+List<Trip> tripsOn(WidgetRef ref, DateTime day) {
+  final all = ref.watch(upcomingTripsProvider).valueOrNull ?? const <Trip>[];
+  return all.where((t) => dateOf(t.serviceDate) == day).toList()
+    ..sort((a, b) => a.leg.name.compareTo(b.leg.name)); // 'outbound' before 'return'
 }
