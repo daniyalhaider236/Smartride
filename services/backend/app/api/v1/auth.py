@@ -1,5 +1,7 @@
 """Phone login via Firebase, token refresh and logout (ADR-0001 §2.3)."""
 
+import logging
+
 from fastapi import APIRouter, Depends, Request
 from sqlalchemy.ext.asyncio import AsyncSession
 
@@ -13,6 +15,7 @@ from app.core.envelope import AppError, ErrorCode, success_body
 from app.db.models import User
 from app.services import accounts
 
+logger = logging.getLogger("smartride.auth")
 router = APIRouter(prefix="/auth", tags=["auth"])
 
 
@@ -30,6 +33,7 @@ async def exchange_firebase_token(body: FirebaseExchangeRequest, request: Reques
     try:
         verified = await identity.verify_id_token(body.firebase_id_token)
     except Exception as exc:  # adapter-specific errors all mean the token is not acceptable
+        logger.warning("Firebase token rejected: %s: %s", type(exc).__name__, str(exc)[:200])
         raise AppError(ErrorCode.INVALID_FIREBASE_TOKEN, "Phone verification could not be confirmed.") from exc
     user = await accounts.upsert_user(session, verified)
     access, refresh = await accounts.issue_tokens(session, user, get_settings(), body.device_id)

@@ -132,6 +132,7 @@ class AuthRepository {
         'session-expired' => 'The code has expired. Request a new one.',
         'too-many-requests' => 'Too many attempts. Please wait a while and try again.',
         'network-request-failed' => 'No internet connection.',
+        'operation-not-allowed' => 'Phone sign-in is not enabled for this region yet. Please try again later.',
         _ => 'Phone verification failed. Please try again.',
       };
 }
