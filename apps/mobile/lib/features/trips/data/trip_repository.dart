@@ -4,7 +4,8 @@ import 'package:smartride_api/smartride_api.dart';
 import '../../../core/network/api_client.dart';
 import '../../../core/network/api_failure.dart';
 
-/// Matched trips (contract 0.1.1: /trips) and the development matching trigger (/dev/matching/run, H-5).
+/// Matched trips, trip progress and live position (contract 0.1.2: /trips, ADR-0010 proposal: polling),
+/// plus the development triggers: matching (/dev/matching/run, H-5) and the simulated driver (H-8).
 class TripRepository {
   TripRepository(this._api);
   final SmartrideApi _api;
@@ -33,6 +34,36 @@ class TripRepository {
         }
         return placed;
       });
+
+  Future<Trip> get(String id) => _guard(() async => (await _api.getTripsApi().getTrip(tripId: id)).data!.data!);
+
+  /// Latest vehicle position, or null before the driver has shared one.
+  Future<VehiclePosition?> position(String id) =>
+      _guard(() async => (await _api.getTripsApi().getTripPosition(tripId: id)).data!.data);
+
+  Future<Trip> start(String id) => _guard(() async => (await _api.getTripsApi().startTrip(tripId: id)).data!.data!);
+
+  Future<Trip> complete(String id) =>
+      _guard(() async => (await _api.getTripsApi().completeTrip(tripId: id)).data!.data!);
+
+  /// [action] is one of arrived, onboard, dropped_off.
+  Future<Trip> markMember(String tripId, String memberId, String action) => _guard(() async =>
+      (await _api.getTripsApi().updateTripMember(tripId: tripId, memberId: memberId, action: action)).data!.data!);
+
+  Future<void> uploadLocations(String tripId, String deviceId, List<LocationSample> samples) => _guard(() async {
+        await _api.getTripsApi().uploadLocations(
+            tripId: tripId,
+            locationBatch: LocationBatch((b) => b
+              ..deviceId = deviceId
+              ..samples.replace(samples)));
+      });
+
+  /// Development only: a simulated driver drives this trip (resets it first if it already ran).
+  Future<Trip> simulate(String id, {int seconds = 90}) => _guard(() async => (await _api
+          .getDevApi()
+          .simulateTrip(tripId: id, simulateRequest: SimulateRequest((b) => b..durationS = seconds)))
+      .data!
+      .data!);
 }
 
 final tripRepositoryProvider = Provider<TripRepository>((ref) => TripRepository(ref.watch(apiProvider)));

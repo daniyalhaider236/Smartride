@@ -3,7 +3,9 @@ import 'package:smartride_api/smartride_api.dart';
 
 import '../../../core/theme/app_theme.dart';
 import '../../../core/theme/tokens.g.dart';
+import '../../../core/widgets/app_button.dart';
 import '../../../core/widgets/app_card.dart';
+import 'live_trip_screen.dart';
 
 String legLabel(Leg leg) => leg == Leg.outbound ? 'Morning ride' : 'Return ride';
 
@@ -60,6 +62,7 @@ class RiderTripCard extends StatelessWidget {
           const SizedBox(height: Tokens.spaceXs),
           Text(others == 0 ? 'No other riders on this trip' : 'Sharing with $others other rider${others == 1 ? '' : 's'}',
               style: t.bodySmall),
+          if (trip.status != TripStatus.cancelled) OpenTripButton(trip: trip, asDriver: false),
         ],
       ),
     );
@@ -102,7 +105,34 @@ class DriverTripCard extends StatelessWidget {
                 ),
               ]),
             ),
+          if (trip.status != TripStatus.cancelled) OpenTripButton(trip: trip, asDriver: true),
         ],
+      ),
+    );
+  }
+}
+
+/// Button under a trip card that opens the live trip; wording follows the trip's state.
+class OpenTripButton extends StatelessWidget {
+  const OpenTripButton({super.key, required this.trip, required this.asDriver});
+  final Trip trip;
+  final bool asDriver;
+
+  @override
+  Widget build(BuildContext context) {
+    final label = switch (trip.status) {
+      TripStatus.inProgress => asDriver ? 'Continue trip' : 'Track your ride',
+      TripStatus.completed => 'View trip summary',
+      _ => asDriver ? 'Open trip' : 'View trip',
+    };
+    return Padding(
+      padding: const EdgeInsets.only(top: Tokens.spaceMd),
+      child: AppButton(
+        label: label,
+        icon: trip.status == TripStatus.inProgress ? Icons.navigation : Icons.map_outlined,
+        variant: trip.status == TripStatus.inProgress ? AppButtonVariant.primary : AppButtonVariant.secondary,
+        height: Tokens.sizeButtonSecondary,
+        onPressed: () => LiveTripScreen.open(context, trip, asDriver: asDriver),
       ),
     );
   }
