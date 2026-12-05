@@ -1,0 +1,10 @@
+{
+  "task_id": "Task-3.9",
+  "task_type": "api-backend",
+  "status": "complete",
+  "selected_skills": ["codebase-design", "testing-verification"],
+  "required_artifacts": ["design.md", "verification.md"],
+  "required_before_edit": ["design.md"],
+  "files_in_scope": ["services/backend/app/", "services/backend/tests/"],
+  "requires_graperoot": false
+}
