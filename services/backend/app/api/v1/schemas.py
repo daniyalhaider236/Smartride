@@ -1,6 +1,7 @@
 """Request and response models matching packages/contracts/openapi.yaml."""
 
 import uuid
+from datetime import date, datetime
 from typing import Literal
 
 from pydantic import BaseModel, ConfigDict, Field
@@ -60,3 +61,52 @@ class DriverProfileOut(BaseModel):
     user_id: uuid.UUID
     vehicle: VehicleIO
     verification_status: Literal["unverified", "pending", "approved", "rejected"]
+
+
+# --- Commutes and rides (Task-3.2) ---
+
+Weekday = Literal["mon", "tue", "wed", "thu", "fri", "sat", "sun"]
+Leg = Literal["outbound", "return"]
+RideStatus = Literal["scheduled", "confirmed", "skipped", "assigned", "unassigned", "in_progress", "completed",
+                     "cancelled"]
+LOCAL_TIME = r"^([01][0-9]|2[0-3]):[0-5][0-9]$"
+
+
+class GeoPoint(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    lat: float = Field(ge=-90, le=90)
+    lng: float = Field(ge=-180, le=180)
+
+
+class Place(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    point: GeoPoint
+    label: str | None = Field(default=None, max_length=120)
+
+
+class CommuteInput(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    pickup: Place
+    dropoff: Place
+    weekdays: list[Weekday] = Field(min_length=1, max_length=7)
+    outbound_time: str = Field(pattern=LOCAL_TIME)
+    return_time: str | None = Field(default=None, pattern=LOCAL_TIME)
+    start_date: date
+    end_date: date | None = None
+
+
+class CommuteOut(CommuteInput):
+    id: uuid.UUID
+    status: Literal["active", "paused", "cancelled", "expired"]
+    created_at: datetime
+
+
+class RideOut(BaseModel):
+    id: uuid.UUID
+    commute_id: uuid.UUID
+    service_date: date
+    leg: Leg
+    status: RideStatus
+    pickup_time: str
+    confirm_deadline: datetime
+    trip_id: uuid.UUID | None

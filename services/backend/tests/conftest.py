@@ -35,6 +35,7 @@ async def client():
     db.get_sessionmaker.cache_clear()
     engine = create_async_engine(get_settings().database_url.get_secret_value())
     async with engine.begin() as conn:
+        await conn.execute(text("DELETE FROM daily_ride_instances WHERE rider_id IN (SELECT id FROM users WHERE firebase_uid LIKE :p)"), {"p": TEST_PREFIX + "%"})
         await conn.execute(text("DELETE FROM vehicles WHERE driver_id IN (SELECT id FROM users WHERE firebase_uid LIKE :p)"), {"p": TEST_PREFIX + "%"})
         await conn.execute(text("DELETE FROM users WHERE firebase_uid LIKE :p"), {"p": TEST_PREFIX + "%"})
     await engine.dispose()
@@ -42,6 +43,7 @@ async def client():
 
 @pytest.fixture
 def firebase_token():
-    def make(phone: str = "+923001234567") -> str:
+    def make(phone: str | None = None) -> str:
+        phone = phone or f"+9230{uuid.uuid4().int % 10**8:08d}"
         return f"ok:{TEST_PREFIX}{uuid.uuid4().hex}:{phone}"
     return make
