@@ -2,7 +2,7 @@
   "task_id": "Task-2.8",
   "selected_skills": ["codebase-design", "testing-verification"],
   "artifacts": [".heisenberg/artifacts/Task-2.8/design.md", ".heisenberg/artifacts/Task-2.8/verification.md"],
-  "files_checked": ["services/backend/app/dev_seed.py", "scripts/dev/seed-demo.ps1"],
+  "files_checked": ["services/backend/app/dev_seed.py","scripts/dev/reset-demo.ps1","scripts/dev/seed-demo.ps1"],
   "verification": ["see .heisenberg/artifacts/Task-2.8/verification.md"],
   "created_at": "2026-12-05"
 }

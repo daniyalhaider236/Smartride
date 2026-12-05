@@ -49,7 +49,7 @@ flowchart LR
 | **Task-2.5** | Seat Allocation Aggregate & Pessimistic Lock | Daniyal | `services/backend/app/domain/carpool/capacity.py` (`SELECT ... FOR UPDATE`), unit test | 3 files | DONE |
 | **Task-2.6** | Fare Calculation & Wallet Ledger | Daniyal | `services/backend/app/domain/billing/ledger.py`, transaction models | 3 files | PENDING |
 | **Task-2.7** | Durable Safety & Incident Persistence | Daniyal | `services/backend/app/domain/safety/models.py`, outbox table, persist-before-fanout | 3 files | PENDING |
-| **Task-2.8** | Mock Commute Fixtures & Seed Scripts | Umer | `scripts/seed_db.py`, synthetic Lahore commuter and driver fixture data | 2 files | PARTIAL (demo seed) |
+| **Task-2.8** | Mock Commute Fixtures & Seed Scripts | Umer | `scripts/seed_db.py`, synthetic Lahore commuter and driver fixture data | 2 files | DONE (`scripts/dev/reset-demo.ps1`) |
 
 ---
 
