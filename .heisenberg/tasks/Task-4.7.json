@@ -1,0 +1,10 @@
+{
+  "task_id": "Task-4.7",
+  "task_type": "feature",
+  "status": "complete",
+  "selected_skills": ["codebase-design", "testing-verification"],
+  "required_artifacts": ["design.md", "verification.md"],
+  "required_before_edit": ["design.md"],
+  "files_in_scope": ["services/backend/app/services/safety.py","services/backend/app/api/v1/safety.py","services/backend/app/api/v1/router.py","services/backend/migrations/versions/a1f3c9e2b7d4_sos_location_optional.py","services/backend/tests/test_safety.py","services/backend/tests/conftest.py","packages/contracts/openapi.yaml","apps/mobile/lib/features/safety/data/sos_repository.dart","apps/mobile/lib/features/safety/presentation/sos_button.dart","apps/mobile/lib/features/trips/presentation/live_trip_screen.dart","apps/mobile/test/features/safety/sos_button_test.dart"],
+  "requires_graperoot": false
+}
