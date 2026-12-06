@@ -68,7 +68,11 @@ class _SplashScreenState extends ConsumerState<SplashScreen> with SingleTickerPr
     return AnnotatedRegion<SystemUiOverlayStyle>(
       value: SystemUiOverlayStyle.light.copyWith(statusBarColor: Colors.transparent),
       child: Scaffold(
-        body: DecoratedBox(
+        backgroundColor: _deep,
+        // SizedBox.expand: Scaffold gives its body loose constraints, so without it the gradient shrinks to the
+        // widest line of text and leaves a light strip at the screen's edge.
+        body: SizedBox.expand(
+          child: DecoratedBox(
           decoration: const BoxDecoration(
             gradient: LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter, colors: [_teal, _deep]),
           ),
@@ -132,6 +136,7 @@ class _SplashScreenState extends ConsumerState<SplashScreen> with SingleTickerPr
                 Text('Lahore · recurring carpools', style: t.bodySmall!.copyWith(color: Colors.white.withValues(alpha: 0.6))),
               ]),
             ),
+          ),
           ),
         ),
       ),
