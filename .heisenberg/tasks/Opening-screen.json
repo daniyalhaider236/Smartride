@@ -1,0 +1,10 @@
+{
+  "task_id": "Opening-screen",
+  "task_type": "feature",
+  "status": "complete",
+  "selected_skills": ["codebase-design", "testing-verification"],
+  "required_artifacts": ["design.md", "verification.md"],
+  "required_before_edit": ["design.md"],
+  "files_in_scope": ["apps/mobile/lib/features/splash/presentation/splash_screen.dart","apps/mobile/lib/app/router.dart","apps/mobile/test/routing_test.dart","apps/mobile/test/widget_test.dart","apps/mobile/android/app/src/main/res/drawable/launch_background.xml","apps/mobile/android/app/src/main/res/drawable-v21/launch_background.xml","apps/mobile/android/app/src/main/res/values-v31/styles.xml","apps/mobile/android/app/src/main/res/values-night-v31/styles.xml"],
+  "requires_graperoot": false
+}

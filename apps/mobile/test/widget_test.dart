@@ -2,6 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:smartride/app/app.dart';
 import 'package:smartride/features/auth/application/session_controller.dart';
+import 'package:smartride/features/splash/presentation/splash_screen.dart';
 
 class _FakeSession extends SessionController {
   @override
@@ -14,6 +15,10 @@ void main() {
       overrides: [sessionProvider.overrideWith(_FakeSession.new)],
       child: const SmartRideApp(),
     ));
+    await tester.pump(const Duration(seconds: 1));
+    expect(find.text('Same route. Shared seats. Every day.'), findsOneWidget); // still on the opening screen
+    expect(find.text('Continue with phone number'), findsNothing);
+    await tester.pump(introDuration);
     await tester.pumpAndSettle();
     expect(find.text('Continue with phone number'), findsOneWidget);
   });
