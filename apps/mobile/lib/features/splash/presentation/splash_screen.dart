@@ -9,8 +9,11 @@ import '../../../core/theme/tokens.g.dart';
 import '../../../core/widgets/app_button.dart';
 import '../../auth/application/session_controller.dart';
 
-/// How long the opening screen stays before the app moves on (owner request, 2026-12-06).
-const introDuration = Duration(seconds: 2);
+/// How long the opening screen stays before the app moves on (owner request, 2026-12-06: 4 s).
+const introDuration = Duration(seconds: 4);
+
+/// The animation plays over most of the intro, then the finished picture holds briefly before the fade.
+const _animation = Duration(milliseconds: 3300);
 
 /// Becomes true once the opening animation has had its two seconds; the router waits for it.
 final introDoneProvider = StateProvider<bool>((ref) => false);
@@ -34,7 +37,7 @@ class SplashScreen extends ConsumerStatefulWidget {
 }
 
 class _SplashScreenState extends ConsumerState<SplashScreen> with SingleTickerProviderStateMixin {
-  late final _a = AnimationController(vsync: this, duration: const Duration(milliseconds: 1800))..forward();
+  late final _a = AnimationController(vsync: this, duration: _animation)..forward();
   Timer? _timer;
 
   @override

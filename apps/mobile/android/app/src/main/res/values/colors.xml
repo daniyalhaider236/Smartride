@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- FDR-0002 rider primary, also the launch and opening-screen colour. -->
+    <color name="smartride_teal">#07546A</color>
+    <color name="smartride_mint">#34D399</color>
+</resources>
