@@ -15,6 +15,11 @@ User _user({bool isNew = false, Role role = Role.rider}) => User((b) => b
   ..hasDriverProfile = role == Role.driver);
 
 void main() {
+  test('everyone stays on the opening screen until it has finished', () {
+    expect(sessionRedirect(SignedIn(_user()), '/', introDone: false), isNull);
+    expect(sessionRedirect(const SignedOut(), '/welcome', introDone: false), '/');
+    expect(sessionRedirect(SignedIn(_user()), '/', introDone: true), '/rider');
+  });
   test('loading stays on splash', () => expect(sessionRedirect(const SessionLoading(), '/rider'), '/'));
   test('signed out goes to welcome but may use phone and otp', () {
     expect(sessionRedirect(const SignedOut(), '/rider'), '/welcome');

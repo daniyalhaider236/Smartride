@@ -1,0 +1,8 @@
+{
+  "task_id": "Opening-screen",
+  "selected_skills": ["codebase-design", "testing-verification"],
+  "artifacts": [".heisenberg/artifacts/Opening-screen/design.md", ".heisenberg/artifacts/Opening-screen/verification.md"],
+  "files_checked": ["apps/mobile/lib/features/splash/presentation/splash_screen.dart","apps/mobile/lib/app/router.dart","apps/mobile/test/routing_test.dart","apps/mobile/test/widget_test.dart","apps/mobile/android/app/src/main/res/drawable/launch_background.xml","apps/mobile/android/app/src/main/res/drawable-v21/launch_background.xml","apps/mobile/android/app/src/main/res/values-v31/styles.xml","apps/mobile/android/app/src/main/res/values-night-v31/styles.xml"],
+  "verification": ["see .heisenberg/artifacts/Opening-screen/verification.md"],
+  "created_at": "2026-12-06"
+}
