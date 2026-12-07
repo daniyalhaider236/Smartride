@@ -54,7 +54,7 @@ TESTS = [
      ["1. Run the 22:15 binding job. Expected: completion under the 120-second watchdog and SEV-0 in job_runs.",
       "2. Validate every assignment. Expected: capacity, time-window, 1.5 km detour and gender predicates satisfied.",
       "3. Force a GA exception and re-run. Expected: greedy_baseline_matcher roster committed, SEV-2 logged, dispatcher alerted.",
-      "4. Compare GA versus greedy on the seeded roster. Expected: at least 65 percent route-overlap improvement and lower mean detour.",
+      "4. Compare GA versus greedy on the seeded roster. Expected: GA route overlap at least 95 percent of the proven optimum and above greedy, every pickup within 1.5 km.",
       "5. Check notification time. Expected: all commuters notified before 22:30 in both paths."],
      "Assignments committed in both success and fallback paths; benchmark evidence exported to CSV/PNG."),
     ("TC-07", "UC07", "No-show mitigation", "Worker / ML", "U. Khalid",
@@ -241,8 +241,8 @@ def build(doc):
               "complete - as a single smoke suite (Task-5.6), plus the academic evaluation package mandated "
               "by the decision records: Brier score below 0.15 with reliability diagrams for both "
               "classifiers, a confusion matrix demonstrating at least 95 percent anomaly-detection accuracy "
-              "on simulated deviation scenarios, GA-versus-greedy benchmarks showing at least 65 percent "
-              "route-overlap improvement with lower mean detour, generation-wise convergence plots, and a "
+              "on simulated deviation scenarios, GA-versus-greedy benchmarks showing the GA at least 95 percent "
+              "of the proven optimal route overlap and above greedy, generation-wise convergence plots, and a "
               "probabilistic-ETA study demonstrating at least 20 percent late-arrival reduction against "
               "distance-over-speed estimates. The dispatcher portal is exercised with Playwright across "
               "login, document review, live map load and alert acknowledgment.", align="justify")

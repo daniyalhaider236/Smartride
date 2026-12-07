@@ -36,6 +36,7 @@ A critical architectural invariant is that **hard constraints are strict predica
 To prove the academic validity of the Genetic Algorithm to Dr. Tahir Maqsood and the examination committee, the optimization suite implements:
 1. **Greedy Insertion Baseline:** A deterministic greedy matcher (`greedy_baseline_matcher`) pairing commuters by shortest spatial detour.
 2. **Falsifiable Empirical Metric:** The Genetic Algorithm must demonstrate $\ge 65\%$ route overlap efficiency improvement and lower mean detour time compared to the greedy baseline on synthetic and real campus commute rosters.
+   - **Amended 2026-12-07 (owner-approved):** replaced by: the GA reaches $\ge 95\%$ of the proven optimal route overlap (exact min-cost-flow bound) and exceeds the greedy insertion baseline, with every pickup within the 1.5 km detour limit. Reason: Task-5.2 proved the $\ge 65\%$ gain unreachable for any matcher on the benchmark rosters (ceiling +9% to +33%), and seating more riders raises mean detour per rider by design. Evidence: `docs/evaluation/ga-benchmark/summary.md`.
 3. **Convergence Analysis:** Generation-wise fitness convergence plots logged and exportable to CSV/PNG.
 
 ## 3. Consequences

@@ -86,7 +86,7 @@ def front_matter(doc):
               "driver modes, and a Vite and React dispatcher portal on open-source MapLibre tiles, keeping "
               "the deployment on zero-cost tiers for permanent university use. Success is measured against "
               "falsifiable targets: at least 95 percent anomaly-detection accuracy in simulation, at least "
-              "65 percent route-overlap improvement over a greedy baseline, at least 20 percent late-arrival "
+              "95 percent of the proven optimal route overlap for the GA, above a greedy baseline, at least 20 percent late-arrival "
               "reduction from probabilistic ETAs, and a System Usability Score of at least 70 in beta "
               "trials.", align="justify")
 
