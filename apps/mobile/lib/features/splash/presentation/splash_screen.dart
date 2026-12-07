@@ -118,7 +118,7 @@ class _SplashScreenState extends ConsumerState<SplashScreen> with SingleTickerPr
                 const Spacer(flex: 3),
                 if (s is SessionUnreachable)
                   Theme(
-                    data: AppTheme.driverNight(),
+                    data: AppTheme.dark(),
                     child: Column(children: [
                       Text(s.failure.message, style: t.bodyMedium!.copyWith(color: Colors.white),
                           textAlign: TextAlign.center),

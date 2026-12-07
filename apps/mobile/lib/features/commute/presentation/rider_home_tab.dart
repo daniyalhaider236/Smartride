@@ -8,6 +8,7 @@ import '../../../core/theme/tokens.g.dart';
 import '../../../core/widgets/app_button.dart';
 import '../../../core/widgets/app_card.dart';
 import '../../../core/widgets/schedule_fields.dart';
+import '../../../core/widgets/vehicle_art.dart';
 import '../data/commute_repository.dart';
 import 'commute_form_screen.dart';
 
@@ -21,7 +22,6 @@ class RiderHomeTab extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final t = Theme.of(context).textTheme;
     final commute = ref.watch(activeCommuteProvider);
     return RefreshIndicator(
       onRefresh: () async {
@@ -30,9 +30,14 @@ class RiderHomeTab extends ConsumerWidget {
         await ref.read(activeCommuteProvider.future);
       },
       child: ListView(
-        padding: const EdgeInsets.all(Tokens.spaceXl),
+        padding: const EdgeInsets.fromLTRB(Tokens.spaceXl, Tokens.spaceSm, Tokens.spaceXl, Tokens.spaceXxl),
         children: [
-          Text('Hello, $firstName', style: t.headlineMedium),
+          HeroBanner(
+            eyebrow: 'RIDER',
+            title: 'Hello, $firstName',
+            subtitle: 'Same route, shared seats, every weekday.',
+            passengers: 2,
+          ),
           const SizedBox(height: Tokens.spaceXxl),
           commute.when(
             loading: () => const Center(child: Padding(
@@ -121,9 +126,21 @@ class _CommuteCardState extends ConsumerState<CommuteCard> {
           Text('Your commute', style: t.bodySmall),
           const SizedBox(height: Tokens.spaceSm),
           _Stop(icon: Icons.trip_origin, label: m.pickup.label ?? 'Pickup', color: c.primary),
+          // Dotted link between the two stops, under the centre of the stop icons.
           Padding(
-            padding: const EdgeInsets.only(left: Tokens.spaceMd - Tokens.borderControl),
-            child: SizedBox(height: Tokens.spaceLg, child: VerticalDivider(color: c.border, width: Tokens.borderFocus)),
+            padding: const EdgeInsets.only(left: Tokens.sizeIcon / 2 - 1),
+            child: Align(
+              alignment: Alignment.centerLeft,
+              child: Column(children: [
+                for (var i = 0; i < 3; i++)
+                  Container(
+                    width: 2,
+                    height: 4,
+                    margin: const EdgeInsets.symmetric(vertical: 1.5),
+                    color: c.primary.withValues(alpha: 0.45),
+                  ),
+              ]),
+            ),
           ),
           _Stop(icon: Icons.place, label: m.dropoff.label ?? 'Drop-off', color: c.primary),
           const SizedBox(height: Tokens.spaceLg),

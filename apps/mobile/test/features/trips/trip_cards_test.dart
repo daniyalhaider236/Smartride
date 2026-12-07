@@ -21,7 +21,7 @@ Map<String, Object?> member(String name, int order, String pickup) => {
       'planned_pickup_time': '07:3$order', 'status': 'waiting',
     };
 
-Widget host(Widget child) => MaterialApp(theme: AppTheme.rider(), home: Scaffold(body: SingleChildScrollView(child: child)));
+Widget host(Widget child) => MaterialApp(theme: AppTheme.light(), home: Scaffold(body: SingleChildScrollView(child: child)));
 
 void main() {
   testWidgets('rider sees driver, car, plate, own pickup and co-rider count', (t) async {

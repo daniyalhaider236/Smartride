@@ -2,11 +2,11 @@ import 'package:flutter/material.dart';
 
 import 'tokens.g.dart';
 
-/// Builds Material themes from design tokens (FDR-0002).
-/// Riders use the light theme; drivers use the night theme.
+/// Builds Material themes from design tokens (FDR-0002 colours; FDR-0003 proposal: one light and one dark
+/// appearance for every role, chosen in Settings).
 abstract final class AppTheme {
-  static ThemeData rider() => _build(Tokens.rider, Brightness.light);
-  static ThemeData driverNight() => _build(Tokens.driverNight, Brightness.dark);
+  static ThemeData light() => _build(Tokens.rider, Brightness.light);
+  static ThemeData dark() => _build(Tokens.driverNight, Brightness.dark);
 
   static TextStyle _t(TokenType t, Color color) => TextStyle(
         fontFamily: Tokens.fontFamily,
@@ -103,6 +103,23 @@ abstract final class AppTheme {
         backgroundColor: c.text,
         contentTextStyle: _t(TypeTokens.body, c.canvas),
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(Tokens.radiusInner)),
+      ),
+      drawerTheme: DrawerThemeData(
+        backgroundColor: c.canvas,
+        width: 320,
+        shape: const RoundedRectangleBorder(
+          borderRadius: BorderRadius.horizontal(left: Radius.circular(Tokens.radiusSheet)),
+        ),
+      ),
+      segmentedButtonTheme: SegmentedButtonThemeData(
+        style: ButtonStyle(
+          textStyle: WidgetStatePropertyAll(_t(TypeTokens.label, c.text)),
+          side: WidgetStatePropertyAll(BorderSide(color: c.border, width: Tokens.borderControl)),
+          backgroundColor: WidgetStateProperty.resolveWith(
+              (s) => s.contains(WidgetState.selected) ? c.primary : c.card),
+          foregroundColor: WidgetStateProperty.resolveWith(
+              (s) => s.contains(WidgetState.selected) ? c.onPrimary : c.text),
+        ),
       ),
       dividerTheme: DividerThemeData(color: c.border, thickness: Tokens.borderHairline),
       progressIndicatorTheme: ProgressIndicatorThemeData(color: c.primary),

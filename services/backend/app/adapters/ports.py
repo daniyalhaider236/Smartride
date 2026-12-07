@@ -20,6 +20,10 @@ class IIdentityProvider(Protocol):
 
     async def verify_id_token(self, token: str) -> VerifiedIdentity: ...
 
+    async def delete_login(self, provider_uid: str) -> None:
+        """Removes the provider-side login of a deleted account. Already gone is not an error."""
+        ...
+
 
 @dataclass(frozen=True)
 class Coordinate:

@@ -25,7 +25,7 @@ class _FakeSos implements SosRepository {
 Widget _host(_FakeSos fake) => ProviderScope(
       overrides: [sosRepositoryProvider.overrideWithValue(fake)],
       child: MaterialApp(
-        theme: AppTheme.rider(),
+        theme: AppTheme.light(),
         home: Scaffold(body: Center(child: SosHoldButton(tripId: 't1', locate: () => (lat: 31.5, lng: 74.3)))),
       ),
     );

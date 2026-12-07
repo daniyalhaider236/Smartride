@@ -14,12 +14,14 @@ import 'package:built_value/iso_8601_date_time_serializer.dart';
 import 'package:smartride_api/src/date_serializer.dart';
 import 'package:smartride_api/src/model/date.dart';
 
+import 'package:smartride_api/src/model/account_deleted.dart';
 import 'package:smartride_api/src/model/availability.dart';
 import 'package:smartride_api/src/model/availability_input.dart';
 import 'package:smartride_api/src/model/commute.dart';
 import 'package:smartride_api/src/model/commute_input.dart';
 import 'package:smartride_api/src/model/confirm_ride200_response.dart';
 import 'package:smartride_api/src/model/create_commute201_response.dart';
+import 'package:smartride_api/src/model/delete_me200_response.dart';
 import 'package:smartride_api/src/model/driver_profile.dart';
 import 'package:smartride_api/src/model/driver_profile_input.dart';
 import 'package:smartride_api/src/model/error_code.dart';
@@ -73,12 +75,14 @@ import 'package:smartride_api/src/model/weekday.dart';
 part 'serializers.g.dart';
 
 @SerializersFor([
+  AccountDeleted,
   Availability,
   AvailabilityInput,$AvailabilityInput,
   Commute,
   CommuteInput,$CommuteInput,
   ConfirmRide200Response,
   CreateCommute201Response,
+  DeleteMe200Response,
   DriverProfile,
   DriverProfileInput,
   ErrorCode,

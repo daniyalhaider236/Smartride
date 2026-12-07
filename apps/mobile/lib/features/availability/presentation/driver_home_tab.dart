@@ -8,6 +8,7 @@ import '../../../core/theme/tokens.g.dart';
 import '../../../core/widgets/app_button.dart';
 import '../../../core/widgets/app_card.dart';
 import '../../../core/widgets/schedule_fields.dart';
+import '../../../core/widgets/vehicle_art.dart';
 import '../../commute/presentation/rider_home_tab.dart' show ErrorCard;
 import '../data/availability_repository.dart';
 import 'availability_form_screen.dart';
@@ -19,7 +20,6 @@ class DriverHomeTab extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final t = Theme.of(context).textTheme;
     final availability = ref.watch(availabilityProvider);
     return RefreshIndicator(
       onRefresh: () async {
@@ -27,9 +27,14 @@ class DriverHomeTab extends ConsumerWidget {
         await ref.read(availabilityProvider.future);
       },
       child: ListView(
-        padding: const EdgeInsets.all(Tokens.spaceXl),
+        padding: const EdgeInsets.fromLTRB(Tokens.spaceXl, Tokens.spaceSm, Tokens.spaceXl, Tokens.spaceXxl),
         children: [
-          Text('Hello, $firstName', style: t.headlineMedium),
+          HeroBanner(
+            eyebrow: 'DRIVER',
+            title: 'Hello, $firstName',
+            subtitle: 'Fill your empty seats with riders going your way.',
+            passengers: 3,
+          ),
           const SizedBox(height: Tokens.spaceXxl),
           availability.when(
             loading: () => const Center(
