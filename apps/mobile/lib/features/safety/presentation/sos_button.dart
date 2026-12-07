@@ -185,6 +185,10 @@ class _SosScreenState extends ConsumerState<SosScreen> {
   Future<void> _start() async {
     final repo = ref.read(emergencyContactsRepositoryProvider);
     _contacts = await repo.cached();
+    if (_contacts.isEmpty) {
+      // Nothing cached yet on this phone: one quick try online (load() falls back to the cache when offline).
+      _contacts = await repo.load().timeout(const Duration(seconds: 3), onTimeout: () => const <Contact>[]);
+    }
     if (mounted) setState(() {});
     if (_contacts.isNotEmpty) await _text(); // Vector 2 first: it needs no network
     await _sendToServer(); // Vector 1, retried until it lands or the screen closes
