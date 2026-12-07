@@ -20,7 +20,9 @@ part 'sos_alert.g.dart';
 /// * [location] 
 /// * [eventTime] 
 /// * [createdAt] 
-/// * [notified] - Always false in the prototype
+/// * [notified] - True when at least one emergency contact was queued
+/// * [escalated] - Not reported safe within 30 s (FR12-03)
+/// * [trackingUrl] - Public live-tracking link for this alert (24 h)
 @BuiltValue()
 abstract class SosAlert implements Built<SosAlert, SosAlertBuilder> {
   @BuiltValueField(wireName: r'id')
@@ -46,9 +48,17 @@ abstract class SosAlert implements Built<SosAlert, SosAlertBuilder> {
   @BuiltValueField(wireName: r'created_at')
   DateTime get createdAt;
 
-  /// Always false in the prototype
+  /// True when at least one emergency contact was queued
   @BuiltValueField(wireName: r'notified')
   bool get notified;
+
+  /// Not reported safe within 30 s (FR12-03)
+  @BuiltValueField(wireName: r'escalated')
+  bool? get escalated;
+
+  /// Public live-tracking link for this alert (24 h)
+  @BuiltValueField(wireName: r'tracking_url')
+  String? get trackingUrl;
 
   SosAlert._();
 
@@ -119,6 +129,20 @@ class _$SosAlertSerializer implements PrimitiveSerializer<SosAlert> {
       object.notified,
       specifiedType: const FullType(bool),
     );
+    if (object.escalated != null) {
+      yield r'escalated';
+      yield serializers.serialize(
+        object.escalated,
+        specifiedType: const FullType(bool),
+      );
+    }
+    if (object.trackingUrl != null) {
+      yield r'tracking_url';
+      yield serializers.serialize(
+        object.trackingUrl,
+        specifiedType: const FullType(String),
+      );
+    }
   }
 
   @override
@@ -200,6 +224,22 @@ class _$SosAlertSerializer implements PrimitiveSerializer<SosAlert> {
             specifiedType: const FullType(bool),
           ) as bool;
           result.notified = valueDes;
+          break;
+        case r'escalated':
+          final valueDes = serializers.deserialize(
+            value,
+            specifiedType: const FullType.nullable(bool),
+          ) as bool?;
+          if (valueDes == null) continue;
+          result.escalated = valueDes;
+          break;
+        case r'tracking_url':
+          final valueDes = serializers.deserialize(
+            value,
+            specifiedType: const FullType.nullable(String),
+          ) as String?;
+          if (valueDes == null) continue;
+          result.trackingUrl = valueDes;
           break;
         default:
           unhandled.add(key);

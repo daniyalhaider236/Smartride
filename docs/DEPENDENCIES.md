@@ -21,6 +21,7 @@ Libraries added under `AGENTS.md`. Versions are pinned where installed; licences
 | deap | 1.4.3 | LGPL-3.0 | AIDR-0001 (Task-5.1 genetic algorithm); pulls in numpy 2.5.5 (BSD-3-Clause) |
 | matplotlib (dev only) | 3.10.8 | Matplotlib License (PSF-based, BSD-compatible) | Task-5.2 benchmark convergence plot (AIDR-0001 §2.3); not used at runtime |
 | firebase_messaging (mobile) | 17.1.0 | BSD-3-Clause | ADR-0001/ADR-0003 FCM; Task-3.8 push registration and foreground banners |
+| url_launcher (mobile) | 6.3.3 | BSD-3-Clause | Task-3.5 SOS: native SMS intent and one-tap dial (FR12-03) |
 | httpx (dev) | 0.28.1 | BSD-3-Clause | Testing |
 | pytest (dev) | 9.2.0 | MIT | PROFILE test runner |
 | pytest-asyncio (dev) | 1.5.0 | Apache-2.0 | Testing |

@@ -42,11 +42,11 @@ async def test_app_error_and_validation_envelopes():
     async def validate(body: Body):
         return {}
 
-    app.include_router(router, prefix="/t")
+    app.include_router(router, prefix="/_test")  # /t/... is the public SOS tracking page
     async with AsyncClient(transport=ASGITransport(app=app), base_url="http://test") as c:
-        r = await c.get("/t/boom")
+        r = await c.get("/_test/boom")
         assert r.status_code == 409 and r.json()["error"]["code"] == "SEAT_CAPACITY_EXCEEDED"
-        r = await c.post("/t/validate", json={"seats": "many"})
+        r = await c.post("/_test/validate", json={"seats": "many"})
         assert r.status_code == 422
         assert r.json()["error"]["code"] == "VALIDATION_ERROR"
         assert r.json()["error"]["details"]["fields"][0]["field"].endswith("seats")

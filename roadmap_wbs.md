@@ -62,7 +62,7 @@ flowchart LR
 | **Task-3.2** | Subscriptions & Commuter Schedule API | Daniyal | `services/backend/app/api/v1/subscriptions.py`, router, service | 3 files | DONE |
 | **Task-3.3** | Carpool Booking & Seat Reservation API | Daniyal | `services/backend/app/api/v1/rides.py`, booking controllers | 3 files | DONE |
 | **Task-3.4** | Real-Time Driver Telemetry WebSocket Gateway | Daniyal | `services/backend/app/api/v1/telemetry_ws.py`, Redis `GEOADD` cursor manager | 3 files | DONE (polling, ADR-0010 proposed) |
-| **Task-3.5** | Emergency SOS Dual-Vector API Gateway | Daniyal | `services/backend/app/api/v1/safety_sos.py`, FCM dispatcher | 3 files | PENDING |
+| **Task-3.5** | Emergency SOS Dual-Vector API Gateway | Daniyal | `services/backend/app/api/v1/safety_sos.py`, FCM dispatcher | 3 files | DONE (contacts, push + queued SMS fanout, escalation, live link; server SMS waits for a provider) |
 | **Task-3.6** | Dedicated Worker Container & APScheduler | Daniyal | `services/worker/Dockerfile`, `services/worker/app/scheduler.py`, `job_runs` logger | 3 files | DONE (minimal) |
 | **Task-3.7** | GA Failure Watchdog & Greedy Baseline Fallback | Daniyal | `services/worker/app/jobs/final_run.py`, `services/worker/app/jobs/greedy_matcher.py` | 3 files | DONE (`app/services/optimiser_runner.py`, 2026-12-07) |
 | **Task-3.8** | Durable Outbox Relay & Push Notification Worker| Daniyal | `services/worker/app/jobs/outbox_relay.py`, FCM integration adapter | 3 files | DONE (`app/services/relay.py`, `app/adapters/fcm_push.py`; real push verified on phone) |
@@ -83,7 +83,7 @@ flowchart LR
 | **Task-4.4** | Commuter Recurring Ride Subscription View | Umer | `apps/mobile/lib/features/subscriptions/` (screens, map picker) | 4 files | DONE |
 | **Task-4.5** | Background GPS Service & OEM Battery Bypass | Umer | `apps/mobile/lib/features/tracking/background_service.dart`, battery settings screen | 3 files | PARTIAL (foreground only) |
 | **Task-4.6** | Live Vehicle Tracking & 60fps Route Display | Umer | `apps/mobile/lib/features/tracking/live_map_view.dart`, polyline renderer | 3 files | DONE |
-| **Task-4.7** | Zero-Delay SOS Screen & Dual-Vector Trigger | Umer | `apps/mobile/lib/features/safety/sos_widget.dart`, native SMS intent | 3 files | PENDING |
+| **Task-4.7** | Zero-Delay SOS Screen & Dual-Vector Trigger | Umer | `apps/mobile/lib/features/safety/sos_widget.dart`, native SMS intent | 3 files | DONE (3 s hold, SMS intent with live link, dial 15/1122, 30 s I-am-safe; Task-3.5) |
 | **Task-4.8** | Web Admin Portal (Vite + React + MapLibre GL) | Umer | `apps/web-admin/` (scaffold, MapLibre fleet map, anomaly alert queue) | 5 files | PENDING |
 | **Task-4.9** | Mobile Network & Session Core | Umer | `apps/mobile/lib/core/network/`, token storage | 4 files | DONE |
 | **Task-4.10** | Role Selection & App Shell | Umer | Role screen, rider and driver navigation | 4 files | DONE |

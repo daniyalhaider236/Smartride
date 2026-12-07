@@ -1,0 +1,36 @@
+{
+  "task_id": "Task-3.5",
+  "task_type": "feature",
+  "status": "complete",
+  "selected_skills": [
+    "codebase-design",
+    "testing-verification"
+  ],
+  "required_artifacts": [
+    "design.md",
+    "verification.md"
+  ],
+  "required_before_edit": [
+    "design.md"
+  ],
+  "files_in_scope": [
+    "services/backend/app/db/models.py",
+    "services/backend/migrations/versions/",
+    "services/backend/app/services/safety.py",
+    "services/backend/app/services/outbox.py",
+    "services/backend/app/services/relay.py",
+    "services/backend/app/services/contacts.py",
+    "services/backend/app/services/accounts.py",
+    "services/backend/app/adapters/",
+    "services/backend/app/api/",
+    "services/backend/app/core/config.py",
+    "services/backend/app/worker/",
+    "services/backend/tests/",
+    "packages/contracts/",
+    "apps/mobile/",
+    ".env.example",
+    "docs/DEPENDENCIES.md",
+    "roadmap_wbs.md"
+  ],
+  "requires_graperoot": false
+}

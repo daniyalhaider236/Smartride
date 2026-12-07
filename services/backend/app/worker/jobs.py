@@ -14,7 +14,7 @@ from app.core.db import get_sessionmaker
 from app.db.models import JobRun
 from app.domain.commutes.recurrence import local_today
 from app.services.commutes import ensure_rides, lock_due_rides
-from app.services import outbox, relay
+from app.services import outbox, relay, safety
 from app.services.matching import run_matching
 
 log = logging.getLogger("smartride.worker")
@@ -71,6 +71,10 @@ async def nightly_matching(now: datetime | None = None):
 async def relay_outbox():
     """Send committed outbox notifications (Task-3.8). Runs every RELAY_EVERY_S and after each nightly job."""
     try:
+        async with get_sessionmaker()() as session:  # SOS not reported safe within 30 s (FR12-03, TC-12 step 5)
+            escalated = await safety.escalate_due(session, _now())
+        if escalated:
+            log.warning("escalated %s SOS alert(s) with no 'I am safe' after 30 s", escalated)
         out = await relay.run_relay()
         if any(out.values()):
             log.info("relay: %s", out)

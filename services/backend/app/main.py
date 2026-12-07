@@ -9,6 +9,7 @@ from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
 from starlette.exceptions import HTTPException as StarletteHTTPException
 
+from app.api import tracking_page
 from app.api.v1.router import api_router
 from app.core.config import get_settings
 from app.core.db import database_ok, get_engine
@@ -99,6 +100,7 @@ def create_app() -> FastAPI:
         return success_body(data, _request_id(request))
 
     app.include_router(api_router, prefix="/api/v1")
+    app.include_router(tracking_page.router)  # public SOS live-tracking page /t/{alert_id} (Task-3.5)
     return app
 
 

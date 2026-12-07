@@ -1,12 +1,12 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 
-part of 'raise_sos201_response.dart';
+part of 'sos_safe200_response.dart';
 
 // **************************************************************************
 // BuiltValueGenerator
 // **************************************************************************
 
-class _$RaiseSos201Response extends RaiseSos201Response {
+class _$SosSafe200Response extends SosSafe200Response {
   @override
   final SosAlert? data;
   @override
@@ -14,26 +14,25 @@ class _$RaiseSos201Response extends RaiseSos201Response {
   @override
   final Meta meta;
 
-  factory _$RaiseSos201Response(
-          [void Function(RaiseSos201ResponseBuilder)? updates]) =>
-      (RaiseSos201ResponseBuilder()..update(updates))._build();
+  factory _$SosSafe200Response(
+          [void Function(SosSafe200ResponseBuilder)? updates]) =>
+      (SosSafe200ResponseBuilder()..update(updates))._build();
 
-  _$RaiseSos201Response._(
-      {this.data, required this.success, required this.meta})
+  _$SosSafe200Response._({this.data, required this.success, required this.meta})
       : super._();
   @override
-  RaiseSos201Response rebuild(
-          void Function(RaiseSos201ResponseBuilder) updates) =>
+  SosSafe200Response rebuild(
+          void Function(SosSafe200ResponseBuilder) updates) =>
       (toBuilder()..update(updates)).build();
 
   @override
-  RaiseSos201ResponseBuilder toBuilder() =>
-      RaiseSos201ResponseBuilder()..replace(this);
+  SosSafe200ResponseBuilder toBuilder() =>
+      SosSafe200ResponseBuilder()..replace(this);
 
   @override
   bool operator ==(Object other) {
     if (identical(other, this)) return true;
-    return other is RaiseSos201Response &&
+    return other is SosSafe200Response &&
         data == other.data &&
         success == other.success &&
         meta == other.meta;
@@ -51,7 +50,7 @@ class _$RaiseSos201Response extends RaiseSos201Response {
 
   @override
   String toString() {
-    return (newBuiltValueToStringHelper(r'RaiseSos201Response')
+    return (newBuiltValueToStringHelper(r'SosSafe200Response')
           ..add('data', data)
           ..add('success', success)
           ..add('meta', meta))
@@ -59,11 +58,11 @@ class _$RaiseSos201Response extends RaiseSos201Response {
   }
 }
 
-class RaiseSos201ResponseBuilder
+class SosSafe200ResponseBuilder
     implements
-        Builder<RaiseSos201Response, RaiseSos201ResponseBuilder>,
+        Builder<SosSafe200Response, SosSafe200ResponseBuilder>,
         SuccessEnvelopeBuilder {
-  _$RaiseSos201Response? _$v;
+  _$SosSafe200Response? _$v;
 
   SosAlertBuilder? _data;
   SosAlertBuilder get data => _$this._data ??= SosAlertBuilder();
@@ -77,11 +76,11 @@ class RaiseSos201ResponseBuilder
   MetaBuilder get meta => _$this._meta ??= MetaBuilder();
   set meta(covariant MetaBuilder? meta) => _$this._meta = meta;
 
-  RaiseSos201ResponseBuilder() {
-    RaiseSos201Response._defaults(this);
+  SosSafe200ResponseBuilder() {
+    SosSafe200Response._defaults(this);
   }
 
-  RaiseSos201ResponseBuilder get _$this {
+  SosSafe200ResponseBuilder get _$this {
     final $v = _$v;
     if ($v != null) {
       _data = $v.data?.toBuilder();
@@ -93,26 +92,26 @@ class RaiseSos201ResponseBuilder
   }
 
   @override
-  void replace(covariant RaiseSos201Response other) {
-    _$v = other as _$RaiseSos201Response;
+  void replace(covariant SosSafe200Response other) {
+    _$v = other as _$SosSafe200Response;
   }
 
   @override
-  void update(void Function(RaiseSos201ResponseBuilder)? updates) {
+  void update(void Function(SosSafe200ResponseBuilder)? updates) {
     if (updates != null) updates(this);
   }
 
   @override
-  RaiseSos201Response build() => _build();
+  SosSafe200Response build() => _build();
 
-  _$RaiseSos201Response _build() {
-    _$RaiseSos201Response _$result;
+  _$SosSafe200Response _build() {
+    _$SosSafe200Response _$result;
     try {
       _$result = _$v ??
-          _$RaiseSos201Response._(
+          _$SosSafe200Response._(
             data: _data?.build(),
             success: BuiltValueNullFieldError.checkNotNull(
-                success, r'RaiseSos201Response', 'success'),
+                success, r'SosSafe200Response', 'success'),
             meta: meta.build(),
           );
     } catch (_) {
@@ -125,7 +124,7 @@ class RaiseSos201ResponseBuilder
         meta.build();
       } catch (e) {
         throw BuiltValueNestedFieldError(
-            r'RaiseSos201Response', _$failedField, e.toString());
+            r'SosSafe200Response', _$failedField, e.toString());
       }
       rethrow;
     }

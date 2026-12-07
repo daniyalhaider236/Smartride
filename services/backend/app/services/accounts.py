@@ -10,7 +10,8 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from app.adapters.ports import VerifiedIdentity
 from app.core.config import Settings
 from app.core.envelope import AppError, ErrorCode
-from app.db.models import (DailyRideInstance, DriverAvailability, DriverProfile, PushToken, RecurringSubscription,
+from app.db.models import (DailyRideInstance, DriverAvailability, DriverProfile, EmergencyContact, PushToken,
+                           RecurringSubscription,
                            RefreshToken, Trip, TripMember, User, Vehicle)
 from app.domain.commutes.recurrence import local_today
 from app.domain.auth.tokens import hash_refresh_token, new_access_token, new_refresh_token
@@ -169,6 +170,7 @@ async def delete_account(session: AsyncSession, user: User, now: datetime) -> st
 
     # The person: erase details and the sign-in link, end every session.
     await session.execute(delete(PushToken).where(PushToken.user_id == user.id))
+    await session.execute(delete(EmergencyContact).where(EmergencyContact.user_id == user.id))  # third-party numbers
     old_uid = user.firebase_uid
     user.firebase_uid = f"deleted:{user.id}"
     user.phone_e164 = None

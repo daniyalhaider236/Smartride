@@ -134,6 +134,10 @@ class _$SosAlert extends SosAlert {
   final DateTime createdAt;
   @override
   final bool notified;
+  @override
+  final bool? escalated;
+  @override
+  final String? trackingUrl;
 
   factory _$SosAlert([void Function(SosAlertBuilder)? updates]) =>
       (SosAlertBuilder()..update(updates))._build();
@@ -146,7 +150,9 @@ class _$SosAlert extends SosAlert {
       this.location,
       this.eventTime,
       required this.createdAt,
-      required this.notified})
+      required this.notified,
+      this.escalated,
+      this.trackingUrl})
       : super._();
   @override
   SosAlert rebuild(void Function(SosAlertBuilder) updates) =>
@@ -166,7 +172,9 @@ class _$SosAlert extends SosAlert {
         location == other.location &&
         eventTime == other.eventTime &&
         createdAt == other.createdAt &&
-        notified == other.notified;
+        notified == other.notified &&
+        escalated == other.escalated &&
+        trackingUrl == other.trackingUrl;
   }
 
   @override
@@ -180,6 +188,8 @@ class _$SosAlert extends SosAlert {
     _$hash = $jc(_$hash, eventTime.hashCode);
     _$hash = $jc(_$hash, createdAt.hashCode);
     _$hash = $jc(_$hash, notified.hashCode);
+    _$hash = $jc(_$hash, escalated.hashCode);
+    _$hash = $jc(_$hash, trackingUrl.hashCode);
     _$hash = $jf(_$hash);
     return _$hash;
   }
@@ -194,7 +204,9 @@ class _$SosAlert extends SosAlert {
           ..add('location', location)
           ..add('eventTime', eventTime)
           ..add('createdAt', createdAt)
-          ..add('notified', notified))
+          ..add('notified', notified)
+          ..add('escalated', escalated)
+          ..add('trackingUrl', trackingUrl))
         .toString();
   }
 }
@@ -234,6 +246,14 @@ class SosAlertBuilder implements Builder<SosAlert, SosAlertBuilder> {
   bool? get notified => _$this._notified;
   set notified(bool? notified) => _$this._notified = notified;
 
+  bool? _escalated;
+  bool? get escalated => _$this._escalated;
+  set escalated(bool? escalated) => _$this._escalated = escalated;
+
+  String? _trackingUrl;
+  String? get trackingUrl => _$this._trackingUrl;
+  set trackingUrl(String? trackingUrl) => _$this._trackingUrl = trackingUrl;
+
   SosAlertBuilder() {
     SosAlert._defaults(this);
   }
@@ -249,6 +269,8 @@ class SosAlertBuilder implements Builder<SosAlert, SosAlertBuilder> {
       _eventTime = $v.eventTime;
       _createdAt = $v.createdAt;
       _notified = $v.notified;
+      _escalated = $v.escalated;
+      _trackingUrl = $v.trackingUrl;
       _$v = null;
     }
     return this;
@@ -284,6 +306,8 @@ class SosAlertBuilder implements Builder<SosAlert, SosAlertBuilder> {
                 createdAt, r'SosAlert', 'createdAt'),
             notified: BuiltValueNullFieldError.checkNotNull(
                 notified, r'SosAlert', 'notified'),
+            escalated: escalated,
+            trackingUrl: trackingUrl,
           );
     } catch (_) {
       late String _$failedField;

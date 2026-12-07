@@ -16,6 +16,8 @@ doc/DeleteMe200Response.md
 doc/DevApi.md
 doc/DriverProfile.md
 doc/DriverProfileInput.md
+doc/EmergencyContact.md
+doc/EmergencyContactsInput.md
 doc/ErrorCode.md
 doc/ErrorEnvelope.md
 doc/ErrorEnvelopeError.md
@@ -24,6 +26,7 @@ doc/FirebaseExchangeRequest.md
 doc/GeoPoint.md
 doc/GetAvailability200Response.md
 doc/GetDriverProfile200Response.md
+doc/GetEmergencyContacts200Response.md
 doc/GetHealth200Response.md
 doc/GetMe200Response.md
 doc/GetTrip200Response.md
@@ -44,7 +47,6 @@ doc/Place.md
 doc/ProfileApi.md
 doc/PushTokenRegistered.md
 doc/PushTokenRequest.md
-doc/RaiseSos201Response.md
 doc/RefreshRequest.md
 doc/RegisterPushToken200Response.md
 doc/RideInstance.md
@@ -56,10 +58,14 @@ doc/SafetyApi.md
 doc/SimulateRequest.md
 doc/SosAlert.md
 doc/SosRequest.md
+doc/SosSafe200Response.md
+doc/SosTracking.md
+doc/SosTrackingVehicle.md
 doc/SuccessEnvelope.md
 doc/SystemApi.md
 doc/TimeWindow.md
 doc/TokenPair.md
+doc/TrackSos200Response.md
 doc/Trip.md
 doc/TripDriver.md
 doc/TripMember.md
@@ -100,6 +106,8 @@ lib/src/model/date.dart
 lib/src/model/delete_me200_response.dart
 lib/src/model/driver_profile.dart
 lib/src/model/driver_profile_input.dart
+lib/src/model/emergency_contact.dart
+lib/src/model/emergency_contacts_input.dart
 lib/src/model/error_code.dart
 lib/src/model/error_envelope.dart
 lib/src/model/error_envelope_error.dart
@@ -108,6 +116,7 @@ lib/src/model/firebase_exchange_request.dart
 lib/src/model/geo_point.dart
 lib/src/model/get_availability200_response.dart
 lib/src/model/get_driver_profile200_response.dart
+lib/src/model/get_emergency_contacts200_response.dart
 lib/src/model/get_health200_response.dart
 lib/src/model/get_me200_response.dart
 lib/src/model/get_trip200_response.dart
@@ -127,7 +136,6 @@ lib/src/model/meta.dart
 lib/src/model/place.dart
 lib/src/model/push_token_registered.dart
 lib/src/model/push_token_request.dart
-lib/src/model/raise_sos201_response.dart
 lib/src/model/refresh_request.dart
 lib/src/model/register_push_token200_response.dart
 lib/src/model/ride_instance.dart
@@ -137,9 +145,13 @@ lib/src/model/run_matching_now200_response.dart
 lib/src/model/simulate_request.dart
 lib/src/model/sos_alert.dart
 lib/src/model/sos_request.dart
+lib/src/model/sos_safe200_response.dart
+lib/src/model/sos_tracking.dart
+lib/src/model/sos_tracking_vehicle.dart
 lib/src/model/success_envelope.dart
 lib/src/model/time_window.dart
 lib/src/model/token_pair.dart
+lib/src/model/track_sos200_response.dart
 lib/src/model/trip.dart
 lib/src/model/trip_driver.dart
 lib/src/model/trip_member.dart
@@ -166,6 +178,8 @@ test/delete_me200_response_test.dart
 test/dev_api_test.dart
 test/driver_profile_input_test.dart
 test/driver_profile_test.dart
+test/emergency_contact_test.dart
+test/emergency_contacts_input_test.dart
 test/error_code_test.dart
 test/error_envelope_error_test.dart
 test/error_envelope_test.dart
@@ -174,6 +188,7 @@ test/firebase_exchange_request_test.dart
 test/geo_point_test.dart
 test/get_availability200_response_test.dart
 test/get_driver_profile200_response_test.dart
+test/get_emergency_contacts200_response_test.dart
 test/get_health200_response_test.dart
 test/get_me200_response_test.dart
 test/get_trip200_response_test.dart
@@ -194,7 +209,6 @@ test/place_test.dart
 test/profile_api_test.dart
 test/push_token_registered_test.dart
 test/push_token_request_test.dart
-test/raise_sos201_response_test.dart
 test/refresh_request_test.dart
 test/register_push_token200_response_test.dart
 test/ride_instance_test.dart
@@ -206,10 +220,14 @@ test/safety_api_test.dart
 test/simulate_request_test.dart
 test/sos_alert_test.dart
 test/sos_request_test.dart
+test/sos_safe200_response_test.dart
+test/sos_tracking_test.dart
+test/sos_tracking_vehicle_test.dart
 test/success_envelope_test.dart
 test/system_api_test.dart
 test/time_window_test.dart
 test/token_pair_test.dart
+test/track_sos200_response_test.dart
 test/trip_driver_test.dart
 test/trip_member_test.dart
 test/trip_status_test.dart
