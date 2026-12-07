@@ -4,10 +4,11 @@ import 'package:go_router/go_router.dart';
 import 'package:smartride_api/smartride_api.dart';
 
 import '../../../core/network/api_failure.dart';
-import '../../../core/theme/app_theme.dart';
+import '../../../core/theme/brand.dart';
 import '../../../core/theme/tokens.g.dart';
 import '../../../core/widgets/app_button.dart';
 import '../../../core/widgets/app_card.dart';
+import '../../../core/widgets/vehicle_art.dart';
 import '../../auth/application/session_controller.dart';
 import '../../auth/data/auth_repository.dart';
 import '../../trips/presentation/dev_matching_card.dart';
@@ -43,18 +44,21 @@ class _AccountTabState extends ConsumerState<AccountTab> {
   @override
   Widget build(BuildContext context) {
     final t = Theme.of(context).textTheme;
-    final c = AppColors.of(context);
     final isDriver = widget.user.activeRole == Role.driver;
     return ListView(
-      padding: const EdgeInsets.all(Tokens.spaceXl),
+      padding: const EdgeInsets.fromLTRB(Tokens.spaceXl, Tokens.spaceSm, Tokens.spaceXl, Tokens.spaceXxl),
       children: [
-        Text(widget.user.displayName ?? 'Your account', style: t.headlineMedium),
-        const SizedBox(height: Tokens.spaceXs),
-        Row(children: [
-          Icon(Icons.verified, color: c.successText, size: Tokens.sizeIcon),
-          const SizedBox(width: Tokens.spaceXs),
-          Text('Phone verified', style: t.bodySmall),
-        ]),
+        HeroBanner(
+          eyebrow: isDriver ? 'DRIVER' : 'RIDER',
+          title: widget.user.displayName ?? 'Your account',
+          height: 168,
+          passengers: isDriver ? 3 : 1,
+          trailing: Row(children: [
+            const Icon(Icons.verified, color: Brand.mint, size: 18),
+            const SizedBox(width: Tokens.spaceXs),
+            Text('Phone verified', style: t.bodySmall!.copyWith(color: Colors.white)),
+          ]),
+        ),
         const SizedBox(height: Tokens.spaceXxl),
         AppCard(
           child: Column(

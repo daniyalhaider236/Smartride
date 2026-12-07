@@ -55,6 +55,12 @@ class SessionController extends Notifier<SessionState> {
 
   void updated(User user) => state = SignedIn(user);
 
+  /// Deletes the account; on success the app returns to the welcome screen with a confirmation.
+  Future<void> deleteAccount() async {
+    await _repo.deleteAccount();
+    state = const SignedOut(notice: 'Your SmartRide account was deleted.');
+  }
+
   Future<void> signOut() async {
     await _repo.signOut();
     state = const SignedOut();

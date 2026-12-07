@@ -20,12 +20,14 @@ export 'package:smartride_api/src/api/safety_api.dart';
 export 'package:smartride_api/src/api/system_api.dart';
 export 'package:smartride_api/src/api/trips_api.dart';
 
+export 'package:smartride_api/src/model/account_deleted.dart';
 export 'package:smartride_api/src/model/availability.dart';
 export 'package:smartride_api/src/model/availability_input.dart';
 export 'package:smartride_api/src/model/commute.dart';
 export 'package:smartride_api/src/model/commute_input.dart';
 export 'package:smartride_api/src/model/confirm_ride200_response.dart';
 export 'package:smartride_api/src/model/create_commute201_response.dart';
+export 'package:smartride_api/src/model/delete_me200_response.dart';
 export 'package:smartride_api/src/model/driver_profile.dart';
 export 'package:smartride_api/src/model/driver_profile_input.dart';
 export 'package:smartride_api/src/model/error_code.dart';

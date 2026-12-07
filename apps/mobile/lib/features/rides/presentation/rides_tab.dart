@@ -5,6 +5,7 @@ import 'package:smartride_api/smartride_api.dart';
 import '../../../core/network/api_failure.dart';
 import '../../../core/theme/tokens.g.dart';
 import '../../../core/widgets/app_card.dart';
+import '../../../core/widgets/vehicle_art.dart';
 import '../../commute/data/commute_repository.dart';
 import '../../commute/presentation/rider_home_tab.dart' show ErrorCard;
 import '../../trips/data/trip_repository.dart';
@@ -25,16 +26,22 @@ class RidesTab extends ConsumerWidget {
         await ref.read(ridesProvider.future);
       },
       child: ListView(
-        padding: const EdgeInsets.all(Tokens.spaceXl),
+        padding: const EdgeInsets.fromLTRB(Tokens.spaceXl, Tokens.spaceSm, Tokens.spaceXl, Tokens.spaceXxl),
         children: [
-          Text('Rides', style: t.headlineMedium),
+          const HeroBanner(
+            eyebrow: 'THIS WEEK',
+            title: 'Rides',
+            subtitle: 'Travel or skip each day. No answer by 10 PM means you are going.',
+            height: 168,
+            passengers: 1,
+          ),
           const SizedBox(height: Tokens.spaceXxl),
           ...rides.when(
             loading: () => [const Center(child: CircularProgressIndicator())],
             error: (e, _) =>
                 [ErrorCard(message: ApiFailure.from(e).message, onRetry: () => ref.invalidate(ridesProvider))],
             data: (list) => list.isEmpty
-                ? [AppCard(child: Text('No rides this week. Set up your commute on the Home tab.',
+                ? [AppCard(child: Text('No rides this week. Set up your commute on Home (open the menu at the top right).',
                     style: t.bodyMedium))]
                 : [
                     for (final e in ridesByDay(list).entries) ...[

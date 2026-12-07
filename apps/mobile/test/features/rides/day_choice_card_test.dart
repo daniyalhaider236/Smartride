@@ -17,7 +17,7 @@ RideInstance ride(String status, {String leg = 'outbound'}) => standardSerialize
 
 Widget host(List<RideInstance> rides, DateTime now) => ProviderScope(
       child: MaterialApp(
-        theme: AppTheme.rider(),
+        theme: AppTheme.light(),
         home: Scaffold(body: DayChoiceCard(day: DateTime(2026, 12, 8), rides: rides, now: () => now)),
       ),
     );

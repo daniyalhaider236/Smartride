@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../core/network/api_failure.dart';
 import '../../../core/theme/tokens.g.dart';
 import '../../../core/widgets/app_card.dart';
+import '../../../core/widgets/vehicle_art.dart';
 import '../../commute/presentation/rider_home_tab.dart' show ErrorCard;
 import '../../rides/presentation/day_choice_card.dart' show dateOf, dayName;
 import '../data/trip_repository.dart';
@@ -24,9 +25,15 @@ class DriverTripsTab extends ConsumerWidget {
         await ref.read(upcomingTripsProvider.future);
       },
       child: ListView(
-        padding: const EdgeInsets.all(Tokens.spaceXl),
+        padding: const EdgeInsets.fromLTRB(Tokens.spaceXl, Tokens.spaceSm, Tokens.spaceXl, Tokens.spaceXxl),
         children: [
-          Text('Trips', style: t.headlineMedium),
+          const HeroBanner(
+            eyebrow: 'COMING UP',
+            title: 'Trips',
+            subtitle: 'Your riders, in pickup order. Matching runs every night at 10:15 PM.',
+            height: 168,
+            passengers: 3,
+          ),
           const SizedBox(height: Tokens.spaceXxl),
           ...trips.when(
             loading: () => [const Center(child: CircularProgressIndicator())],

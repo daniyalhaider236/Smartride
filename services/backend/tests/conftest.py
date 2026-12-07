@@ -18,11 +18,16 @@ TEST_PREFIX = "pytest-"
 class FakeIdentity:
     """Accepts tokens shaped 'ok:<uid>:<phone>'; anything else is rejected."""
 
+    deleted: list[str] = []  # logins removed through delete_login
+
     async def verify_id_token(self, token: str) -> VerifiedIdentity:
         if not token.startswith("ok:"):
             raise ValueError("bad token")
         _, uid, phone = token.split(":", 2)
         return VerifiedIdentity(provider_uid=uid, phone_number=phone)
+
+    async def delete_login(self, provider_uid: str) -> None:
+        FakeIdentity.deleted.append(provider_uid)
 
 
 @pytest.fixture

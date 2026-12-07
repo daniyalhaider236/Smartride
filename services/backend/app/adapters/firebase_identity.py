@@ -34,3 +34,12 @@ class FirebaseIdentityProvider:
         if claims.get("firebase", {}).get("sign_in_provider") != "phone" or not claims.get("phone_number"):
             raise IdentityTokenInvalid("Only phone sign-in is accepted")
         return VerifiedIdentity(provider_uid=claims["uid"], phone_number=claims["phone_number"])
+
+    async def delete_login(self, provider_uid: str) -> None:
+        def _delete() -> None:
+            try:
+                auth.delete_user(provider_uid, app=_app())
+            except auth.UserNotFoundError:
+                pass
+
+        await asyncio.to_thread(_delete)

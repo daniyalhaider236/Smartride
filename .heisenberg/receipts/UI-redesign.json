@@ -1,0 +1,38 @@
+{
+  "task_id": "UI-redesign",
+  "selected_skills": [
+    "codebase-design",
+    "testing-verification"
+  ],
+  "artifacts": [
+    ".heisenberg/artifacts/UI-redesign/design.md",
+    ".heisenberg/artifacts/UI-redesign/verification.md"
+  ],
+  "files_checked": [
+    "apps/mobile/lib/app/app.dart",
+    "apps/mobile/lib/core/theme/",
+    "apps/mobile/lib/core/widgets/",
+    "apps/mobile/lib/features/shell/",
+    "apps/mobile/lib/features/settings/",
+    "apps/mobile/lib/features/auth/",
+    "apps/mobile/lib/features/commute/presentation/rider_home_tab.dart",
+    "apps/mobile/lib/features/availability/presentation/driver_home_tab.dart",
+    "apps/mobile/lib/features/rides/presentation/rides_tab.dart",
+    "apps/mobile/lib/features/trips/presentation/",
+    "apps/mobile/lib/features/splash/presentation/splash_screen.dart",
+    "apps/mobile/test/",
+    "services/backend/app/services/accounts.py",
+    "services/backend/app/api/v1/me.py",
+    "services/backend/app/adapters/",
+    "services/backend/tests/",
+    "packages/contracts/openapi.yaml",
+    "packages/contracts/clients/dart/",
+    "docs/adr/FDR-0003-menu-navigation-and-appearance.md",
+    "docs/adr/ADR-INDEX.md",
+    ".heisenberg/artifacts/UI-redesign/"
+  ],
+  "verification": [
+    "see .heisenberg/artifacts/UI-redesign/verification.md"
+  ],
+  "created_at": "2026-12-07"
+}

@@ -96,6 +96,18 @@ class AuthRepository {
         return r.data!.data!;
       });
 
+  /// Deletes (anonymises) the account on the server, then forgets it on this phone. The server has already
+  /// ended every session, so there is nothing to log out from.
+  Future<void> deleteAccount() async {
+    await _guard(() => _api.getProfileApi().deleteMe());
+    await _store.clear();
+    try {
+      await _auth.signOut();
+    } catch (_) {
+      // The Firebase login was removed on the server; a local sign-out failure changes nothing.
+    }
+  }
+
   Future<void> saveVehicle({required String makeModel, String? colour, required String plate, required int seats}) =>
       _guard(() => _api.getProfileApi().upsertDriverProfile(
             driverProfileInput: DriverProfileInput((b) => b

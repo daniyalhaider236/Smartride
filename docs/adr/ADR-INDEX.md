@@ -27,7 +27,8 @@
 | **AIDR-0002**| Hybrid Driver Scoring & Risk Classifier | AIDR | **ACCEPTED** | 2026-10-12 | Blended $\alpha$-decay Scoring + Calibrated Platt/Brier Classifier | [`AIDR-0002-driver-scoring-classifier.md`](file:///d:/UBERMENSCH/docs/adr/AIDR-0002-driver-scoring-classifier.md) |
 | **AIDR-0003**| Real-Time Spatio-Temporal Anomaly Engine | AIDR | **ACCEPTED** | 2026-10-12 | Deterministic 300m Shapely Corridor Math + Lazy Google Roads Snapping | [`AIDR-0003-spatial-anomaly-engine.md`](file:///d:/UBERMENSCH/docs/adr/AIDR-0003-spatial-anomaly-engine.md) |
 | **FDR-0001** | The Extended Muses Tokens & Ethereal Glass | FDR | **ACCEPTED** (web admin; mobile theme superseded by FDR-0002) | 2026-10-12 | Picasso Design Tokens (`tokens.json`) + Vermeer 6-State Visual Controls | [`FDR-0001-picasso-design-tokens.md`](file:///d:/UBERMENSCH/docs/adr/FDR-0001-picasso-design-tokens.md) |
-| **FDR-0002** | Mobile Hybrid Visual Design | FDR | **ACCEPTED** | 2026-12-03 | Light Teal Rider Theme + Dark Driver Night Mode + FDR-0001 Token & State Discipline | [`FDR-0002-mobile-hybrid-visual-design.md`](file:///d:/UBERMENSCH/docs/adr/FDR-0002-mobile-hybrid-visual-design.md) |
+| **FDR-0002** | Mobile Hybrid Visual Design | FDR | **ACCEPTED** (theme-by-role and bottom tabs amended by FDR-0003 if accepted) | 2026-12-03 | Light Teal Rider Theme + Dark Driver Night Mode + FDR-0001 Token & State Discipline | [`FDR-0002-mobile-hybrid-visual-design.md`](file:///d:/UBERMENSCH/docs/adr/FDR-0002-mobile-hybrid-visual-design.md) |
+| **FDR-0003** | Menu Navigation, Chosen Light/Dark Appearance & Illustrated Surfaces | FDR | **PROPOSED** | 2026-12-07 | Top-right menu replaces bottom tabs; Light/Dark/Match phone for every role; code-drawn 3D vehicle banners | [`FDR-0003-menu-navigation-and-appearance.md`](file:///d:/UBERMENSCH/docs/adr/FDR-0003-menu-navigation-and-appearance.md) |
 
 ---
 

@@ -4,7 +4,7 @@ import 'package:smartride/core/theme/app_theme.dart';
 import 'package:smartride/core/widgets/app_button.dart';
 
 Widget _wrap(Widget child, {ThemeData? theme}) =>
-    MaterialApp(theme: theme ?? AppTheme.rider(), home: Scaffold(body: Center(child: child)));
+    MaterialApp(theme: theme ?? AppTheme.light(), home: Scaffold(body: Center(child: child)));
 
 void main() {
   testWidgets('tap calls onPressed', (tester) async {
@@ -33,7 +33,7 @@ void main() {
 
   testWidgets('touch target is at least 48 dp and works in driver night theme', (tester) async {
     await tester.pumpWidget(_wrap(AppButton(label: 'SOS', variant: AppButtonVariant.sos, onPressed: () {}),
-        theme: AppTheme.driverNight()));
+        theme: AppTheme.dark()));
     expect(tester.getSize(find.byType(AnimatedContainer)).height, greaterThanOrEqualTo(48));
   });
 }
