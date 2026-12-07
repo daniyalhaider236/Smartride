@@ -16,6 +16,7 @@ import '../../../core/theme/tokens.g.dart';
 import '../../../core/widgets/app_button.dart';
 import '../../../core/widgets/app_card.dart';
 import '../../commute/data/commute_repository.dart';
+import '../../safety/presentation/sos_button.dart';
 import '../application/trip_progress.dart';
 import '../data/trip_repository.dart';
 import 'trip_cards.dart';
@@ -57,6 +58,7 @@ class _LiveTripScreenState extends ConsumerState<LiveTripScreen> {
   final _deviceId = 'phone-${const Uuid().v4().substring(0, 8)}';
   final _queue = <LocationSample>[];
   int _seq = 0;
+  ({double lat, double lng})? _lastFix;
   String? _gpsProblem;
 
   TripRepository get _repo => ref.read(tripRepositoryProvider);
@@ -132,6 +134,7 @@ class _LiveTripScreenState extends ConsumerState<LiveTripScreen> {
   }
 
   void _onFix(gps.LocationData d) {
+    _lastFix = (lat: d.latitude, lng: d.longitude);
     final t = d.time == null ? DateTime.now() : DateTime.fromMillisecondsSinceEpoch(d.time!.toInt());
     _queue.add(LocationSample((b) => b
       ..seq = _seq++
@@ -270,9 +273,11 @@ class _LiveTripScreenState extends ConsumerState<LiveTripScreen> {
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: done
                       ? _summary(t)
-                      : widget.asDriver
-                          ? _driverPanel(t, c)
-                          : _riderPanel(t),
+                      : _trip.status == TripStatus.inProgress
+                          ? [..._sos(), ...(widget.asDriver ? _driverPanel(t, c) : _riderPanel(t))]
+                          : widget.asDriver
+                              ? _driverPanel(t, c)
+                              : _riderPanel(t),
                 ),
               ),
             ),
@@ -281,6 +286,15 @@ class _LiveTripScreenState extends ConsumerState<LiveTripScreen> {
       ]),
     );
   }
+
+  /// SOS while the trip is under way; location is this phone's last fix (driver) or the car's position (rider).
+  List<Widget> _sos() => [
+        SosHoldButton(
+          tripId: _trip.id,
+          locate: () => _lastFix ?? (_pos == null ? null : (lat: _pos!.lat, lng: _pos!.lng)),
+        ),
+        const SizedBox(height: Tokens.spaceLg),
+      ];
 
   String? _signalNote() {
     final p = _pos;

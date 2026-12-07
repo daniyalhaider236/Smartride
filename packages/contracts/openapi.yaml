@@ -1,7 +1,7 @@
 openapi: 3.0.3
 info:
   title: SmartRide Prototype API
-  version: 0.1.2
+  version: 0.1.3
   description: >
     Contract for the 30% prototype journey (ADR-0006). Every JSON response is
     wrapped in SuccessEnvelope or ErrorEnvelope (ADR-0001). Real-time messages
@@ -19,6 +19,7 @@ tags:
   - name: availability
   - name: rides
   - name: trips
+  - name: safety
   - name: dev
 
 paths:
@@ -382,6 +383,25 @@ paths:
         "403": { $ref: "#/components/responses/Error" }
         "404": { $ref: "#/components/responses/Error" }
 
+  /api/v1/safety/sos:
+    post:
+      tags: [safety]
+      operationId: raiseSos
+      description: >
+        Saves an SOS alert (prototype slice of Task-4.7). The alert is committed before anything else happens
+        (persist-before-fanout). Delivery to contacts is deferred by ADR-0006, so notified is false.
+        Repeating the same client_event_id returns the saved alert (200) instead of creating another.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/SosRequest" }
+      responses:
+        "201": { $ref: "#/components/responses/SosResponse" }
+        "200": { $ref: "#/components/responses/SosResponse" }
+        "403": { $ref: "#/components/responses/Error" }
+        "404": { $ref: "#/components/responses/Error" }
+
   /api/v1/dev/trips/{tripId}/simulate:
     parameters:
       - $ref: "#/components/parameters/TripId"
@@ -527,6 +547,17 @@ components:
               - type: object
                 properties:
                   data: { $ref: "#/components/schemas/RideInstance" }
+    SosResponse:
+      description: Saved SOS alert
+      content:
+        application/json:
+          schema:
+            allOf:
+              - $ref: "#/components/schemas/SuccessEnvelope"
+              - type: object
+                properties:
+                  data: { $ref: "#/components/schemas/SosAlert" }
+
     TripResponse:
       description: Trip
       content:
@@ -863,6 +894,29 @@ components:
         speed_mps: { type: number }
         event_time: { type: string, format: date-time }
         received_at: { type: string, format: date-time }
+
+    SosRequest:
+      type: object
+      required: [client_event_id]
+      properties:
+        client_event_id: { type: string, minLength: 8, maxLength: 64, description: Generated on the phone; makes retries safe }
+        trip_id: { type: string, format: uuid, nullable: true }
+        lat: { type: number, format: double, minimum: -90, maximum: 90, nullable: true }
+        lng: { type: number, format: double, minimum: -180, maximum: 180, nullable: true }
+        event_time: { type: string, format: date-time, nullable: true }
+
+    SosAlert:
+      type: object
+      required: [id, type, status, created_at, notified]
+      properties:
+        id: { type: string, format: uuid }
+        type: { type: string, enum: [SOS] }
+        status: { type: string, enum: [NEW, ACKNOWLEDGED, INVESTIGATING, RESOLVED] }
+        trip_id: { type: string, format: uuid, nullable: true }
+        location: { $ref: "#/components/schemas/GeoPoint" }
+        event_time: { type: string, format: date-time, nullable: true }
+        created_at: { type: string, format: date-time }
+        notified: { type: boolean, description: Always false in the prototype }
 
     SimulateRequest:
       type: object
