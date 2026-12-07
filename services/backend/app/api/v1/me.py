@@ -8,7 +8,8 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.adapters.ports import IIdentityProvider
 from app.api.deps import current_user, get_identity_provider, get_now, request_id
-from app.api.v1.schemas import DriverProfileInput, DriverProfileOut, UpdateMeRequest, UserOut, VehicleIO
+from app.api.v1.schemas import (DriverProfileInput, DriverProfileOut, PushTokenRequest, UpdateMeRequest, UserOut,
+                                VehicleIO)
 from app.core.db import get_session
 from app.core.envelope import AppError, ErrorCode, success_body
 from app.db.models import DriverProfile, User
@@ -55,6 +56,15 @@ async def delete_me(request: Request, user: User = Depends(current_user), sessio
     except Exception:  # the account is already anonymised; a leftover provider login cannot reach it
         log.warning("Could not remove the provider login of a deleted account", exc_info=True)
     return success_body({"deleted": True}, request_id(request))
+
+
+@router.put("/push-token")
+async def put_push_token(body: PushTokenRequest, request: Request, user: User = Depends(current_user),
+                         session: AsyncSession = Depends(get_session)):
+    """Register this phone for notifications (Task-3.8, FR14-02)."""
+    await accounts.save_push_token(session, user, body.device_id, body.token, body.platform)
+    await session.commit()
+    return success_body({"registered": True}, request_id(request))
 
 
 def _profile_out(profile: DriverProfile, vehicle) -> dict:

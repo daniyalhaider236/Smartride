@@ -1,0 +1,30 @@
+{
+  "task_id": "Task-3.8",
+  "task_type": "feature",
+  "status": "complete",
+  "selected_skills": [
+    "codebase-design",
+    "testing-verification"
+  ],
+  "required_artifacts": [
+    "design.md",
+    "verification.md"
+  ],
+  "required_before_edit": [
+    "design.md"
+  ],
+  "files_in_scope": [
+    "services/backend/app/adapters/ports.py",
+    "services/backend/app/adapters/fcm_push.py",
+    "services/backend/app/services/relay.py",
+    "services/backend/app/services/accounts.py",
+    "services/backend/app/api/",
+    "services/backend/app/worker/",
+    "services/backend/tests/test_relay.py",
+    "packages/contracts/",
+    "apps/mobile/",
+    "docs/DEPENDENCIES.md",
+    "roadmap_wbs.md"
+  ],
+  "requires_graperoot": false
+}

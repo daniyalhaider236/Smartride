@@ -44,6 +44,14 @@ class UpdateMeRequest(BaseModel):
     active_role: Role | None = None
 
 
+class PushTokenRequest(BaseModel):
+    """FCM registration token for this device (Task-3.8)."""
+    model_config = ConfigDict(extra="forbid")
+    device_id: str = Field(min_length=1, max_length=64)
+    token: str = Field(min_length=1, max_length=4096)
+    platform: Literal["android", "ios"] = "android"
+
+
 class VehicleIO(BaseModel):
     model_config = ConfigDict(extra="forbid")
     make_model: str = Field(min_length=1, max_length=60)

@@ -4,13 +4,14 @@ import uuid
 from datetime import UTC, datetime, timedelta
 
 from sqlalchemy import delete, select, update
+from sqlalchemy.dialects.postgresql import insert as pg_insert
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.adapters.ports import VerifiedIdentity
 from app.core.config import Settings
 from app.core.envelope import AppError, ErrorCode
-from app.db.models import (DailyRideInstance, DriverAvailability, DriverProfile, RecurringSubscription, RefreshToken,
-                           Trip, TripMember, User, Vehicle)
+from app.db.models import (DailyRideInstance, DriverAvailability, DriverProfile, PushToken, RecurringSubscription,
+                           RefreshToken, Trip, TripMember, User, Vehicle)
 from app.domain.commutes.recurrence import local_today
 from app.domain.auth.tokens import hash_refresh_token, new_access_token, new_refresh_token
 
@@ -60,9 +61,21 @@ async def rotate_refresh(session: AsyncSession, token: str, settings: Settings) 
 
 
 async def revoke_refresh(session: AsyncSession, user: User, token: str) -> None:
-    await session.execute(update(RefreshToken).where(
+    device = (await session.execute(update(RefreshToken).where(
         RefreshToken.token_hash == hash_refresh_token(token), RefreshToken.user_id == user.id,
-        RefreshToken.revoked_at.is_(None)).values(revoked_at=datetime.now(UTC)))
+        RefreshToken.revoked_at.is_(None)).values(revoked_at=datetime.now(UTC))
+        .returning(RefreshToken.device_id))).scalar_one_or_none()
+    if device:  # a signed-out phone stops receiving this account's pushes (Task-3.8)
+        await session.execute(delete(PushToken).where(PushToken.user_id == user.id, PushToken.device_id == device))
+
+
+async def save_push_token(session: AsyncSession, user: User, device_id: str, token: str, platform: str) -> None:
+    """Register or refresh this device's FCM token. A token moves with its phone: drop it from any other account."""
+    await session.execute(delete(PushToken).where(PushToken.token == token, PushToken.user_id != user.id))
+    await session.execute(pg_insert(PushToken).values(
+        id=uuid.uuid4(), user_id=user.id, device_id=device_id, token=token, platform=platform)
+        .on_conflict_do_update(constraint="uq_push_tokens_user_device",
+                               set_={"token": token, "platform": platform, "updated_at": datetime.now(UTC)}))
 
 
 async def active_vehicle(session: AsyncSession, user_id: uuid.UUID) -> Vehicle | None:
@@ -155,6 +168,7 @@ async def delete_account(session: AsyncSession, user: User, now: datetime) -> st
     await session.execute(update(Vehicle).where(Vehicle.driver_id == user.id).values(is_active=False, plate="REMOVED"))
 
     # The person: erase details and the sign-in link, end every session.
+    await session.execute(delete(PushToken).where(PushToken.user_id == user.id))
     old_uid = user.firebase_uid
     user.firebase_uid = f"deleted:{user.id}"
     user.phone_e164 = None

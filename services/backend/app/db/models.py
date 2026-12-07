@@ -308,3 +308,43 @@ class JobRun(Base):
     summary: Mapped[dict | None] = mapped_column(JSONB)
     traceback: Mapped[str | None] = mapped_column(Text)
     duration_ms: Mapped[int | None] = mapped_column(Integer)
+
+
+class Outbox(Base):
+    """Notifications waiting to be sent, written in the same transaction as their cause (Task-2.7, ADR-0002 §2.3)."""
+
+    __tablename__ = "outbox"
+    __table_args__ = (
+        CheckConstraint("kind IN ('confirm_reminder','assignment','safety_alert')", name="ck_outbox_kind"),
+        CheckConstraint("status IN ('pending','sent','no_device','expired','dead')", name="ck_outbox_status"),
+        Index("idx_outbox_due", "status", "next_attempt_at"),
+    )
+    id: Mapped[uuid.UUID] = _id()
+    user_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"), nullable=False, index=True)
+    kind: Mapped[str] = mapped_column(String(20), nullable=False)
+    title: Mapped[str] = mapped_column(String(120), nullable=False)
+    body: Mapped[str] = mapped_column(String(400), nullable=False)
+    data: Mapped[dict | None] = mapped_column(JSONB)
+    dedup_key: Mapped[str] = mapped_column(String(160), unique=True, nullable=False)
+    status: Mapped[str] = mapped_column(String(10), nullable=False, server_default="pending")
+    attempts: Mapped[int] = mapped_column(SmallInteger, nullable=False, server_default="0")
+    next_attempt_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now(), nullable=False)
+    expires_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    last_error: Mapped[str | None] = mapped_column(Text)
+    created_at: Mapped[datetime] = _created()
+    sent_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+
+
+class PushToken(Base):
+    """A device's FCM registration token (Task-3.8). One per user and device; replaced when the token rotates."""
+
+    __tablename__ = "push_tokens"
+    __table_args__ = (UniqueConstraint("user_id", "device_id", name="uq_push_tokens_user_device"),)
+    id: Mapped[uuid.UUID] = _id()
+    user_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"), nullable=False, index=True)
+    device_id: Mapped[str] = mapped_column(String(64), nullable=False)
+    token: Mapped[str] = mapped_column(String(4096), nullable=False)
+    platform: Mapped[str] = mapped_column(String(10), nullable=False, server_default="android")
+    updated_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), server_default=func.now(), onupdate=func.now(), nullable=False
+    )

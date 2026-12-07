@@ -12,7 +12,7 @@ from app.api.deps import current_user, get_now, request_id
 from app.core.db import get_session
 from app.core.envelope import success_body
 from app.db.models import User
-from app.services import simulator
+from app.services import relay, simulator
 from app.services.matching import run_matching
 from app.services.trips import trip_view
 
@@ -31,6 +31,7 @@ async def run_matching_now(body: MatchingRunRequest, request: Request, _: User =
     legs = [body.leg] if body.leg else ["outbound", "return"]
     summary = await run_matching(session, body.service_date, legs, now, job_name="matching_dev")
     await session.commit()
+    relay.nudge_if_queued(session)  # a binding run queued assignment notices
     return success_body(summary, request_id(request))
 
 

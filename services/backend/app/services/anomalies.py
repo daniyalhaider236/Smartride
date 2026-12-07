@@ -16,6 +16,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.db.models import SafetyEvent, Trip, TripLocation
 from app.domain.safety import corridor as cor
+from app.services import outbox
 
 _ROUTE = text("SELECT ST_Y(dp.geom) AS lat, ST_X(dp.geom) AS lng FROM trips t, ST_DumpPoints(t.route_line) dp "
               "WHERE t.id = :trip ORDER BY dp.path")
@@ -41,7 +42,7 @@ async def _fixes(session: AsyncSession, trip_id: uuid.UUID, since: datetime, unt
     return [cor.Fix(r[0], r[1], r[2], r[3]) for r in rows]
 
 
-async def check_trip(session: AsyncSession, trip: Trip) -> list[str]:
+async def check_trip(session: AsyncSession, trip: Trip, now: datetime) -> list[str]:
     """Evaluate the trip's recent fixes; insert new incidents. Returns the types of incidents created now."""
     route = [(r.lat, r.lng) for r in (await session.execute(_ROUTE, {"trip": trip.id})).all()]
     if len(route) < 2:
@@ -72,6 +73,9 @@ async def check_trip(session: AsyncSession, trip: Trip) -> list[str]:
             evidence={**a.evidence, "episode_start": a.episode_start.isoformat(), "engine": "corridor_v1"},
         ).on_conflict_do_nothing(index_elements=["trip_id", "type", "client_event_id"],
                                  index_where=text("reporter_id IS NULL")).returning(SafetyEvent.id))
-        if res.first():
+        row = res.first()
+        if row:
             created.append(a.type)
+            # Fanout is queued in the same transaction and sent only after commit (Task-2.7).
+            await outbox.safety_alert(session, trip, row[0], a.type, now)
     return created

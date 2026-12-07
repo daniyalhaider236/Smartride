@@ -1,0 +1,27 @@
+{
+  "task_id": "Task-2.7",
+  "task_type": "feature",
+  "status": "complete",
+  "selected_skills": [
+    "codebase-design",
+    "testing-verification"
+  ],
+  "required_artifacts": [
+    "design.md",
+    "verification.md"
+  ],
+  "required_before_edit": [
+    "design.md"
+  ],
+  "files_in_scope": [
+    "services/backend/app/db/models.py",
+    "services/backend/migrations/versions/",
+    "services/backend/app/services/outbox.py",
+    "services/backend/app/services/anomalies.py",
+    "services/backend/app/services/matching.py",
+    "services/backend/app/worker/jobs.py",
+    "services/backend/tests/test_outbox.py",
+    "services/backend/tests/conftest.py"
+  ],
+  "requires_graperoot": false
+}

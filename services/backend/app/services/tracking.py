@@ -117,7 +117,7 @@ async def store_locations(session: AsyncSession, user: User, trip_id: uuid.UUID,
         accepted = len(result.all())
     if accepted:
         # Safety check on every new fix; incidents commit with this upload, before any fanout (Task-5.4).
-        await anomalies.check_trip(session, trip)
+        await anomalies.check_trip(session, trip, now)
     return {"accepted": accepted, "duplicates": len(good) - accepted, "rejected": len(samples) - len(good)}
 
 

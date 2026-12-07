@@ -42,8 +42,11 @@ doc/MemberStatus.md
 doc/Meta.md
 doc/Place.md
 doc/ProfileApi.md
+doc/PushTokenRegistered.md
+doc/PushTokenRequest.md
 doc/RaiseSos201Response.md
 doc/RefreshRequest.md
+doc/RegisterPushToken200Response.md
 doc/RideInstance.md
 doc/RideStatus.md
 doc/RidesApi.md
@@ -122,8 +125,11 @@ lib/src/model/matching_run_result.dart
 lib/src/model/member_status.dart
 lib/src/model/meta.dart
 lib/src/model/place.dart
+lib/src/model/push_token_registered.dart
+lib/src/model/push_token_request.dart
 lib/src/model/raise_sos201_response.dart
 lib/src/model/refresh_request.dart
+lib/src/model/register_push_token200_response.dart
 lib/src/model/ride_instance.dart
 lib/src/model/ride_status.dart
 lib/src/model/role.dart
@@ -186,8 +192,11 @@ test/member_status_test.dart
 test/meta_test.dart
 test/place_test.dart
 test/profile_api_test.dart
+test/push_token_registered_test.dart
+test/push_token_request_test.dart
 test/raise_sos201_response_test.dart
 test/refresh_request_test.dart
+test/register_push_token200_response_test.dart
 test/ride_instance_test.dart
 test/ride_status_test.dart
 test/rides_api_test.dart

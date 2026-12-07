@@ -14,7 +14,7 @@ from app.core.db import get_session
 from app.core.envelope import success_body
 from app.db.models import User
 from app.domain.commutes.recurrence import local_today
-from app.services import tracking
+from app.services import relay, tracking
 from app.services import trips as svc
 
 router = APIRouter(prefix="/trips", tags=["trips"])
@@ -66,6 +66,7 @@ async def upload_locations(trip_id: uuid.UUID, body: LocationBatch, request: Req
     result = await tracking.store_locations(session, user, trip_id, body.device_id,
                                             [s.model_dump() for s in body.samples], now)
     await session.commit()
+    relay.nudge_if_queued(session)  # safety alerts go out right after the incident is committed
     return success_body(result, request_id(request))
 
 

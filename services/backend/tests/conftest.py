@@ -85,3 +85,14 @@ def ga_in_process(monkeypatch):
     """Spawning the GA process costs 1-2 s per run; tests run it in-process. test_watchdog.py turns isolation on."""
     from app.services import optimiser_runner
     monkeypatch.setattr(optimiser_runner, "ISOLATE", False)
+
+
+@pytest.fixture(autouse=True)
+def relay_off(monkeypatch):
+    """Never run the outbox relay over the shared development database during tests (it could push real users).
+    tests/test_relay.py calls relay_once directly, restricted to its own test users."""
+    from app.services import relay
+
+    async def nothing():
+        return {}
+    monkeypatch.setattr(relay, "run_relay", nothing)

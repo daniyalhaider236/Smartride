@@ -5,9 +5,10 @@ import logging
 
 from apscheduler.schedulers.asyncio import AsyncIOScheduler
 from apscheduler.triggers.cron import CronTrigger
+from apscheduler.triggers.interval import IntervalTrigger
 
 from app.domain.commutes.recurrence import PKT
-from app.worker.jobs import SCHEDULE
+from app.worker.jobs import RELAY_EVERY_S, SCHEDULE, relay_outbox
 
 
 def build_scheduler() -> AsyncIOScheduler:
@@ -15,6 +16,8 @@ def build_scheduler() -> AsyncIOScheduler:
     for job, hour, minute in SCHEDULE:
         scheduler.add_job(job, CronTrigger(hour=hour, minute=minute, timezone=PKT), id=job.__name__,
                           misfire_grace_time=15 * 60, coalesce=True, max_instances=1)
+    scheduler.add_job(relay_outbox, IntervalTrigger(seconds=RELAY_EVERY_S), id="relay_outbox",
+                      coalesce=True, max_instances=1)
     return scheduler
 
 

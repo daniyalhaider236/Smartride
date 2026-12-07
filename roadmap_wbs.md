@@ -48,7 +48,7 @@ flowchart LR
 | **Task-2.4** | PostGIS GiST Spatial Indexing & Spatial Seams | Daniyal | PostGIS GiST index migrations, spatial bounding box queries (`ST_DWithin`) | 3 files | PENDING |
 | **Task-2.5** | Seat Allocation Aggregate & Pessimistic Lock | Daniyal | `services/backend/app/domain/carpool/capacity.py` (`SELECT ... FOR UPDATE`), unit test | 3 files | DONE |
 | **Task-2.6** | Fare Calculation & Wallet Ledger | Daniyal | `services/backend/app/domain/billing/ledger.py`, transaction models | 3 files | PENDING |
-| **Task-2.7** | Durable Safety & Incident Persistence | Daniyal | `services/backend/app/domain/safety/models.py`, outbox table, persist-before-fanout | 3 files | PENDING |
+| **Task-2.7** | Durable Safety & Incident Persistence | Daniyal | `services/backend/app/domain/safety/models.py`, outbox table, persist-before-fanout | 3 files | DONE (`outbox` table, `app/services/outbox.py`, 2026-12-08) |
 | **Task-2.8** | Mock Commute Fixtures & Seed Scripts | Umer | `scripts/seed_db.py`, synthetic Lahore commuter and driver fixture data | 2 files | DONE (`scripts/dev/reset-demo.ps1`) |
 
 ---
@@ -65,7 +65,7 @@ flowchart LR
 | **Task-3.5** | Emergency SOS Dual-Vector API Gateway | Daniyal | `services/backend/app/api/v1/safety_sos.py`, FCM dispatcher | 3 files | PENDING |
 | **Task-3.6** | Dedicated Worker Container & APScheduler | Daniyal | `services/worker/Dockerfile`, `services/worker/app/scheduler.py`, `job_runs` logger | 3 files | DONE (minimal) |
 | **Task-3.7** | GA Failure Watchdog & Greedy Baseline Fallback | Daniyal | `services/worker/app/jobs/final_run.py`, `services/worker/app/jobs/greedy_matcher.py` | 3 files | DONE (`app/services/optimiser_runner.py`, 2026-12-07) |
-| **Task-3.8** | Durable Outbox Relay & Push Notification Worker| Daniyal | `services/worker/app/jobs/outbox_relay.py`, FCM integration adapter | 3 files | PENDING |
+| **Task-3.8** | Durable Outbox Relay & Push Notification Worker| Daniyal | `services/worker/app/jobs/outbox_relay.py`, FCM integration adapter | 3 files | DONE (`app/services/relay.py`, `app/adapters/fcm_push.py`; real push verified on phone) |
 | **Task-3.9** | Driver Availability API (ADR-0006) | Daniyal | Availability model, router, migration | 3 files | DONE |
 | **Task-3.10** | Prototype Proximity Matcher (ADR-0006) | Daniyal | Simple matcher behind the optimiser interface | 3 files | DONE |
 | **Task-3.11** | Shared Trip State API (ADR-0006) | Daniyal | Vehicle trip and `leg` model, trip state router, migration | 3 files | DONE |
