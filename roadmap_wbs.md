@@ -100,7 +100,7 @@ flowchart LR
 | Task ID | Task Title | Owner | Scope / Files Touched | Ceiling | Status |
 | :--- | :--- | :--- | :--- | :---: | :---: |
 | **Task-5.1** | DEAP Genetic Algorithm Multi-Objective Core | Daniyal | `services/worker/app/optimizer/deap_engine.py`, fitness functions | 3 files | DONE (`app/domain/matching/ga.py`, 2026-12-07) |
-| **Task-5.2** | Empirical Baseline Comparator & Overlap Metrics | Daniyal | `services/worker/app/optimizer/benchmark.py` (>65% overlap vs greedy baseline) | 3 files | PENDING |
+| **Task-5.2** | Empirical Baseline Comparator & Overlap Metrics | Daniyal | `services/worker/app/optimizer/benchmark.py` (>65% overlap vs greedy baseline) | 3 files | DONE (`app/domain/matching/benchmark.py`, `docs/evaluation/ga-benchmark/`; GA at 98-100% of proven optimum; +65% target shown unreachable, see summary) |
 | **Task-5.3** | Hybrid Driver Scoring & Platt/Brier Calibration | Umer | `services/worker/app/ml/driver_risk_model.py`, calibration curves | 3 files | PENDING |
 | **Task-5.4** | Deterministic 300m Spatial Corridor Anomaly Engine | Daniyal | `services/backend/app/domain/safety/corridor_engine.py`, Shapely buffer | 3 files | PENDING |
 | **Task-5.5** | Lazy Google Roads API Snapping & Batch Enrichment| Umer | `services/worker/app/jobs/roads_snapping.py`, async batch client | 3 files | PENDING |

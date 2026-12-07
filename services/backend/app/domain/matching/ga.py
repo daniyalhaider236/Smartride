@@ -53,7 +53,9 @@ class Result:
 class _Problem:
     """Index-based view of one matching instance, shared by the GA, the greedy seed and the repair pass."""
 
-    def __init__(self, pairs: list[Pair], seats_left: dict[uuid.UUID, int]):
+    def __init__(self, pairs: list[Pair], seats_left: dict[uuid.UUID, int],
+                 weights: tuple[float, float, float] = (W_OVERLAP, W_DETOUR, W_EMPTY)):
+        self.w_overlap, self.w_detour, self.w_empty = weights
         self.rides = sorted({p.ride_id for p in pairs}, key=str)
         self.drivers = sorted({p.driver_id for p in pairs if seats_left.get(p.driver_id, 0) > 0}, key=str)
         ri = {r: i for i, r in enumerate(self.rides)}
@@ -77,12 +79,12 @@ class _Problem:
                 violations += 1  # not a feasible candidate for this rider
                 continue
             load[j] += 1
-            total += W_OVERLAP * s[0] - W_DETOUR * s[1]
+            total += self.w_overlap * s[0] - self.w_detour * s[1]
         for j in range(self.m):
             if load[j] > self.cap[j]:
                 violations += load[j] - self.cap[j]
             elif load[j] > 0:
-                total -= W_EMPTY * (self.cap[j] - load[j])
+                total -= self.w_empty * (self.cap[j] - load[j])
         return total - PENALTY * violations
 
     def repair(self, genes: list[int]) -> list[int]:
@@ -91,7 +93,7 @@ class _Problem:
         load = [0] * self.m
         # Keep riders within capacity, best contribution first; drop the rest back to unassigned.
         for i in sorted((i for i, j in enumerate(genes) if j >= 0),
-                        key=lambda i: (-(self.score[(i, genes[i])][0] - W_DETOUR * self.score[(i, genes[i])][1]), i)):
+                        key=lambda i: (-(self.score[(i, genes[i])][0] - self.w_detour * self.score[(i, genes[i])][1]), i)):
             j = genes[i]
             if load[j] < self.cap[j]:
                 load[j] += 1
@@ -124,9 +126,12 @@ GREEDY_ENGINE = "greedy_baseline"
 
 
 def optimise(pairs: list[Pair], seats_left: dict[uuid.UUID, int], seed: int | None = None,
-             population: int = POPULATION, generations: int = GENERATIONS) -> Result:
-    """Return the best plan found. Never gives a driver more riders than `seats_left` allows."""
-    p = _Problem(pairs, seats_left)
+             population: int = POPULATION, generations: int = GENERATIONS,
+             weights: tuple[float, float, float] | None = None) -> Result:
+    """Return the best plan found. Never gives a driver more riders than `seats_left` allows.
+    `weights` (overlap, detour, empty seats) defaults to the documented 1.0, 0.5, 0.2; other values are for the
+    Task-5.2 sensitivity analysis only."""
+    p = _Problem(pairs, seats_left, weights or (W_OVERLAP, W_DETOUR, W_EMPTY))
     if p.n == 0 or p.m == 0:
         return Result({}, 0.0)
     greedy_genes = p.repair([-1] * p.n)
@@ -140,7 +145,13 @@ def optimise(pairs: list[Pair], seats_left: dict[uuid.UUID, int], seed: int | No
         tb = base.Toolbox()
         tb.register("gene", lambda i: random.choice(p.options[i] + [-1]))
         tb.register("individual", lambda: creator.SmartRideIndividual(tb.gene(i) for i in range(p.n)))
-        tb.register("evaluate", lambda ind: (p.fitness(ind),))
+        def evaluate(ind):
+            # Repair before scoring (AIDR-0001 §2.2 allows "penalised ... or repaired"): the offspring is made
+            # feasible in place, so the search moves through valid rosters instead of discarding most of them.
+            ind[:] = p.repair(ind)
+            return (p.fitness(ind),)
+
+        tb.register("evaluate", evaluate)
         tb.register("mate", tools.cxTwoPoint)
         tb.register("select", tools.selTournament, tournsize=TOURNAMENT_K)
 

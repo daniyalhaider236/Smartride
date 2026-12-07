@@ -19,6 +19,7 @@ Libraries added under `AGENTS.md`. Versions are pinned where installed; licences
 | tzdata | 2026.6 | Apache-2.0 | Supporting (IANA zone data so Asia/Karachi resolves on Windows) |
 | apscheduler | 3.11.3 | MIT | ADR-0001 / ADR-0005 worker scheduler |
 | deap | 1.4.3 | LGPL-3.0 | AIDR-0001 (Task-5.1 genetic algorithm); pulls in numpy 2.5.5 (BSD-3-Clause) |
+| matplotlib (dev only) | 3.10.8 | Matplotlib License (PSF-based, BSD-compatible) | Task-5.2 benchmark convergence plot (AIDR-0001 §2.3); not used at runtime |
 | httpx (dev) | 0.28.1 | BSD-3-Clause | Testing |
 | pytest (dev) | 9.2.0 | MIT | PROFILE test runner |
 | pytest-asyncio (dev) | 1.5.0 | Apache-2.0 | Testing |

@@ -83,3 +83,13 @@ were flagged but not silently fixed, and Section E records items documented nowh
 - Therefore in the report: every Functional Requirement is **Planned**; every test case is
   **Pending** with *Executed by*, *Execution Date* and *Actual Result* left blank; §5.5 screenshots
   are captioned placeholders; no requirement is marked Implemented and no test is marked Pass.
+
+## NFR-02 GA target reworded (2026-12-07, owner-approved)
+
+Old: "the GA shall beat the greedy baseline by at least 65 percent route-overlap efficiency with lower mean detour"
+(also in §1 objectives summary, §3.8.7 AIDR-0001, TC-06 step 4, §4.2.3).
+New: "the GA shall reach at least 95 percent of the proven optimal route overlap (exact min-cost-flow bound) and
+exceed the greedy insertion baseline, with every pickup within the 1.5 km detour limit".
+Why: Task-5.2 benchmark (`docs/evaluation/ga-benchmark/summary.md`) computed the exact optimum per roster; no matcher
+can beat greedy by more than +9% to +33% there, so 65% was unreachable. Measured: GA at 98.2-100% of optimum,
+greedy at 75-92%. AIDR-0001 §2.3 carries the same amendment.
