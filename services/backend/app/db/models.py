@@ -274,6 +274,9 @@ class SafetyEvent(Base):
             "status IN ('NEW','ACKNOWLEDGED','INVESTIGATING','RESOLVED')", name="ck_safety_status"
         ),
         UniqueConstraint("reporter_id", "client_event_id", name="uq_safety_client_event"),
+        # System-raised anomalies (no reporter): one row per trip, type and episode (Task-5.4).
+        Index("uq_safety_system_event", "trip_id", "type", "client_event_id", unique=True,
+              postgresql_where=text("reporter_id IS NULL")),
     )
     id: Mapped[uuid.UUID] = _id()
     type: Mapped[str] = mapped_column(String(20), nullable=False)
