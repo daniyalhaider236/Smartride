@@ -118,6 +118,11 @@ def greedy(pairs: list[Pair], seats_left: dict[uuid.UUID, int]) -> dict[uuid.UUI
     return p.plan(p.repair([-1] * p.n))
 
 
+# The documentation's name for the deterministic fallback (FR06-04, UC06) and its engine label.
+greedy_baseline_matcher = greedy
+GREEDY_ENGINE = "greedy_baseline"
+
+
 def optimise(pairs: list[Pair], seats_left: dict[uuid.UUID, int], seed: int | None = None,
              population: int = POPULATION, generations: int = GENERATIONS) -> Result:
     """Return the best plan found. Never gives a driver more riders than `seats_left` allows."""

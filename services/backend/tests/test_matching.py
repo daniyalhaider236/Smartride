@@ -148,7 +148,7 @@ async def test_past_date_rejected(client, at, firebase_token):
 
 
 async def test_ga_plans_and_a_ga_failure_falls_back_to_the_baseline(client, at, firebase_token, monkeypatch):
-    """Task-5.1: the GA plans the run; if it raises, the proximity matcher plans and the run is logged SEV-2."""
+    """Task-5.1/3.7: the GA plans the run; if it raises, the greedy baseline plans and the run is logged SEV-2."""
     from sqlalchemy import text as sql
     from sqlalchemy.ext.asyncio import create_async_engine
 
@@ -167,11 +167,11 @@ async def test_ga_plans_and_a_ga_failure_falls_back_to_the_baseline(client, at, 
     monkeypatch.setattr(ga, "optimise", boom)
     await make_rider(client, firebase_token, "Sara Ali", ON_ROUTE, time="07:50")
     s = await run(client, driver)
-    assert s["engine"] == "proximity_v0" and s["legs"]["outbound"]["fallback"] is True
+    assert s["engine"] == "greedy_baseline" and s["legs"]["outbound"] == {"engine": "greedy_baseline", "fallback": True, "reason": "error"}
     assert s["riders_assigned"] == 1  # the second rider still gets the remaining seat
     engine = create_async_engine(get_settings().database_url.get_secret_value())
     async with engine.connect() as conn:
-        sev = (await conn.execute(sql("SELECT severity FROM job_runs WHERE summary->>'engine' = 'proximity_v0' "
+        sev = (await conn.execute(sql("SELECT severity FROM job_runs WHERE summary->>'engine' = 'greedy_baseline' "
                                       "ORDER BY started_at DESC LIMIT 1"))).scalar_one()
     await engine.dispose()
     assert sev == "SEV-2"

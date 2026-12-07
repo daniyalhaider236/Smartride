@@ -1,0 +1,26 @@
+{
+  "task_id": "Task-3.7",
+  "task_type": "feature",
+  "status": "complete",
+  "selected_skills": [
+    "codebase-design",
+    "testing-verification"
+  ],
+  "required_artifacts": [
+    "design.md",
+    "verification.md"
+  ],
+  "required_before_edit": [
+    "design.md"
+  ],
+  "files_in_scope": [
+    "services/backend/app/services/optimiser_runner.py",
+    "services/backend/app/services/matching.py",
+    "services/backend/app/domain/matching/ga.py",
+    "services/backend/tests/conftest.py",
+    "services/backend/tests/test_watchdog.py",
+    "services/backend/tests/test_matching.py",
+    "roadmap_wbs.md"
+  ],
+  "requires_graperoot": false
+}
