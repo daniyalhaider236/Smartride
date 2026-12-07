@@ -1,7 +1,8 @@
 """Run the carpool matcher for one service date and leg(s) (Task-3.10, GA from Task-5.1, seat locking from Task-2.5).
 
-The genetic algorithm (`deap_ga_v1`, AIDR-0001) plans the assignment. If it raises, the deterministic proximity
-matcher (`proximity_v0`) plans instead and the run is logged SEV-2 (ADR-0005; the 120 s watchdog is Task-3.7).
+The genetic algorithm (`deap_ga_v1`, AIDR-0001) plans the assignment in a spawned process under a 120 s watchdog
+(Task-3.7). If it crashes, times out or runs out of memory, `greedy_baseline_matcher` plans instead and the run is
+logged SEV-2 with the reason (FR06-04, ADR-0005). The roster commits either way.
 
 Safety invariants (ADR-0002, ADR-0006):
 - Distances are measured on `geography` (metres); 4326 geometry is never buffered by a metre value.
@@ -23,6 +24,7 @@ from app.core.envelope import AppError, ErrorCode
 from app.db.models import DailyRideInstance, JobRun, Trip, TripMember
 from app.domain.commutes import recurrence as rec
 from app.domain.matching import ga, proximity
+from app.services import optimiser_runner
 from app.services.commutes import ensure_rides, lock_due_rides
 
 _DRIVERS = text("""
@@ -75,19 +77,20 @@ FROM (
 log = logging.getLogger(__name__)
 
 
-def _plan(rows, seats_left: dict, service_date: date, leg: str) -> tuple[dict, str, dict]:
-    """GA plan, or the proximity plan if the GA fails. Returns (plan, engine, details for the run summary)."""
+async def _plan(rows, seats_left: dict, service_date: date, leg: str) -> tuple[dict, str, dict]:
+    """GA plan under the watchdog, or the greedy baseline plan. Returns (plan, engine, details for the summary)."""
     pairs = [ga.Pair(r.ride_id, r.driver_id, max(r.overlap_m, 0.0), r.detour_m) for r in rows]
     # Reproducible nightly runs: the same date and leg always evolve from the same seed.
     seed = int(service_date.strftime("%Y%m%d")) * 2 + (leg == "return")
     try:
-        result = ga.optimise(pairs, seats_left, seed=seed)
+        result = await optimiser_runner.run_isolated(pairs, seats_left, seed)
         return result.plan, ga.ENGINE, {"best_fitness": round(result.fitness, 3),
                                         "generations": max(len(result.convergence) - 1, 0)}
-    except Exception:
-        log.exception("GA failed for %s %s; falling back to the proximity matcher", service_date, leg)
-        candidates = [proximity.Candidate(r.ride_id, r.driver_id, r.pickup_time, r.detour_m) for r in rows]
-        return proximity.assign(candidates, seats_left), proximity.ENGINE, {"fallback": True}
+    except Exception as exc:
+        reason = exc.reason if isinstance(exc, optimiser_runner.OptimiserFailed) else "error"
+        # SEV-2 incident: recorded on the job run below; the dispatcher console (Task-4.8) reads it from there.
+        log.warning("GA %s for %s %s (%s); greedy baseline plans instead", reason, service_date, leg, exc)
+        return ga.greedy_baseline_matcher(pairs, seats_left), ga.GREEDY_ENGINE, {"fallback": True, "reason": reason}
 
 
 async def _match_leg(session: AsyncSession, service_date: date, leg: str, run_id: uuid.UUID) -> dict:
@@ -103,7 +106,7 @@ async def _match_leg(session: AsyncSession, service_date: date, leg: str, run_id
                            Trip.status.in_(("planned", "in_progress"))))).scalars()}
     seats_left = {d: (existing[d].capacity - existing[d].active_seats) if d in existing else drivers[d].seats
                   for d in drivers}
-    plan, engine, details = _plan(rows, seats_left, service_date, leg)
+    plan, engine, details = await _plan(rows, seats_left, service_date, leg)
 
     created, assigned, touched = 0, 0, set()
     for ride_id, driver_id in plan.items():
@@ -161,11 +164,11 @@ async def run_matching(session: AsyncSession, service_date: date, legs: list[str
         totals["riders_unassigned"] = res.rowcount or 0
     else:  # advisory run before the lock: leave unplaced riders open so they can still confirm or skip
         totals["riders_unassigned"] = len((await session.execute(select(r.id).where(*left))).all())
-    engine = ga.ENGINE if engines <= {ga.ENGINE} else proximity.ENGINE
+    engine = ga.ENGINE if engines <= {ga.ENGINE} else ga.GREEDY_ENGINE
     summary = {"service_date": service_date.isoformat(), **totals, "engine": engine, "legs": legs_detail}
     run.status, run.summary = "succeeded", summary
     if engine != ga.ENGINE:
-        run.severity = "SEV-2"  # the optimiser failed and the baseline matcher planned (ADR-0005)
+        run.severity = "SEV-2"  # the optimiser failed and the greedy baseline planned (FR06-04, ADR-0005)
     run.finished_at = now
     run.duration_ms = int((clock.monotonic() - started) * 1000)
     await session.flush()

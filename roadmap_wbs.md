@@ -64,7 +64,7 @@ flowchart LR
 | **Task-3.4** | Real-Time Driver Telemetry WebSocket Gateway | Daniyal | `services/backend/app/api/v1/telemetry_ws.py`, Redis `GEOADD` cursor manager | 3 files | DONE (polling, ADR-0010 proposed) |
 | **Task-3.5** | Emergency SOS Dual-Vector API Gateway | Daniyal | `services/backend/app/api/v1/safety_sos.py`, FCM dispatcher | 3 files | PENDING |
 | **Task-3.6** | Dedicated Worker Container & APScheduler | Daniyal | `services/worker/Dockerfile`, `services/worker/app/scheduler.py`, `job_runs` logger | 3 files | DONE (minimal) |
-| **Task-3.7** | GA Failure Watchdog & Greedy Baseline Fallback | Daniyal | `services/worker/app/jobs/final_run.py`, `services/worker/app/jobs/greedy_matcher.py` | 3 files | PENDING |
+| **Task-3.7** | GA Failure Watchdog & Greedy Baseline Fallback | Daniyal | `services/worker/app/jobs/final_run.py`, `services/worker/app/jobs/greedy_matcher.py` | 3 files | DONE (`app/services/optimiser_runner.py`, 2026-12-07) |
 | **Task-3.8** | Durable Outbox Relay & Push Notification Worker| Daniyal | `services/worker/app/jobs/outbox_relay.py`, FCM integration adapter | 3 files | PENDING |
 | **Task-3.9** | Driver Availability API (ADR-0006) | Daniyal | Availability model, router, migration | 3 files | DONE |
 | **Task-3.10** | Prototype Proximity Matcher (ADR-0006) | Daniyal | Simple matcher behind the optimiser interface | 3 files | DONE |

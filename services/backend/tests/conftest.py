@@ -78,3 +78,10 @@ def at(client):
 async def rider(client, firebase_token):
     r = await client.post("/api/v1/auth/exchange-firebase-token", json={"firebase_id_token": firebase_token()})
     return {"Authorization": f"Bearer {r.json()['data']['access_token']}"}
+
+
+@pytest.fixture(autouse=True)
+def ga_in_process(monkeypatch):
+    """Spawning the GA process costs 1-2 s per run; tests run it in-process. test_watchdog.py turns isolation on."""
+    from app.services import optimiser_runner
+    monkeypatch.setattr(optimiser_runner, "ISOLATE", False)
