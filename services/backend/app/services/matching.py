@@ -1,4 +1,7 @@
-"""Run the prototype matcher for one service date and leg(s) (Task-3.10, seat locking from Task-2.5).
+"""Run the carpool matcher for one service date and leg(s) (Task-3.10, GA from Task-5.1, seat locking from Task-2.5).
+
+The genetic algorithm (`deap_ga_v1`, AIDR-0001) plans the assignment. If it raises, the deterministic proximity
+matcher (`proximity_v0`) plans instead and the run is logged SEV-2 (ADR-0005; the 120 s watchdog is Task-3.7).
 
 Safety invariants (ADR-0002, ADR-0006):
 - Distances are measured on `geography` (metres); 4326 geometry is never buffered by a metre value.
@@ -7,6 +10,7 @@ Safety invariants (ADR-0002, ADR-0006):
 - Re-running is safe: rides already on a trip are skipped, an existing trip for the driver/date/leg is reused.
 """
 
+import logging
 import time as clock
 import uuid
 from datetime import date, datetime
@@ -18,7 +22,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from app.core.envelope import AppError, ErrorCode
 from app.db.models import DailyRideInstance, JobRun, Trip, TripMember
 from app.domain.commutes import recurrence as rec
-from app.domain.matching import proximity
+from app.domain.matching import ga, proximity
 from app.services.commutes import ensure_rides, lock_due_rides
 
 _DRIVERS = text("""
@@ -44,7 +48,9 @@ WITH riders AS (
   WHERE r.service_date = :d AND r.leg = :leg AND r.status IN ('scheduled', 'confirmed') AND r.trip_id IS NULL
 ), drivers AS (""" + _DRIVERS.text + """)
 SELECT r.ride_id, dr.driver_id, r.pickup_time,
-       ST_Distance(r.p::geography, dr.line::geography) + ST_Distance(r.d::geography, dr.line::geography) AS detour_m
+       ST_Distance(r.p::geography, dr.line::geography) + ST_Distance(r.d::geography, dr.line::geography) AS detour_m,
+       ST_Length(dr.line::geography)
+         * (ST_LineLocatePoint(dr.line, r.d) - ST_LineLocatePoint(dr.line, r.p)) AS overlap_m
 FROM riders r JOIN drivers dr ON dr.driver_id <> r.rider_id AND dr.ws IS NOT NULL
 WHERE r.pickup_time BETWEEN dr.ws - make_interval(mins => :slack) AND dr.we + make_interval(mins => :slack)
   AND ST_DWithin(r.p::geography, dr.line::geography, :radius)
@@ -66,12 +72,29 @@ FROM (
 """)
 
 
+log = logging.getLogger(__name__)
+
+
+def _plan(rows, seats_left: dict, service_date: date, leg: str) -> tuple[dict, str, dict]:
+    """GA plan, or the proximity plan if the GA fails. Returns (plan, engine, details for the run summary)."""
+    pairs = [ga.Pair(r.ride_id, r.driver_id, max(r.overlap_m, 0.0), r.detour_m) for r in rows]
+    # Reproducible nightly runs: the same date and leg always evolve from the same seed.
+    seed = int(service_date.strftime("%Y%m%d")) * 2 + (leg == "return")
+    try:
+        result = ga.optimise(pairs, seats_left, seed=seed)
+        return result.plan, ga.ENGINE, {"best_fitness": round(result.fitness, 3),
+                                        "generations": max(len(result.convergence) - 1, 0)}
+    except Exception:
+        log.exception("GA failed for %s %s; falling back to the proximity matcher", service_date, leg)
+        candidates = [proximity.Candidate(r.ride_id, r.driver_id, r.pickup_time, r.detour_m) for r in rows]
+        return proximity.assign(candidates, seats_left), proximity.ENGINE, {"fallback": True}
+
+
 async def _match_leg(session: AsyncSession, service_date: date, leg: str, run_id: uuid.UUID) -> dict:
     bit = 1 << service_date.weekday()
-    params = {"d": service_date, "leg": leg, "bit": bit, "radius": proximity.MATCH_RADIUS_M,
+    params = {"d": service_date, "leg": leg, "bit": bit, "radius": ga.MAX_DETOUR_M,
               "slack": proximity.WINDOW_SLACK_MIN}
     rows = (await session.execute(_CANDIDATES, params)).all()
-    candidates = [proximity.Candidate(r.ride_id, r.driver_id, r.pickup_time, r.detour_m) for r in rows]
     drivers = {r.driver_id: r for r in (await session.execute(_DRIVERS, params)).all()}
 
     # Seats left = offered seats minus seats already taken on an existing trip for this date and leg.
@@ -80,7 +103,7 @@ async def _match_leg(session: AsyncSession, service_date: date, leg: str, run_id
                            Trip.status.in_(("planned", "in_progress"))))).scalars()}
     seats_left = {d: (existing[d].capacity - existing[d].active_seats) if d in existing else drivers[d].seats
                   for d in drivers}
-    plan = proximity.assign(candidates, seats_left)
+    plan, engine, details = _plan(rows, seats_left, service_date, leg)
 
     created, assigned, touched = 0, 0, set()
     for ride_id, driver_id in plan.items():
@@ -108,7 +131,7 @@ async def _match_leg(session: AsyncSession, service_date: date, leg: str, run_id
         touched.add(trip.id)
     for trip_id in touched:
         await session.execute(_REORDER, {"trip": trip_id})
-    return {"trips_created": created, "riders_assigned": assigned}
+    return {"trips_created": created, "riders_assigned": assigned, "engine": engine, "details": details}
 
 
 async def run_matching(session: AsyncSession, service_date: date, legs: list[str], now: datetime,
@@ -123,10 +146,13 @@ async def run_matching(session: AsyncSession, service_date: date, legs: list[str
     session.add(run)
     await session.flush()
     totals = {"trips_created": 0, "riders_assigned": 0, "riders_unassigned": 0}
+    engines, legs_detail = set(), {}
     for leg in legs:
         got = await _match_leg(session, service_date, leg, run.id)
         totals["trips_created"] += got["trips_created"]
         totals["riders_assigned"] += got["riders_assigned"]
+        engines.add(got["engine"])
+        legs_detail[leg] = {"engine": got["engine"], **got["details"]}
     r = DailyRideInstance
     left = (r.service_date == service_date, r.leg.in_(legs), r.trip_id.is_(None),
             r.status.in_(("scheduled", "confirmed")))
@@ -135,8 +161,11 @@ async def run_matching(session: AsyncSession, service_date: date, legs: list[str
         totals["riders_unassigned"] = res.rowcount or 0
     else:  # advisory run before the lock: leave unplaced riders open so they can still confirm or skip
         totals["riders_unassigned"] = len((await session.execute(select(r.id).where(*left))).all())
-    summary = {"service_date": service_date.isoformat(), **totals, "engine": proximity.ENGINE}
+    engine = ga.ENGINE if engines <= {ga.ENGINE} else proximity.ENGINE
+    summary = {"service_date": service_date.isoformat(), **totals, "engine": engine, "legs": legs_detail}
     run.status, run.summary = "succeeded", summary
+    if engine != ga.ENGINE:
+        run.severity = "SEV-2"  # the optimiser failed and the baseline matcher planned (ADR-0005)
     run.finished_at = now
     run.duration_ms = int((clock.monotonic() - started) * 1000)
     await session.flush()

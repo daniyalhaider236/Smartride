@@ -75,7 +75,7 @@ async def test_on_route_rider_matched_and_seats_respected(client, at, firebase_t
     far = await make_rider(client, firebase_token, "Omar", LIBERTY)
 
     s = await run(client, driver)
-    assert s["engine"] == "proximity_v0" and s["trips_created"] == 1 and s["riders_assigned"] == 1
+    assert s["engine"] == "deap_ga_v1" and s["trips_created"] == 1 and s["riders_assigned"] == 1
     assert s["riders_unassigned"] == 2  # one seat only; Liberty is off-route. Before the lock they stay open.
 
     trips = (await client.get(f"/api/v1/trips?date={SUNDAY}", headers=driver)).json()["data"]
@@ -145,3 +145,33 @@ async def test_past_date_rejected(client, at, firebase_token):
     h = await login(client, firebase_token, "X")
     r = await client.post("/api/v1/dev/matching/run", json={"service_date": "2026-12-01"}, headers=h)
     assert r.status_code == 422
+
+
+async def test_ga_plans_and_a_ga_failure_falls_back_to_the_baseline(client, at, firebase_token, monkeypatch):
+    """Task-5.1: the GA plans the run; if it raises, the proximity matcher plans and the run is logged SEV-2."""
+    from sqlalchemy import text as sql
+    from sqlalchemy.ext.asyncio import create_async_engine
+
+    from app.core.config import get_settings
+    from app.domain.matching import ga
+
+    at(SAT_MORNING)
+    driver = await make_driver(client, firebase_token, "Bilal Ahmed", seats=2)
+    await make_rider(client, firebase_token, "Ayesha Khan", ON_ROUTE)
+    s = await run(client, driver)
+    assert s["engine"] == "deap_ga_v1" and s["legs"]["outbound"]["generations"] == 0  # one rider: solved exactly
+
+    def boom(*a, **k):
+        raise RuntimeError("optimiser crashed")
+
+    monkeypatch.setattr(ga, "optimise", boom)
+    await make_rider(client, firebase_token, "Sara Ali", ON_ROUTE, time="07:50")
+    s = await run(client, driver)
+    assert s["engine"] == "proximity_v0" and s["legs"]["outbound"]["fallback"] is True
+    assert s["riders_assigned"] == 1  # the second rider still gets the remaining seat
+    engine = create_async_engine(get_settings().database_url.get_secret_value())
+    async with engine.connect() as conn:
+        sev = (await conn.execute(sql("SELECT severity FROM job_runs WHERE summary->>'engine' = 'proximity_v0' "
+                                      "ORDER BY started_at DESC LIMIT 1"))).scalar_one()
+    await engine.dispose()
+    assert sev == "SEV-2"

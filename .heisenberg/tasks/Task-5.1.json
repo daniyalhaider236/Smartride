@@ -1,0 +1,26 @@
+{
+  "task_id": "Task-5.1",
+  "task_type": "feature",
+  "status": "complete",
+  "selected_skills": [
+    "codebase-design",
+    "testing-verification"
+  ],
+  "required_artifacts": [
+    "design.md",
+    "verification.md"
+  ],
+  "required_before_edit": [
+    "design.md"
+  ],
+  "files_in_scope": [
+    "services/backend/app/domain/matching/ga.py",
+    "services/backend/app/services/matching.py",
+    "services/backend/pyproject.toml",
+    "services/backend/tests/test_ga.py",
+    "services/backend/tests/test_matching.py",
+    "docs/DEPENDENCIES.md",
+    "roadmap_wbs.md"
+  ],
+  "requires_graperoot": false
+}
