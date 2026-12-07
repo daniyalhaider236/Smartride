@@ -40,8 +40,18 @@ class IStorageProvider(Protocol):
     async def presign_download(self, key: str, expires_s: int = 900) -> str: ...
 
 
+class PushTokenInvalid(Exception):
+    """The device token is no longer valid (app removed, token rotated); delete it, do not retry."""
+
+
+class PushFailed(Exception):
+    """Sending failed for now (network, quota, provider outage); retry later."""
+
+
 class INotificationProvider(Protocol):
-    async def send_push(self, user_id: str, title: str, body: str, data: dict[str, str] | None = None) -> None: ...
+    """Sends one high-priority push to one device token (Task-3.8; FR14-02). FCM in production, a fake in tests."""
+
+    async def send(self, token: str, title: str, body: str, data: dict[str, str]) -> None: ...
 
 
 class ISMSProvider(Protocol):

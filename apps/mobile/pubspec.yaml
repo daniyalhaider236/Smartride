@@ -46,6 +46,7 @@ dependencies:
   firebase_auth: ^7.1.0
   maplibre_gl: ^0.28.1
   location: ^10.2.0
+  firebase_messaging: ^17.1.0
 
 dev_dependencies:
   flutter_test:

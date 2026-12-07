@@ -49,8 +49,11 @@ import 'package:smartride_api/src/model/matching_run_result.dart';
 import 'package:smartride_api/src/model/member_status.dart';
 import 'package:smartride_api/src/model/meta.dart';
 import 'package:smartride_api/src/model/place.dart';
+import 'package:smartride_api/src/model/push_token_registered.dart';
+import 'package:smartride_api/src/model/push_token_request.dart';
 import 'package:smartride_api/src/model/raise_sos201_response.dart';
 import 'package:smartride_api/src/model/refresh_request.dart';
+import 'package:smartride_api/src/model/register_push_token200_response.dart';
 import 'package:smartride_api/src/model/ride_instance.dart';
 import 'package:smartride_api/src/model/ride_status.dart';
 import 'package:smartride_api/src/model/role.dart';
@@ -110,8 +113,11 @@ part 'serializers.g.dart';
   MemberStatus,
   Meta,
   Place,
+  PushTokenRegistered,
+  PushTokenRequest,
   RaiseSos201Response,
   RefreshRequest,
+  RegisterPushToken200Response,
   RideInstance,
   RideStatus,
   Role,

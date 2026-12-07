@@ -24,7 +24,7 @@ from app.core.envelope import AppError, ErrorCode
 from app.db.models import DailyRideInstance, JobRun, Trip, TripMember
 from app.domain.commutes import recurrence as rec
 from app.domain.matching import ga, proximity
-from app.services import optimiser_runner
+from app.services import optimiser_runner, outbox
 from app.services.commutes import ensure_rides, lock_due_rides
 
 _DRIVERS = text("""
@@ -162,6 +162,8 @@ async def run_matching(session: AsyncSession, service_date: date, legs: list[str
     if rec.is_locked(service_date, now):
         res = await session.execute(update(r).where(*left).values(status="unassigned"))
         totals["riders_unassigned"] = res.rowcount or 0
+        # Binding run: queue the assignment notice in this transaction (FR14-02; sent after commit).
+        totals["notices_queued"] = await outbox.assignment_notices(session, service_date, legs)
     else:  # advisory run before the lock: leave unplaced riders open so they can still confirm or skip
         totals["riders_unassigned"] = len((await session.execute(select(r.id).where(*left))).all())
     engine = ga.ENGINE if engines <= {ga.ENGINE} else ga.GREEDY_ENGINE

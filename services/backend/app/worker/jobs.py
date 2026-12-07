@@ -14,6 +14,7 @@ from app.core.db import get_sessionmaker
 from app.db.models import JobRun
 from app.domain.commutes.recurrence import local_today
 from app.services.commutes import ensure_rides, lock_due_rides
+from app.services import outbox, relay
 from app.services.matching import run_matching
 
 log = logging.getLogger("smartride.worker")
@@ -37,6 +38,7 @@ async def _run(name: str, body, now: datetime | None = None) -> dict | None:
             result = await body(session, now)
             await session.commit()
         log.info("%s ok: %s", name, result)
+        await relay_outbox()  # notifications this job queued go out now, after its commit
         return result
     except Exception:
         log.exception("%s failed", name)
@@ -48,7 +50,8 @@ async def generate_rides(now: datetime | None = None):
     async def body(session, now):
         tomorrow = local_today(now) + timedelta(days=1)
         await ensure_rides(session, None, tomorrow, tomorrow, now)
-        return {"service_date": tomorrow.isoformat()}
+        reminders = await outbox.confirm_reminders(session, tomorrow)  # FR14-02 20:00 push, sent after commit
+        return {"service_date": tomorrow.isoformat(), "reminders_queued": reminders}
     return await _run("generate_rides", body, now)
 
 
@@ -64,6 +67,20 @@ async def nightly_matching(now: datetime | None = None):
         return await run_matching(session, tomorrow, ["outbound", "return"], now, job_name="matching_nightly")
     return await _run("matching_nightly", body, now)
 
+
+async def relay_outbox():
+    """Send committed outbox notifications (Task-3.8). Runs every RELAY_EVERY_S and after each nightly job."""
+    try:
+        out = await relay.run_relay()
+        if any(out.values()):
+            log.info("relay: %s", out)
+        return out
+    except Exception:
+        log.exception("relay pass failed; next pass retries")
+        return None
+
+
+RELAY_EVERY_S = 10
 
 # (job, hour, minute) in Asia/Karachi
 SCHEDULE = [(generate_rides, 20, 0), (lock_rides, 22, 0), (nightly_matching, 22, 15)]

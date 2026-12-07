@@ -1,7 +1,7 @@
 openapi: 3.0.3
 info:
   title: SmartRide Prototype API
-  version: 0.1.4
+  version: 0.1.5
   description: >
     Contract for the 30% prototype journey (ADR-0006). Every JSON response is
     wrapped in SuccessEnvelope or ErrorEnvelope (ADR-0001). Real-time messages
@@ -114,6 +114,23 @@ paths:
         "200": { $ref: "#/components/responses/AccountDeletedResponse" }
         "401": { $ref: "#/components/responses/Error" }
         "409": { $ref: "#/components/responses/Error" }
+
+  /api/v1/me/push-token:
+    put:
+      tags: [profile]
+      operationId: registerPushToken
+      description: >
+        Registers or refreshes this device's FCM token so the account receives high-priority notifications
+        (20:00 confirmation, 22:30 assignment notice, safety alerts; FR14-02). Removed on logout and account deletion.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/PushTokenRequest" }
+      responses:
+        "200": { $ref: "#/components/responses/PushTokenResponse" }
+        "401": { $ref: "#/components/responses/Error" }
+        "422": { $ref: "#/components/responses/Error" }
 
   /api/v1/me/driver-profile:
     get:
@@ -558,6 +575,17 @@ components:
               - type: object
                 properties:
                   data: { $ref: "#/components/schemas/RideInstance" }
+    PushTokenResponse:
+      description: Push token registered
+      content:
+        application/json:
+          schema:
+            allOf:
+              - $ref: "#/components/schemas/SuccessEnvelope"
+              - type: object
+                properties:
+                  data: { $ref: "#/components/schemas/PushTokenRegistered" }
+
     AccountDeletedResponse:
       description: Account deleted
       content:
@@ -926,6 +954,21 @@ components:
         lat: { type: number, format: double, minimum: -90, maximum: 90, nullable: true }
         lng: { type: number, format: double, minimum: -180, maximum: 180, nullable: true }
         event_time: { type: string, format: date-time, nullable: true }
+
+    PushTokenRequest:
+      type: object
+      additionalProperties: false
+      required: [device_id, token]
+      properties:
+        device_id: { type: string, minLength: 1, maxLength: 64 }
+        token: { type: string, minLength: 1, maxLength: 4096 }
+        platform: { type: string, enum: [android, ios], default: android }
+
+    PushTokenRegistered:
+      type: object
+      required: [registered]
+      properties:
+        registered: { type: boolean }
 
     AccountDeleted:
       type: object

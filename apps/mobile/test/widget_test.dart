@@ -13,7 +13,7 @@ void main() {
   testWidgets('signed-out user lands on the welcome screen', (tester) async {
     await tester.pumpWidget(ProviderScope(
       overrides: [sessionProvider.overrideWith(_FakeSession.new)],
-      child: const SmartRideApp(),
+      child: const SmartRideApp(registerForPush: false),
     ));
     await tester.pump(const Duration(seconds: 1));
     expect(find.text('Same route. Shared seats. Every day.'), findsOneWidget); // still on the opening screen
