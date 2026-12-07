@@ -1,0 +1,27 @@
+{
+  "task_id": "Task-5.2",
+  "task_type": "feature",
+  "status": "complete",
+  "selected_skills": [
+    "codebase-design",
+    "testing-verification"
+  ],
+  "required_artifacts": [
+    "design.md",
+    "verification.md"
+  ],
+  "required_before_edit": [
+    "design.md"
+  ],
+  "files_in_scope": [
+    "services/backend/app/domain/matching/ga.py",
+    "services/backend/app/domain/matching/benchmark.py",
+    "services/backend/tests/test_benchmark.py",
+    "services/backend/pyproject.toml",
+    "docs/evaluation/ga-benchmark/",
+    "docs/DEPENDENCIES.md",
+    "roadmap_wbs.md",
+    "services/backend/tests/test_ga.py"
+  ],
+  "requires_graperoot": false
+}
