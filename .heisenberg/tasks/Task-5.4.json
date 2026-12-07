@@ -1,0 +1,29 @@
+{
+  "task_id": "Task-5.4",
+  "task_type": "feature",
+  "status": "complete",
+  "selected_skills": [
+    "codebase-design",
+    "testing-verification"
+  ],
+  "required_artifacts": [
+    "design.md",
+    "verification.md"
+  ],
+  "required_before_edit": [
+    "design.md"
+  ],
+  "files_in_scope": [
+    "services/backend/app/domain/safety/",
+    "services/backend/app/services/anomalies.py",
+    "services/backend/app/services/tracking.py",
+    "services/backend/app/db/models.py",
+    "services/backend/migrations/versions/",
+    "services/backend/tests/test_corridor.py",
+    "services/backend/tests/test_anomalies.py",
+    "services/backend/tests/conftest.py",
+    "docs/evaluation/anomaly-detection/",
+    "roadmap_wbs.md"
+  ],
+  "requires_graperoot": false
+}
