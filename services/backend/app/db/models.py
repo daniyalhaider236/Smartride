@@ -315,12 +315,18 @@ class Outbox(Base):
 
     __tablename__ = "outbox"
     __table_args__ = (
-        CheckConstraint("kind IN ('confirm_reminder','assignment','safety_alert')", name="ck_outbox_kind"),
+        CheckConstraint("kind IN ('confirm_reminder','assignment','safety_alert','sos_alert','sos_sms')",
+                        name="ck_outbox_kind"),
         CheckConstraint("status IN ('pending','sent','no_device','expired','dead')", name="ck_outbox_status"),
+        CheckConstraint("(channel = 'push' AND user_id IS NOT NULL) OR (channel = 'sms' AND phone IS NOT NULL)",
+                        name="ck_outbox_recipient"),
         Index("idx_outbox_due", "status", "next_attempt_at"),
     )
     id: Mapped[uuid.UUID] = _id()
-    user_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"), nullable=False, index=True)
+    # Push goes to an account; SMS (Task-3.5) goes to a phone number that may not be a SmartRide account.
+    channel: Mapped[str] = mapped_column(String(5), nullable=False, server_default="push")
+    user_id: Mapped[uuid.UUID | None] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"), index=True)
+    phone: Mapped[str | None] = mapped_column(String(20))
     kind: Mapped[str] = mapped_column(String(20), nullable=False)
     title: Mapped[str] = mapped_column(String(120), nullable=False)
     body: Mapped[str] = mapped_column(String(400), nullable=False)
@@ -348,3 +354,19 @@ class PushToken(Base):
     updated_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True), server_default=func.now(), onupdate=func.now(), nullable=False
     )
+
+
+class EmergencyContact(Base):
+    """People told when this user raises an SOS (Task-3.5, FR12-02/03). At most 3 per user; order = position."""
+
+    __tablename__ = "emergency_contacts"
+    __table_args__ = (
+        CheckConstraint("position BETWEEN 1 AND 3", name="ck_emergency_contacts_position"),
+        UniqueConstraint("user_id", "position", name="uq_emergency_contacts_user_position"),
+    )
+    id: Mapped[uuid.UUID] = _id()
+    user_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"), nullable=False, index=True)
+    position: Mapped[int] = mapped_column(SmallInteger, nullable=False)
+    name: Mapped[str] = mapped_column(String(40), nullable=False)
+    phone_e164: Mapped[str] = mapped_column(String(20), nullable=False)
+    created_at: Mapped[datetime] = _created()

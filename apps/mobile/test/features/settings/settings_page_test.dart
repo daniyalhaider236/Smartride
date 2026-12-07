@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:smartride/core/theme/app_theme.dart';
 import 'package:smartride/core/theme/appearance.dart';
+import 'package:smartride/features/safety/data/emergency_contacts_repository.dart';
 import 'package:smartride/features/settings/presentation/settings_page.dart';
 
 void main() {
@@ -10,7 +11,8 @@ void main() {
     tester.view.physicalSize = const Size(1080, 2400);
     tester.view.devicePixelRatio = 2.625;
     addTearDown(tester.view.reset);
-    final container = ProviderContainer();
+    // No server in a widget test: the emergency contacts card gets an empty list.
+    final container = ProviderContainer(overrides: [emergencyContactsProvider.overrideWith((ref) async => const [])]);
     addTearDown(container.dispose);
     await tester.pumpWidget(UncontrolledProviderScope(
       container: container,

@@ -96,3 +96,5 @@ def relay_off(monkeypatch):
     async def nothing():
         return {}
     monkeypatch.setattr(relay, "run_relay", nothing)
+    from app.worker import jobs
+    monkeypatch.setattr(jobs, "relay_outbox", nothing)  # also skips SOS escalation over development data

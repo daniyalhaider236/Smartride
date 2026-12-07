@@ -8,12 +8,12 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.adapters.ports import IIdentityProvider
 from app.api.deps import current_user, get_identity_provider, get_now, request_id
-from app.api.v1.schemas import (DriverProfileInput, DriverProfileOut, PushTokenRequest, UpdateMeRequest, UserOut,
-                                VehicleIO)
+from app.api.v1.schemas import (DriverProfileInput, DriverProfileOut, EmergencyContactsInput, PushTokenRequest,
+                                UpdateMeRequest, UserOut, VehicleIO)
 from app.core.db import get_session
 from app.core.envelope import AppError, ErrorCode, success_body
 from app.db.models import DriverProfile, User
-from app.services import accounts
+from app.services import accounts, contacts
 
 router = APIRouter(prefix="/me", tags=["profile"])
 log = logging.getLogger(__name__)
@@ -65,6 +65,22 @@ async def put_push_token(body: PushTokenRequest, request: Request, user: User = 
     await accounts.save_push_token(session, user, body.device_id, body.token, body.platform)
     await session.commit()
     return success_body({"registered": True}, request_id(request))
+
+
+@router.get("/emergency-contacts")
+async def get_emergency_contacts(request: Request, user: User = Depends(current_user),
+                                 session: AsyncSession = Depends(get_session)):
+    """People told when you raise an SOS (Task-3.5, FR12)."""
+    return success_body(await contacts.list_contacts(session, user), request_id(request))
+
+
+@router.put("/emergency-contacts")
+async def put_emergency_contacts(body: EmergencyContactsInput, request: Request, user: User = Depends(current_user),
+                                 session: AsyncSession = Depends(get_session)):
+    """Replace the whole list (at most 3, in order)."""
+    data = await contacts.replace_contacts(session, user, [c.model_dump() for c in body.contacts])
+    await session.commit()
+    return success_body(data, request_id(request))
 
 
 def _profile_out(profile: DriverProfile, vehicle) -> dict:

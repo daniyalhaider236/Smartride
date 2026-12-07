@@ -13,5 +13,6 @@ api_router.include_router(rides.router)
 api_router.include_router(availability.router)
 api_router.include_router(trips.router)
 api_router.include_router(safety.router)
+api_router.include_router(safety.track_router)
 if get_settings().is_development:
     api_router.include_router(dev.router)

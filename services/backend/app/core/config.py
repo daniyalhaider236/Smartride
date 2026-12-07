@@ -30,6 +30,11 @@ class Settings(BaseSettings):
     firebase_service_account_json: str | None = None
     map_style_url: str | None = None
 
+    # Task-3.5: base of the public live-tracking link sent in SOS messages, and the server-side SMS provider for
+    # SOS texts to emergency contacts (none chosen yet: SMS rows wait in the outbox and expire after an hour).
+    public_base_url: str = "http://localhost:8000"
+    sms_provider: str | None = None
+
     timezone: str = "Asia/Karachi"
 
     @property

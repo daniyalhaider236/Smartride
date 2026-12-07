@@ -1,7 +1,7 @@
 openapi: 3.0.3
 info:
   title: SmartRide Prototype API
-  version: 0.1.5
+  version: 0.1.6
   description: >
     Contract for the 30% prototype journey (ADR-0006). Every JSON response is
     wrapped in SuccessEnvelope or ErrorEnvelope (ADR-0001). Real-time messages
@@ -131,6 +131,53 @@ paths:
         "200": { $ref: "#/components/responses/PushTokenResponse" }
         "401": { $ref: "#/components/responses/Error" }
         "422": { $ref: "#/components/responses/Error" }
+
+  /api/v1/me/emergency-contacts:
+    get:
+      tags: [profile]
+      operationId: getEmergencyContacts
+      responses:
+        "200": { $ref: "#/components/responses/EmergencyContactsResponse" }
+        "401": { $ref: "#/components/responses/Error" }
+    put:
+      tags: [profile]
+      operationId: putEmergencyContacts
+      description: Replaces the list of people told when you raise an SOS (at most 3, in order; FR12).
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/EmergencyContactsInput" }
+      responses:
+        "200": { $ref: "#/components/responses/EmergencyContactsResponse" }
+        "401": { $ref: "#/components/responses/Error" }
+        "422": { $ref: "#/components/responses/Error" }
+
+  /api/v1/safety/sos/{alert_id}/safe:
+    post:
+      tags: [safety]
+      operationId: sosSafe
+      description: The reporter is safe (FR12-03 countdown). Resolves the alert and stops texts not yet sent.
+      parameters:
+        - { name: alert_id, in: path, required: true, schema: { type: string, minLength: 8, maxLength: 64 } }
+      responses:
+        "200": { $ref: "#/components/responses/SosResponse" }
+        "401": { $ref: "#/components/responses/Error" }
+        "404": { $ref: "#/components/responses/Error" }
+
+  /api/v1/track/{alert_id}:
+    get:
+      tags: [safety]
+      operationId: trackSos
+      security: []
+      description: >
+        Public, no sign-in: what an SOS live-tracking link shows (who, where it was raised, the car's latest
+        position, safe or escalated). Active for 24 h after the SOS. The page itself is served at /t/{alert_id}.
+      parameters:
+        - { name: alert_id, in: path, required: true, schema: { type: string, minLength: 8, maxLength: 64 } }
+      responses:
+        "200": { $ref: "#/components/responses/SosTrackingResponse" }
+        "404": { $ref: "#/components/responses/Error" }
 
   /api/v1/me/driver-profile:
     get:
@@ -416,9 +463,10 @@ paths:
       tags: [safety]
       operationId: raiseSos
       description: >
-        Saves an SOS alert (prototype slice of Task-4.7). The alert is committed before anything else happens
-        (persist-before-fanout). Delivery to contacts is deferred by ADR-0006, so notified is false.
-        Repeating the same client_event_id returns the saved alert (200) instead of creating another.
+        Saves an SOS alert and, in the same transaction, queues the fanout to the reporter's emergency contacts
+        (push to contacts with a SmartRide account, SMS to all; FR12-02). Sent only after commit
+        (persist-before-fanout). client_event_id is a random UUID made on the phone; it is also the id in the
+        live-tracking link the phone texts itself (Vector 2). Repeating it returns the saved alert (200).
       requestBody:
         required: true
         content:
@@ -575,6 +623,30 @@ components:
               - type: object
                 properties:
                   data: { $ref: "#/components/schemas/RideInstance" }
+    EmergencyContactsResponse:
+      description: Emergency contacts
+      content:
+        application/json:
+          schema:
+            allOf:
+              - $ref: "#/components/schemas/SuccessEnvelope"
+              - type: object
+                properties:
+                  data:
+                    type: array
+                    items: { $ref: "#/components/schemas/EmergencyContact" }
+
+    SosTrackingResponse:
+      description: Live SOS view
+      content:
+        application/json:
+          schema:
+            allOf:
+              - $ref: "#/components/schemas/SuccessEnvelope"
+              - type: object
+                properties:
+                  data: { $ref: "#/components/schemas/SosTracking" }
+
     PushTokenResponse:
       description: Push token registered
       content:
@@ -955,6 +1027,43 @@ components:
         lng: { type: number, format: double, minimum: -180, maximum: 180, nullable: true }
         event_time: { type: string, format: date-time, nullable: true }
 
+    EmergencyContact:
+      type: object
+      additionalProperties: false
+      required: [name, phone_e164]
+      properties:
+        name: { type: string, minLength: 1, maxLength: 40 }
+        phone_e164: { type: string, minLength: 8, maxLength: 16, example: "+923001234567" }
+
+    EmergencyContactsInput:
+      type: object
+      additionalProperties: false
+      required: [contacts]
+      properties:
+        contacts:
+          type: array
+          maxItems: 3
+          items: { $ref: "#/components/schemas/EmergencyContact" }
+
+    SosTracking:
+      type: object
+      required: [name, status, safe, escalated, raised_at]
+      properties:
+        name: { type: string }
+        status: { type: string, enum: [NEW, ACKNOWLEDGED, INVESTIGATING, RESOLVED] }
+        safe: { type: boolean }
+        escalated: { type: boolean }
+        raised_at: { type: string, format: date-time }
+        sos_location: { $ref: "#/components/schemas/GeoPoint" }
+        vehicle:
+          type: object
+          nullable: true
+          properties:
+            lat: { type: number }
+            lng: { type: number }
+            at: { type: string, format: date-time }
+            trip_status: { type: string, nullable: true }
+
     PushTokenRequest:
       type: object
       additionalProperties: false
@@ -987,7 +1096,9 @@ components:
         location: { $ref: "#/components/schemas/GeoPoint" }
         event_time: { type: string, format: date-time, nullable: true }
         created_at: { type: string, format: date-time }
-        notified: { type: boolean, description: Always false in the prototype }
+        notified: { type: boolean, description: True when at least one emergency contact was queued }
+        escalated: { type: boolean, description: Not reported safe within 30 s (FR12-03) }
+        tracking_url: { type: string, description: Public live-tracking link for this alert (24 h) }
 
     SimulateRequest:
       type: object

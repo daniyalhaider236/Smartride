@@ -29,11 +29,13 @@ def _hhmm(t: time | None) -> str:
     return t.strftime("%H:%M") if t else "--:--"
 
 
-async def enqueue(session: AsyncSession, user_id: uuid.UUID, kind: str, title: str, body: str, dedup_key: str,
-                  data: dict | None = None, expires_at: datetime | None = None) -> bool:
-    """Add one notification for `user_id`. Returns False when the same dedup_key was already queued."""
+async def enqueue(session: AsyncSession, user_id: uuid.UUID | None, kind: str, title: str, body: str, dedup_key: str,
+                  data: dict | None = None, expires_at: datetime | None = None, *, channel: str = "push",
+                  phone: str | None = None) -> bool:
+    """Add one notification: a push to `user_id`, or (channel "sms") a text to `phone`.
+    Returns False when the same dedup_key was already queued."""
     res = await session.execute(insert(Outbox).values(
-        id=uuid.uuid4(), user_id=user_id, kind=kind, title=title[:120], body=body[:400],
+        id=uuid.uuid4(), channel=channel, user_id=user_id, phone=phone, kind=kind, title=title[:120], body=body[:400],
         data={"kind": kind, **(data or {})}, dedup_key=dedup_key, expires_at=expires_at,
     ).on_conflict_do_nothing(index_elements=["dedup_key"]).returning(Outbox.id))
     queued = res.first() is not None
@@ -126,4 +128,33 @@ async def assignment_notices(session: AsyncSession, service_date: date, legs: li
         n += await enqueue(session, driver, "assignment", f"Your trips for {day_label(service_date)}", " ".join(parts),
                            f"assignment:{service_date}:{key_legs}:{driver}",
                            {"service_date": service_date.isoformat(), "route": "/trips"}, expires)
+    return n
+
+
+SOS_SMS_TTL = timedelta(hours=1)
+
+
+async def sos_fanout(session: AsyncSession, reporter: User, event_id: uuid.UUID, alert_id: str, link: str,
+                     when: datetime) -> int:
+    """Vector 1 of the SOS (FR12-02): queue, in the SOS transaction, a push to every emergency contact who has a
+    SmartRide account and a text to every contact. Nothing more is needed from the rider."""
+    from app.db.models import EmergencyContact  # local import keeps the module order simple
+
+    contacts = (await session.execute(select(EmergencyContact).where(EmergencyContact.user_id == reporter.id)
+                                      .order_by(EmergencyContact.position))).scalars().all()
+    name = first_name(reporter) or "A SmartRide rider"
+    local = when.astimezone(rec.PKT).strftime("%H:%M")
+    text = f"SOS from {name} on SmartRide at {local}. Live location: {link} . Call them, or police on 15."
+    accounts = {u.phone_e164: u.id for u in (await session.execute(select(User).where(
+        User.phone_e164.in_([c.phone_e164 for c in contacts]), User.is_active.is_(True),
+        User.id != reporter.id))).scalars()}
+    n = 0
+    for c in contacts:
+        if c.phone_e164 in accounts:
+            n += await enqueue(session, accounts[c.phone_e164], "sos_alert", f"SOS from {name}",
+                               f"{name} raised an SOS at {local}. Open the live location and call them.",
+                               f"sos:{event_id}:push:{c.phone_e164}", {"alert_id": alert_id, "link": link},
+                               when + SOS_SMS_TTL)
+        n += await enqueue(session, None, "sos_sms", f"SOS from {name}", text, f"sos:{event_id}:sms:{c.phone_e164}",
+                           {"alert_id": alert_id}, when + SOS_SMS_TTL, channel="sms", phone=c.phone_e164)
     return n

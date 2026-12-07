@@ -48,6 +48,12 @@ class PushFailed(Exception):
     """Sending failed for now (network, quota, provider outage); retry later."""
 
 
+class ISmsProvider(Protocol):
+    """Sends one text message (Task-3.5, SOS to emergency contacts). Raises PushFailed to retry."""
+
+    async def send_sms(self, phone_e164: str, text: str) -> None: ...
+
+
 class INotificationProvider(Protocol):
     """Sends one high-priority push to one device token (Task-3.8; FR14-02). FCM in production, a fake in tests."""
 

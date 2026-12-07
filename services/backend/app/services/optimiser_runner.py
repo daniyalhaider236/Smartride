@@ -10,6 +10,7 @@ including `MemoryError`). The caller then plans with the greedy baseline and log
 
 import asyncio
 import multiprocessing as mp
+import time
 import uuid
 
 from app.domain.matching import ga
@@ -56,8 +57,16 @@ def _run_blocking(target, pairs, seats_left, seed, timeout_s: float) -> ga.Resul
     proc.start()
     child.close()  # the parent keeps only its reading end, so a dead child shows up as EOF
     try:
-        if not parent.poll(timeout_s):
-            raise OptimiserFailed("timeout", f"no result after {timeout_s:g} s")
+        # Wait in short steps so a process that dies before answering (crash at start-up, killed for memory) is
+        # reported at once instead of after the whole watchdog (found on 2026-12-08: a child that could not start
+        # was only noticed at 120 s, because a pipe whose writer never started does not report end-of-file).
+        deadline = time.monotonic() + timeout_s
+        while not parent.poll(0.25):
+            if not proc.is_alive() and not parent.poll(0):
+                proc.join(5)
+                raise OptimiserFailed("crash", f"process exited with code {proc.exitcode} before answering")
+            if time.monotonic() >= deadline:
+                raise OptimiserFailed("timeout", f"no result after {timeout_s:g} s")
         try:
             msg = parent.recv()
         except EOFError:

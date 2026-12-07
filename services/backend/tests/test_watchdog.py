@@ -87,3 +87,12 @@ async def test_timeout_in_a_matching_run_commits_the_greedy_roster_as_sev2(clien
                                        "= 'timeout' ORDER BY started_at DESC LIMIT 1"))).scalar_one()
     await engine.dispose()
     assert sev == "SEV-2"
+
+
+async def test_a_process_that_dies_at_once_is_reported_without_waiting_for_the_watchdog(isolated):
+    """Regression (2026-12-08): a child that dies before answering must not cost the whole 120 s."""
+    pairs, seats = roster()
+    started = time.monotonic()
+    with pytest.raises(runner.OptimiserFailed) as err:
+        await runner.run_isolated(pairs, seats, SEED, timeout_s=60, target=killed)
+    assert err.value.reason == "crash" and time.monotonic() - started < 20

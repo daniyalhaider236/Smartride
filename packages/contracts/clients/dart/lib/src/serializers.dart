@@ -24,6 +24,8 @@ import 'package:smartride_api/src/model/create_commute201_response.dart';
 import 'package:smartride_api/src/model/delete_me200_response.dart';
 import 'package:smartride_api/src/model/driver_profile.dart';
 import 'package:smartride_api/src/model/driver_profile_input.dart';
+import 'package:smartride_api/src/model/emergency_contact.dart';
+import 'package:smartride_api/src/model/emergency_contacts_input.dart';
 import 'package:smartride_api/src/model/error_code.dart';
 import 'package:smartride_api/src/model/error_envelope.dart';
 import 'package:smartride_api/src/model/error_envelope_error.dart';
@@ -32,6 +34,7 @@ import 'package:smartride_api/src/model/firebase_exchange_request.dart';
 import 'package:smartride_api/src/model/geo_point.dart';
 import 'package:smartride_api/src/model/get_availability200_response.dart';
 import 'package:smartride_api/src/model/get_driver_profile200_response.dart';
+import 'package:smartride_api/src/model/get_emergency_contacts200_response.dart';
 import 'package:smartride_api/src/model/get_health200_response.dart';
 import 'package:smartride_api/src/model/get_me200_response.dart';
 import 'package:smartride_api/src/model/get_trip200_response.dart';
@@ -51,7 +54,6 @@ import 'package:smartride_api/src/model/meta.dart';
 import 'package:smartride_api/src/model/place.dart';
 import 'package:smartride_api/src/model/push_token_registered.dart';
 import 'package:smartride_api/src/model/push_token_request.dart';
-import 'package:smartride_api/src/model/raise_sos201_response.dart';
 import 'package:smartride_api/src/model/refresh_request.dart';
 import 'package:smartride_api/src/model/register_push_token200_response.dart';
 import 'package:smartride_api/src/model/ride_instance.dart';
@@ -61,9 +63,13 @@ import 'package:smartride_api/src/model/run_matching_now200_response.dart';
 import 'package:smartride_api/src/model/simulate_request.dart';
 import 'package:smartride_api/src/model/sos_alert.dart';
 import 'package:smartride_api/src/model/sos_request.dart';
+import 'package:smartride_api/src/model/sos_safe200_response.dart';
+import 'package:smartride_api/src/model/sos_tracking.dart';
+import 'package:smartride_api/src/model/sos_tracking_vehicle.dart';
 import 'package:smartride_api/src/model/success_envelope.dart';
 import 'package:smartride_api/src/model/time_window.dart';
 import 'package:smartride_api/src/model/token_pair.dart';
+import 'package:smartride_api/src/model/track_sos200_response.dart';
 import 'package:smartride_api/src/model/trip.dart';
 import 'package:smartride_api/src/model/trip_driver.dart';
 import 'package:smartride_api/src/model/trip_member.dart';
@@ -88,6 +94,8 @@ part 'serializers.g.dart';
   DeleteMe200Response,
   DriverProfile,
   DriverProfileInput,
+  EmergencyContact,
+  EmergencyContactsInput,
   ErrorCode,
   ErrorEnvelope,
   ErrorEnvelopeError,
@@ -96,6 +104,7 @@ part 'serializers.g.dart';
   GeoPoint,
   GetAvailability200Response,
   GetDriverProfile200Response,
+  GetEmergencyContacts200Response,
   GetHealth200Response,
   GetMe200Response,
   GetTrip200Response,
@@ -115,7 +124,6 @@ part 'serializers.g.dart';
   Place,
   PushTokenRegistered,
   PushTokenRequest,
-  RaiseSos201Response,
   RefreshRequest,
   RegisterPushToken200Response,
   RideInstance,
@@ -125,9 +133,13 @@ part 'serializers.g.dart';
   SimulateRequest,
   SosAlert,
   SosRequest,
+  SosSafe200Response,
+  SosTracking,
+  SosTrackingVehicle,
   SuccessEnvelope,$SuccessEnvelope,
   TimeWindow,
   TokenPair,
+  TrackSos200Response,
   Trip,
   TripDriver,
   TripMember,
@@ -140,6 +152,10 @@ part 'serializers.g.dart';
   Weekday,
 ])
 Serializers serializers = (_$serializers.toBuilder()
+      ..addBuilderFactory(
+        const FullType(BuiltList, [FullType(EmergencyContact)]),
+        () => ListBuilder<EmergencyContact>(),
+      )
       ..addBuilderFactory(
         const FullType(BuiltSet, [FullType(Weekday)]),
         () => SetBuilder<Weekday>(),

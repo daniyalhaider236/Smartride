@@ -52,6 +52,17 @@ class PushTokenRequest(BaseModel):
     platform: Literal["android", "ios"] = "android"
 
 
+class EmergencyContactIO(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    name: str = Field(min_length=1, max_length=40)
+    phone_e164: str = Field(min_length=8, max_length=16)
+
+
+class EmergencyContactsInput(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    contacts: list[EmergencyContactIO] = Field(max_length=3)
+
+
 class VehicleIO(BaseModel):
     model_config = ConfigDict(extra="forbid")
     make_model: str = Field(min_length=1, max_length=60)

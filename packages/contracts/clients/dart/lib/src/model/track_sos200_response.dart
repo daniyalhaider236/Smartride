@@ -4,52 +4,52 @@
 
 // ignore_for_file: unused_element
 import 'package:smartride_api/src/model/meta.dart';
-import 'package:smartride_api/src/model/sos_alert.dart';
+import 'package:smartride_api/src/model/sos_tracking.dart';
 import 'package:smartride_api/src/model/success_envelope.dart';
 import 'package:built_value/built_value.dart';
 import 'package:built_value/serializer.dart';
 
-part 'raise_sos201_response.g.dart';
+part 'track_sos200_response.g.dart';
 
-/// RaiseSos201Response
+/// TrackSos200Response
 ///
 /// Properties:
 /// * [success] 
 /// * [meta] 
 /// * [data] 
 @BuiltValue()
-abstract class RaiseSos201Response implements SuccessEnvelope, Built<RaiseSos201Response, RaiseSos201ResponseBuilder> {
+abstract class TrackSos200Response implements SuccessEnvelope, Built<TrackSos200Response, TrackSos200ResponseBuilder> {
   @BuiltValueField(wireName: r'data')
-  SosAlert? get data;
+  SosTracking? get data;
 
-  RaiseSos201Response._();
+  TrackSos200Response._();
 
-  factory RaiseSos201Response([void updates(RaiseSos201ResponseBuilder b)]) = _$RaiseSos201Response;
+  factory TrackSos200Response([void updates(TrackSos200ResponseBuilder b)]) = _$TrackSos200Response;
 
   @BuiltValueHook(initializeBuilder: true)
-  static void _defaults(RaiseSos201ResponseBuilder b) => b;
+  static void _defaults(TrackSos200ResponseBuilder b) => b;
 
   @BuiltValueSerializer(custom: true)
-  static Serializer<RaiseSos201Response> get serializer => _$RaiseSos201ResponseSerializer();
+  static Serializer<TrackSos200Response> get serializer => _$TrackSos200ResponseSerializer();
 }
 
-class _$RaiseSos201ResponseSerializer implements PrimitiveSerializer<RaiseSos201Response> {
+class _$TrackSos200ResponseSerializer implements PrimitiveSerializer<TrackSos200Response> {
   @override
-  final Iterable<Type> types = const [RaiseSos201Response, _$RaiseSos201Response];
+  final Iterable<Type> types = const [TrackSos200Response, _$TrackSos200Response];
 
   @override
-  final String wireName = r'RaiseSos201Response';
+  final String wireName = r'TrackSos200Response';
 
   Iterable<Object?> _serializeProperties(
     Serializers serializers,
-    RaiseSos201Response object, {
+    TrackSos200Response object, {
     FullType specifiedType = FullType.unspecified,
   }) sync* {
     if (object.data != null) {
       yield r'data';
       yield serializers.serialize(
         object.data,
-        specifiedType: const FullType(SosAlert),
+        specifiedType: const FullType(SosTracking),
       );
     }
     yield r'success';
@@ -67,7 +67,7 @@ class _$RaiseSos201ResponseSerializer implements PrimitiveSerializer<RaiseSos201
   @override
   Object serialize(
     Serializers serializers,
-    RaiseSos201Response object, {
+    TrackSos200Response object, {
     FullType specifiedType = FullType.unspecified,
   }) {
     return _serializeProperties(serializers, object, specifiedType: specifiedType).toList();
@@ -78,7 +78,7 @@ class _$RaiseSos201ResponseSerializer implements PrimitiveSerializer<RaiseSos201
     Object serialized, {
     FullType specifiedType = FullType.unspecified,
     required List<Object?> serializedList,
-    required RaiseSos201ResponseBuilder result,
+    required TrackSos200ResponseBuilder result,
     required List<Object?> unhandled,
   }) {
     for (var i = 0; i < serializedList.length; i += 2) {
@@ -88,8 +88,8 @@ class _$RaiseSos201ResponseSerializer implements PrimitiveSerializer<RaiseSos201
         case r'data':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType.nullable(SosAlert),
-          ) as SosAlert?;
+            specifiedType: const FullType.nullable(SosTracking),
+          ) as SosTracking?;
           if (valueDes == null) continue;
           result.data.replace(valueDes);
           break;
@@ -116,12 +116,12 @@ class _$RaiseSos201ResponseSerializer implements PrimitiveSerializer<RaiseSos201
   }
 
   @override
-  RaiseSos201Response deserialize(
+  TrackSos200Response deserialize(
     Serializers serializers,
     Object serialized, {
     FullType specifiedType = FullType.unspecified,
   }) {
-    final result = RaiseSos201ResponseBuilder();
+    final result = TrackSos200ResponseBuilder();
     final serializedList = (serialized as Iterable<Object?>).toList();
     final unhandled = <Object?>[];
     _deserializeProperties(

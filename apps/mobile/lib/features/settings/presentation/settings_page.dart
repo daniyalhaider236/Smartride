@@ -8,6 +8,7 @@ import '../../../core/theme/brand.dart';
 import '../../../core/theme/tokens.g.dart';
 import '../../../core/widgets/app_card.dart';
 import '../../auth/application/session_controller.dart';
+import '../../safety/presentation/emergency_contacts_card.dart';
 
 /// Settings: appearance for everyone (light, dark, match phone) and deleting the account.
 class SettingsPage extends ConsumerWidget {
@@ -51,6 +52,9 @@ class SettingsPage extends ConsumerWidget {
             ),
           ]),
         ),
+        const SizedBox(height: Tokens.spaceXxl),
+        _SectionLabel('Safety'),
+        const EmergencyContactsCard(),
         const SizedBox(height: Tokens.spaceXxl),
         _SectionLabel('Your account'),
         AppCard(
