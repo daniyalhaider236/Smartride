@@ -105,7 +105,10 @@ class _AvailabilityCardState extends ConsumerState<AvailabilityCard> {
     final t = Theme.of(context).textTheme;
     final a = widget.availability;
     final active = a.isActive ?? true;
-    final rw = a.returnWindow;
+    final (days, windowLines) = scheduleSummary([
+      for (final d in availabilityDays(a))
+        (d.$1, 'Leave ${d.$2.$1.$1}–${d.$2.$1.$2}${d.$2.$2 == null ? '' : ' · return ${d.$2.$2!.$1}–${d.$2.$2!.$2}'}')
+    ]);
     return AppCard(
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -122,11 +125,9 @@ class _AvailabilityCardState extends ConsumerState<AvailabilityCard> {
           const SizedBox(height: Tokens.spaceSm),
           Text('${a.origin.label ?? 'Start'}  →  ${a.destination.label ?? 'Destination'}', style: t.titleMedium),
           const SizedBox(height: Tokens.spaceSm),
-          Text(weekdaySummary(a.weekdays.map((d) => d.name)), style: t.labelLarge),
+          Text(days, style: t.labelLarge),
           const SizedBox(height: Tokens.spaceXs),
-          Text('Leave ${a.outboundWindow.start}–${a.outboundWindow.end}'
-              '${rw == null ? '' : ' · return ${rw.start}–${rw.end}'}',
-              style: t.bodyMedium!.copyWith(color: c.textMuted)),
+          for (final line in windowLines) Text(line, style: t.bodyMedium!.copyWith(color: c.textMuted)),
           const SizedBox(height: Tokens.spaceXs),
           Text('${a.seats} seat${a.seats == 1 ? '' : 's'} offered', style: t.bodyMedium!.copyWith(color: c.textMuted)),
           const SizedBox(height: Tokens.spaceLg),

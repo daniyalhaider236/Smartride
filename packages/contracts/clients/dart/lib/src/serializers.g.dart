@@ -18,7 +18,9 @@ Serializers _$serializers = (Serializers().toBuilder()
       ..add(AdminTransitionAlertRequest.serializer)
       ..add(AdminTransitionAlertRequestToEnum.serializer)
       ..add(Availability.serializer)
+      ..add(AvailabilityDay.serializer)
       ..add(Commute.serializer)
+      ..add(CommuteDay.serializer)
       ..add(CommuteStatusEnum.serializer)
       ..add(ConfirmRide200Response.serializer)
       ..add(CreateCommute201Response.serializer)
@@ -198,14 +200,26 @@ Serializers _$serializers = (Serializers().toBuilder()
           const FullType(BuiltSet, const [const FullType(Weekday)]),
           () => SetBuilder<Weekday>())
       ..addBuilderFactory(
-          const FullType(BuiltSet, const [const FullType(Weekday)]),
-          () => SetBuilder<Weekday>())
+          const FullType(BuiltList, const [const FullType(AvailabilityDay)]),
+          () => ListBuilder<AvailabilityDay>())
       ..addBuilderFactory(
           const FullType(BuiltSet, const [const FullType(Weekday)]),
           () => SetBuilder<Weekday>())
       ..addBuilderFactory(
+          const FullType(BuiltList, const [const FullType(AvailabilityDay)]),
+          () => ListBuilder<AvailabilityDay>())
+      ..addBuilderFactory(
           const FullType(BuiltSet, const [const FullType(Weekday)]),
-          () => SetBuilder<Weekday>()))
+          () => SetBuilder<Weekday>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [const FullType(CommuteDay)]),
+          () => ListBuilder<CommuteDay>())
+      ..addBuilderFactory(
+          const FullType(BuiltSet, const [const FullType(Weekday)]),
+          () => SetBuilder<Weekday>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [const FullType(CommuteDay)]),
+          () => ListBuilder<CommuteDay>()))
     .build();
 
 // ignore_for_file: deprecated_member_use_from_same_package,type=lint

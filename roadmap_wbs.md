@@ -69,6 +69,7 @@ flowchart LR
 | **Task-3.9** | Driver Availability API (ADR-0006) | Daniyal | Availability model, router, migration | 3 files | DONE |
 | **Task-3.10** | Prototype Proximity Matcher (ADR-0006) | Daniyal | Simple matcher behind the optimiser interface | 3 files | DONE |
 | **Task-3.11** | Shared Trip State API (ADR-0006) | Daniyal | Vehicle trip and `leg` model, trip state router, migration | 3 files | DONE |
+| **Task-3.12** | Per-day Commute & Driver Schedules (documentation FR03-01, added 2026-12-09) | Daniyal | `commute_day_times` and `availability_day_windows` tables, schedule in commute and availability APIs, per-day ride generation and matching windows, weekly editors in the app | 3 files | DONE (each weekday its own times or off, for riders and drivers; same-times-every-day still works; phone check pending) |
 
 ---
 

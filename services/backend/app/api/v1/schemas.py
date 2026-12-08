@@ -104,18 +104,31 @@ class Place(BaseModel):
     label: str | None = Field(default=None, max_length=120)
 
 
+class CommuteDay(BaseModel):
+    """One commute day with its own times (Task-3.12). Days left out of a schedule are off."""
+    model_config = ConfigDict(extra="forbid")
+    day: Weekday
+    outbound_time: str = Field(pattern=LOCAL_TIME)
+    return_time: str | None = Field(default=None, pattern=LOCAL_TIME)
+
+
 class CommuteInput(BaseModel):
+    """Either the same times every day (`weekdays` + `outbound_time` [+ `return_time`]) or `schedule`."""
     model_config = ConfigDict(extra="forbid")
     pickup: Place
     dropoff: Place
-    weekdays: list[Weekday] = Field(min_length=1, max_length=7)
-    outbound_time: str = Field(pattern=LOCAL_TIME)
+    weekdays: list[Weekday] | None = Field(default=None, min_length=1, max_length=7)
+    outbound_time: str | None = Field(default=None, pattern=LOCAL_TIME)
     return_time: str | None = Field(default=None, pattern=LOCAL_TIME)
+    schedule: list[CommuteDay] | None = Field(default=None, min_length=1, max_length=7)
     start_date: date
     end_date: date | None = None
 
 
 class CommuteOut(CommuteInput):
+    weekdays: list[Weekday]
+    outbound_time: str  # the first commute day's time
+    schedule: list[CommuteDay]  # always the effective time for every commute day
     id: uuid.UUID
     status: Literal["active", "paused", "cancelled", "expired"]
     created_at: datetime
@@ -143,18 +156,31 @@ class TimeWindow(BaseModel):
     end: str = Field(pattern=LOCAL_TIME)
 
 
+class AvailabilityDay(BaseModel):
+    """One driving day with its own windows (Task-3.12). Days left out of a schedule are off."""
+    model_config = ConfigDict(extra="forbid")
+    day: Weekday
+    outbound_window: TimeWindow
+    return_window: TimeWindow | None = None
+
+
 class AvailabilityInput(BaseModel):
+    """Either the same windows every day (`weekdays` + `outbound_window` [+ `return_window`]) or `schedule`."""
     model_config = ConfigDict(extra="forbid")
     origin: Place
     destination: Place
-    weekdays: list[Weekday] = Field(min_length=1, max_length=7)
-    outbound_window: TimeWindow
+    weekdays: list[Weekday] | None = Field(default=None, min_length=1, max_length=7)
+    outbound_window: TimeWindow | None = None
     return_window: TimeWindow | None = None
+    schedule: list[AvailabilityDay] | None = Field(default=None, min_length=1, max_length=7)
     seats: int = Field(ge=1, le=4)
     is_active: bool = True
 
 
 class AvailabilityOut(AvailabilityInput):
+    weekdays: list[Weekday]
+    outbound_window: TimeWindow  # the first driving day's window
+    schedule: list[AvailabilityDay]  # always the effective windows for every driving day
     id: uuid.UUID
     updated_at: datetime
 

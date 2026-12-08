@@ -10,7 +10,8 @@ import '../../../core/widgets/location_picker.dart';
 import '../../../core/widgets/schedule_fields.dart';
 import '../data/availability_repository.dart';
 
-/// Driver's weekly route, days, time windows and seats (Task-4.11).
+/// Driver's weekly route, days, time windows and seats (Task-4.11); each day can have its own windows or be off
+/// (Task-3.12).
 class AvailabilityFormScreen extends ConsumerStatefulWidget {
   const AvailabilityFormScreen({super.key, this.existing});
   final Availability? existing;
@@ -34,7 +35,16 @@ class _AvailabilityFormScreenState extends ConsumerState<AvailabilityFormScreen>
   TimeOfDay? _retStart = const TimeOfDay(hour: 16, minute: 0);
   TimeOfDay? _retEnd = const TimeOfDay(hour: 17, minute: 30);
   int _seats = 3;
+  bool _perDay = false;
+  Map<String, List<TimeOfDay?>> _perDayTimes = {};
   bool _busy = false;
+
+  static const _slots = [
+    TimeSlot('Leave earliest'),
+    TimeSlot('Leave latest'),
+    TimeSlot('Return earliest', optional: true, placeholder: 'No return', pairedWith: 3),
+    TimeSlot('Return latest', optional: true, placeholder: 'No return', pairedWith: 2),
+  ];
   String? _error;
 
   @override
@@ -46,26 +56,59 @@ class _AvailabilityFormScreenState extends ConsumerState<AvailabilityFormScreen>
       _origin = d.origin;
       _destination = d.destination;
       _days = d.weekdays;
-      _outStart = parseHhmm(d.outbound.$1);
-      _outEnd = parseHhmm(d.outbound.$2);
+      _outStart = parseHhmm(d.outbound?.$1);
+      _outEnd = parseHhmm(d.outbound?.$2);
       _retStart = parseHhmm(d.ret?.$1);
       _retEnd = parseHhmm(d.ret?.$2);
       _seats = d.seats;
+      _perDay = d.schedule != null;
+      _perDayTimes = {
+        for (final x in availabilityDays(e))
+          x.$1: [
+            parseHhmm(x.$2.$1.$1), parseHhmm(x.$2.$1.$2), parseHhmm(x.$2.$2?.$1), parseHhmm(x.$2.$2?.$2)
+          ]
+      };
     }
   }
 
-  String? _check() {
-    if (_origin == null || _destination == null) return 'Choose where you start and where you go.';
-    if (_days.isEmpty) return 'Choose at least one day.';
-    if (_outStart == null || _outEnd == null || minutes(_outStart!) >= minutes(_outEnd!)) {
-      return 'The morning window must start before it ends.';
+  void _setMode(bool perDay) => setState(() {
+        if (perDay && _perDayTimes.isEmpty) {
+          _perDayTimes = {for (final d in _days) d: [_outStart, _outEnd, _retStart, _retEnd]};
+        } else if (!perDay && _perDayTimes.isNotEmpty) {
+          _days = _perDayTimes.keys.toSet();
+        }
+        _perDay = perDay;
+      });
+
+  static String? _checkWindows(List<TimeOfDay?> w, String prefix) {
+    final [os, oe, rs, re] = w;
+    if (os == null || oe == null || minutes(os) >= minutes(oe)) {
+      return '${prefix}The morning window must start before it ends.';
     }
-    if ((_retStart == null) != (_retEnd == null)) return 'Set both ends of the return window, or neither.';
-    if (_retStart != null) {
-      if (minutes(_retStart!) >= minutes(_retEnd!)) return 'The return window must start before it ends.';
-      if (minutes(_retStart!) < minutes(_outEnd!)) return 'The return window must start after the morning window.';
+    if ((rs == null) != (re == null)) return '${prefix}Set both ends of the return window, or neither.';
+    if (rs != null && re != null) {
+      if (minutes(rs) >= minutes(re)) return '${prefix}The return window must start before it ends.';
+      if (minutes(rs) < minutes(oe)) return '${prefix}The return window must start after the morning window.';
     }
     return null;
+  }
+
+  static (String, String)? _pair(TimeOfDay? a, TimeOfDay? b) => a == null || b == null ? null : (hhmm(a), hhmm(b));
+
+  String? _check() {
+    if (_origin == null || _destination == null) return 'Choose where you start and where you go.';
+    if (_perDay) {
+      if (_perDayTimes.isEmpty) return 'Turn on at least one day.';
+      for (final k in weekdayKeys) {
+        final v = _perDayTimes[k];
+        if (v == null) continue;
+        final p = _checkWindows(v, '${weekdayLong[weekdayKeys.indexOf(k)]}: ');
+        if (p != null) return p;
+      }
+      return null;
+    }
+    if (_days.isEmpty) return 'Choose at least one day.';
+    return _checkWindows([_outStart, _outEnd, _retStart, _retEnd], '');
   }
 
   Future<void> _save() async {
@@ -83,8 +126,14 @@ class _AvailabilityFormScreenState extends ConsumerState<AvailabilityFormScreen>
             origin: _origin!,
             destination: _destination!,
             weekdays: _days,
-            outbound: (hhmm(_outStart!), hhmm(_outEnd!)),
-            ret: _retStart == null ? null : (hhmm(_retStart!), hhmm(_retEnd!)),
+            outbound: _pair(_outStart, _outEnd),
+            ret: _pair(_retStart, _retEnd),
+            schedule: !_perDay
+                ? null
+                : {
+                    for (final k in weekdayKeys)
+                      if (_perDayTimes[k] case final v?) k: (_pair(v[0], v[1])!, _pair(v[2], v[3]))
+                  },
             seats: _seats,
             isActive: widget.existing?.isActive ?? true,
           ));
@@ -130,25 +179,38 @@ class _AvailabilityFormScreenState extends ConsumerState<AvailabilityFormScreen>
           },
         ),
         const SizedBox(height: Tokens.spaceXl),
-        Text('Days', style: t.titleMedium),
+        Text('Schedule', style: t.titleMedium),
         const SizedBox(height: Tokens.spaceSm),
-        WeekdayPicker(selected: _days, onChanged: (d) => setState(() => _days = d)),
-        const SizedBox(height: Tokens.spaceXl),
-        Text('Morning departure window', style: t.titleMedium),
-        const SizedBox(height: Tokens.spaceSm),
-        TimeField(label: 'Earliest', value: _outStart, onChanged: (v) => setState(() => _outStart = v)),
-        _gap(),
-        TimeField(label: 'Latest', value: _outEnd, onChanged: (v) => setState(() => _outEnd = v)),
-        const SizedBox(height: Tokens.spaceXl),
-        Text('Return window', style: t.titleMedium),
-        const SizedBox(height: Tokens.spaceSm),
-        TimeField(label: 'Earliest', value: _retStart, placeholder: 'No return',
-            onChanged: (v) => setState(() => _retStart = v),
-            onClear: () => setState(() => _retStart = _retEnd = null)),
-        _gap(),
-        TimeField(label: 'Latest', value: _retEnd, placeholder: 'No return',
-            onChanged: (v) => setState(() => _retEnd = v),
-            onClear: () => setState(() => _retStart = _retEnd = null)),
+        ScheduleModeSwitch(perDay: _perDay, onChanged: _setMode),
+        const SizedBox(height: Tokens.spaceLg),
+        if (_perDay)
+          PerDayScheduleEditor(
+            days: _perDayTimes,
+            slots: _slots,
+            defaults: [_outStart, _outEnd, _retStart, _retEnd],
+            onChanged: (d) => setState(() => _perDayTimes = d),
+          )
+        else ...[
+          Text('Days', style: t.titleMedium),
+          const SizedBox(height: Tokens.spaceSm),
+          WeekdayPicker(selected: _days, onChanged: (d) => setState(() => _days = d)),
+          const SizedBox(height: Tokens.spaceXl),
+          Text('Morning departure window', style: t.titleMedium),
+          const SizedBox(height: Tokens.spaceSm),
+          TimeField(label: 'Earliest', value: _outStart, onChanged: (v) => setState(() => _outStart = v)),
+          _gap(),
+          TimeField(label: 'Latest', value: _outEnd, onChanged: (v) => setState(() => _outEnd = v)),
+          const SizedBox(height: Tokens.spaceXl),
+          Text('Return window', style: t.titleMedium),
+          const SizedBox(height: Tokens.spaceSm),
+          TimeField(label: 'Earliest', value: _retStart, placeholder: 'No return',
+              onChanged: (v) => setState(() => _retStart = v),
+              onClear: () => setState(() => _retStart = _retEnd = null)),
+          _gap(),
+          TimeField(label: 'Latest', value: _retEnd, placeholder: 'No return',
+              onChanged: (v) => setState(() => _retEnd = v),
+              onClear: () => setState(() => _retStart = _retEnd = null)),
+        ],
         const SizedBox(height: Tokens.spaceXl),
         Text('Seats you offer', style: t.titleMedium),
         const SizedBox(height: Tokens.spaceSm),

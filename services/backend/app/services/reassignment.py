@@ -58,10 +58,15 @@ WITH pts AS (
   SELECT a.driver_id, v.id AS vehicle_id, LEAST(a.seats, v.seats) AS seats,
          CASE WHEN :leg = 'outbound' THEN ST_MakeLine(a.origin_geom, a.destination_geom)
               ELSE ST_MakeLine(a.destination_geom, a.origin_geom) END AS line,
-         CASE WHEN :leg = 'outbound' THEN a.outbound_start ELSE a.return_start END AS ws,
-         CASE WHEN :leg = 'outbound' THEN a.outbound_end ELSE a.return_end END AS we
+         -- Task-3.12: a per-day row for this weekday, when the driver has one, replaces the default windows.
+         CASE WHEN w.availability_id IS NULL THEN (CASE WHEN :leg = 'outbound' THEN a.outbound_start ELSE a.return_start END)
+              ELSE (CASE WHEN :leg = 'outbound' THEN w.outbound_start ELSE w.return_start END) END AS ws,
+         CASE WHEN w.availability_id IS NULL THEN (CASE WHEN :leg = 'outbound' THEN a.outbound_end ELSE a.return_end END)
+              ELSE (CASE WHEN :leg = 'outbound' THEN w.outbound_end ELSE w.return_end END) END AS we
   FROM driver_availability a
   JOIN vehicles v ON v.driver_id = a.driver_id AND v.is_active
+  LEFT JOIN availability_day_windows w
+    ON w.availability_id = a.id AND w.weekday = EXTRACT(ISODOW FROM CAST(:d AS date))::int - 1
   JOIN users u ON u.id = a.driver_id AND u.is_active
   WHERE a.is_active AND (a.days_mask & :bit) <> 0 AND a.driver_id <> :primary
     AND NOT EXISTS (SELECT 1 FROM trips o WHERE o.driver_id = a.driver_id AND o.service_date = :d AND o.leg = :leg)
