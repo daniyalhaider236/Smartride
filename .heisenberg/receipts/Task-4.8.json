@@ -1,0 +1,33 @@
+{
+  "task_id": "Task-4.8",
+  "selected_skills": [
+    "codebase-design",
+    "testing-verification"
+  ],
+  "artifacts": [
+    ".heisenberg/artifacts/Task-4.8/design.md",
+    ".heisenberg/artifacts/Task-4.8/verification.md"
+  ],
+  "files_checked": [
+    "apps/web-admin/",
+    "services/backend/app/db/models.py",
+    "services/backend/migrations/versions/",
+    "services/backend/app/services/admin.py",
+    "services/backend/app/api/v1/admin.py",
+    "services/backend/app/api/v1/router.py",
+    "services/backend/app/domain/auth/",
+    "services/backend/app/admin_cli.py",
+    "services/backend/app/core/config.py",
+    "services/backend/tests/",
+    "packages/contracts/openapi.yaml",
+    "scripts/dev/",
+    "docs/DEPENDENCIES.md",
+    "roadmap_wbs.md",
+    "scripts/gen_web_tokens.py",
+    "scripts/dev/web-admin.ps1"
+  ],
+  "verification": [
+    "see .heisenberg/artifacts/Task-4.8/verification.md"
+  ],
+  "created_at": "2026-12-08"
+}

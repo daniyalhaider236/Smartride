@@ -370,3 +370,34 @@ class EmergencyContact(Base):
     name: Mapped[str] = mapped_column(String(40), nullable=False)
     phone_e164: Mapped[str] = mapped_column(String(20), nullable=False)
     created_at: Mapped[datetime] = _created()
+
+
+class StaffUser(Base):
+    """Dispatcher console account (Task-4.8, FR13-02). Created only from the command line (app.admin_cli)."""
+
+    __tablename__ = "staff_users"
+    __table_args__ = (
+        CheckConstraint("role IN ('super_admin','dispatcher','safety_officer')", name="ck_staff_role"),
+    )
+    id: Mapped[uuid.UUID] = _id()
+    email: Mapped[str] = mapped_column(String(120), unique=True, nullable=False)
+    display_name: Mapped[str] = mapped_column(String(60), nullable=False)
+    password_hash: Mapped[str] = mapped_column(String(255), nullable=False)
+    role: Mapped[str] = mapped_column(String(20), nullable=False)
+    is_active: Mapped[bool] = mapped_column(Boolean, nullable=False, server_default=text("true"))
+    failed_logins: Mapped[int] = mapped_column(SmallInteger, nullable=False, server_default="0")
+    locked_until: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    created_at: Mapped[datetime] = _created()
+
+
+class SensitiveAccessLog(Base):
+    """Append-only audit of every reveal of personal data (DDR-0001 §2.3, FR13-03). A trigger rejects UPDATE/DELETE."""
+
+    __tablename__ = "sensitive_access_log"
+    id: Mapped[uuid.UUID] = _id()
+    actor_id: Mapped[uuid.UUID] = mapped_column(UUID(as_uuid=True), nullable=False)
+    target_user_id: Mapped[uuid.UUID] = mapped_column(UUID(as_uuid=True), nullable=False, index=True)
+    resource_type: Mapped[str] = mapped_column(String(50), nullable=False)
+    access_reason: Mapped[str] = mapped_column(String(255), nullable=False)
+    safety_event_id: Mapped[uuid.UUID | None] = mapped_column(UUID(as_uuid=True))
+    accessed_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now(), nullable=False)

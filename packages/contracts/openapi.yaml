@@ -1,7 +1,7 @@
 openapi: 3.0.3
 info:
   title: SmartRide Prototype API
-  version: 0.1.6
+  version: 0.1.7
   description: >
     Contract for the 30% prototype journey (ADR-0006). Every JSON response is
     wrapped in SuccessEnvelope or ErrorEnvelope (ADR-0001). Real-time messages
@@ -178,6 +178,94 @@ paths:
       responses:
         "200": { $ref: "#/components/responses/SosTrackingResponse" }
         "404": { $ref: "#/components/responses/Error" }
+
+  /api/v1/admin/auth/login:
+    post:
+      tags: [admin]
+      operationId: adminLogin
+      security: []
+      description: >
+        Dispatcher console sign-in (Task-4.8, FR13-02). Sets an HTTP-only, SameSite=Strict cookie `sr_staff` holding
+        a staff JWT with the role claim (super_admin, dispatcher, safety_officer). 5 wrong passwords lock the account
+        for 15 minutes. Staff accounts are created only with `python -m app.admin_cli create-staff`.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [email, password]
+              properties:
+                email: { type: string }
+                password: { type: string, format: password }
+      responses:
+        "200": { description: Signed in; Set-Cookie sr_staff }
+        "401": { $ref: "#/components/responses/Error" }
+
+  /api/v1/admin/alerts:
+    get:
+      tags: [admin]
+      operationId: adminListAlerts
+      security: [{ staffCookie: [] }]
+      description: SOS and route-anomaly alerts; open ones by default, escalated SOS first (FR13-01).
+      parameters:
+        - { name: status, in: query, schema: { type: string, enum: [NEW, ACKNOWLEDGED, INVESTIGATING, RESOLVED] } }
+      responses:
+        "200": { description: Alert queue }
+        "401": { $ref: "#/components/responses/Error" }
+
+  /api/v1/admin/alerts/{alert_id}/transition:
+    post:
+      tags: [admin]
+      operationId: adminTransitionAlert
+      security: [{ staffCookie: [] }]
+      description: >
+        Moves an alert one step forward NEW -> ACKNOWLEDGED -> INVESTIGATING -> RESOLVED (409 otherwise); RESOLVED
+        needs a note and tells the commuter (UC13).
+      parameters:
+        - { name: alert_id, in: path, required: true, schema: { type: string, format: uuid } }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [to]
+              properties:
+                to: { type: string, enum: [ACKNOWLEDGED, INVESTIGATING, RESOLVED] }
+                note: { type: string, maxLength: 500, nullable: true }
+      responses:
+        "200": { description: Updated alert }
+        "409": { $ref: "#/components/responses/Error" }
+        "422": { $ref: "#/components/responses/Error" }
+
+  /api/v1/admin/alerts/{alert_id}/reveal-phone:
+    post:
+      tags: [admin]
+      operationId: adminRevealPhone
+      security: [{ staffCookie: [] }]
+      description: >
+        Reveals the reporter's phone number after writing an append-only sensitive_access_log row (FR13-03,
+        DDR-0001 §2.3). safety_officer and super_admin only; others get 403.
+      parameters:
+        - { name: alert_id, in: path, required: true, schema: { type: string, format: uuid } }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { type: object, required: [reason], properties: { reason: { type: string, minLength: 3 } } }
+      responses:
+        "200": { description: Phone number }
+        "403": { $ref: "#/components/responses/Error" }
+
+  /api/v1/admin/fleet:
+    get:
+      tags: [admin]
+      operationId: adminFleet
+      security: [{ staffCookie: [] }]
+      description: Trips in progress with their latest position (polled every 5 s; ADR-0010).
+      responses:
+        "200": { description: Live trips }
 
   /api/v1/me/driver-profile:
     get:
@@ -529,6 +617,11 @@ components:
       type: http
       scheme: bearer
       bearerFormat: JWT
+    staffCookie:
+      type: apiKey
+      in: cookie
+      name: sr_staff
+      description: Dispatcher console session (HTTP-only, SameSite=Strict), set by adminLogin.
 
   parameters:
     CommuteId:

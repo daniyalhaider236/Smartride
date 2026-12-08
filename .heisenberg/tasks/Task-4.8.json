@@ -1,0 +1,35 @@
+{
+  "task_id": "Task-4.8",
+  "task_type": "feature",
+  "status": "complete",
+  "selected_skills": [
+    "codebase-design",
+    "testing-verification"
+  ],
+  "required_artifacts": [
+    "design.md",
+    "verification.md"
+  ],
+  "required_before_edit": [
+    "design.md"
+  ],
+  "files_in_scope": [
+    "apps/web-admin/",
+    "services/backend/app/db/models.py",
+    "services/backend/migrations/versions/",
+    "services/backend/app/services/admin.py",
+    "services/backend/app/api/v1/admin.py",
+    "services/backend/app/api/v1/router.py",
+    "services/backend/app/domain/auth/",
+    "services/backend/app/admin_cli.py",
+    "services/backend/app/core/config.py",
+    "services/backend/tests/",
+    "packages/contracts/openapi.yaml",
+    "scripts/dev/",
+    "docs/DEPENDENCIES.md",
+    "roadmap_wbs.md",
+    "scripts/gen_web_tokens.py",
+    "scripts/dev/web-admin.ps1"
+  ],
+  "requires_graperoot": false
+}
