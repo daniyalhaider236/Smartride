@@ -1,0 +1,34 @@
+{
+  "task_id": "Task-2.2",
+  "task_type": "feature",
+  "status": "complete",
+  "selected_skills": [
+    "codebase-design",
+    "testing-verification"
+  ],
+  "required_artifacts": [
+    "design.md",
+    "verification.md"
+  ],
+  "required_before_edit": [
+    "design.md"
+  ],
+  "files_in_scope": [
+    "services/backend/app/adapters/",
+    "services/backend/app/services/verification.py",
+    "services/backend/app/api/v1/",
+    "services/backend/app/core/config.py",
+    "services/backend/app/services/matching.py",
+    "services/backend/app/services/reassignment.py",
+    "services/backend/app/db/models.py",
+    "services/backend/migrations/versions/",
+    "services/backend/tests/",
+    "packages/contracts/",
+    "apps/mobile/",
+    "apps/web-admin/",
+    "docs/DEPENDENCIES.md",
+    "roadmap_wbs.md",
+    ".gitignore"
+  ],
+  "requires_graperoot": false
+}

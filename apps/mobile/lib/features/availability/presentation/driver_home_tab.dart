@@ -11,6 +11,8 @@ import '../../../core/widgets/schedule_fields.dart';
 import '../../../core/widgets/vehicle_art.dart';
 import '../../commute/presentation/rider_home_tab.dart' show ErrorCard;
 import '../data/availability_repository.dart';
+import '../../verification/data/verification_repository.dart';
+import '../../verification/presentation/verification_screen.dart';
 import 'availability_form_screen.dart';
 
 /// Driver home: the weekly route and an on/off switch for matching (Task-4.11).
@@ -24,6 +26,7 @@ class DriverHomeTab extends ConsumerWidget {
     return RefreshIndicator(
       onRefresh: () async {
         ref.invalidate(availabilityProvider);
+        ref.invalidate(driverVerificationProvider);
         await ref.read(availabilityProvider.future);
       },
       child: ListView(
@@ -36,6 +39,7 @@ class DriverHomeTab extends ConsumerWidget {
             passengers: 3,
           ),
           const SizedBox(height: Tokens.spaceXxl),
+          const VerificationStatusCard(),
           availability.when(
             loading: () => const Center(
                 child: Padding(padding: EdgeInsets.all(Tokens.spaceXxl), child: CircularProgressIndicator())),

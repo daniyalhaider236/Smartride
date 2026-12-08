@@ -2,18 +2,20 @@
 
 import logging
 from datetime import datetime
+from typing import Literal
 
 from fastapi import APIRouter, Depends, Request
+from pydantic import BaseModel, ConfigDict, Field
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.adapters.ports import IIdentityProvider
-from app.api.deps import current_user, get_identity_provider, get_now, request_id
+from app.api.deps import current_user, get_identity_provider, get_now, get_storage, request_id
 from app.api.v1.schemas import (DriverProfileInput, DriverProfileOut, EmergencyContactsInput, PushTokenRequest,
                                 UpdateMeRequest, UserOut, VehicleIO)
 from app.core.db import get_session
 from app.core.envelope import AppError, ErrorCode, success_body
 from app.db.models import DriverProfile, User
-from app.services import accounts, contacts
+from app.services import accounts, contacts, verification
 
 router = APIRouter(prefix="/me", tags=["profile"])
 log = logging.getLogger(__name__)
@@ -105,5 +107,45 @@ async def put_driver_profile(body: DriverProfileInput, request: Request, user: U
     v = body.vehicle
     profile, vehicle = await accounts.upsert_driver_profile(session, user, v.make_model, v.colour, v.plate, v.seats)
     data = _profile_out(profile, vehicle)
+    await session.commit()
+    return success_body(data, request_id(request))
+
+
+class DocumentUploadRequest(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    kind: Literal["cnic_front", "cnic_back", "licence", "vehicle_registration"]
+    content_type: str = Field(max_length=40)
+
+
+class DocumentsSubmitRequest(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    cnic_number: str = Field(min_length=13, max_length=15)
+    licence_number: str = Field(min_length=3, max_length=30)
+    documents: dict[str, str]
+
+
+@router.get("/driver-documents")
+async def get_driver_documents(request: Request, user: User = Depends(current_user),
+                               session: AsyncSession = Depends(get_session)):
+    """Verification status and which documents are on file (Task-2.2, FR02)."""
+    return success_body(await verification.driver_status(session, user), request_id(request))
+
+
+@router.post("/driver-documents/upload-url")
+async def document_upload_url(body: DocumentUploadRequest, request: Request, user: User = Depends(current_user),
+                              session: AsyncSession = Depends(get_session), storage=Depends(get_storage),
+                              now: datetime = Depends(get_now)):
+    """A 15-minute pre-signed URL for one document (FR02-01). PUT the compressed file to it."""
+    return success_body(await verification.upload_url(session, storage, user, body.kind, body.content_type, now),
+                        request_id(request))
+
+
+@router.post("/driver-documents/submit")
+async def submit_driver_documents(body: DocumentsSubmitRequest, request: Request, user: User = Depends(current_user),
+                                  session: AsyncSession = Depends(get_session), storage=Depends(get_storage),
+                                  now: datetime = Depends(get_now)):
+    """Send the uploaded set for review: status becomes pending (UC02 step 3)."""
+    data = await verification.submit(session, storage, user, body.cnic_number, body.licence_number, body.documents,
+                                     now)
     await session.commit()
     return success_body(data, request_id(request))

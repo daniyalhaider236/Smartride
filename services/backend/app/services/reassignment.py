@@ -20,6 +20,7 @@ from datetime import datetime, timedelta
 from sqlalchemy import func, select, text
 from sqlalchemy.ext.asyncio import AsyncSession
 
+from app.core.config import get_settings
 from app.core.envelope import AppError, ErrorCode
 from app.db.models import ReassignmentOffer, Trip, TripMember, TripReassignment, User, Vehicle
 from app.domain.commutes import recurrence as rec
@@ -67,6 +68,8 @@ WITH pts AS (
     AND NOT EXISTS (SELECT 1 FROM trip_members m WHERE m.trip_id = :trip AND m.rider_id = a.driver_id)
     AND NOT EXISTS (SELECT 1 FROM reassignment_offers o
                     WHERE o.reassignment_id = :ra AND o.driver_id = a.driver_id)
+    AND (NOT CAST(:verified_only AS boolean) OR EXISTS (SELECT 1 FROM driver_profiles dp
+       WHERE dp.user_id = a.driver_id AND dp.verification_status = 'approved'))  -- FR02: approved drivers only
 )
 SELECT drv.driver_id, drv.vehicle_id, drv.seats,
        sum(ST_Distance(pts.p::geography, drv.line::geography)
@@ -120,7 +123,8 @@ async def _pool(session: AsyncSession, trip: Trip, ra: TripReassignment, surge: 
     rows = (await session.execute(_POOL, {
         "trip": trip.id, "leg": trip.leg, "bit": 1 << trip.service_date.weekday(), "primary": ra.primary_driver_id,
         "d": trip.service_date, "ra": ra.id, "need": trip.active_seats, "surge": surge, "t": at.time(),
-        "slack": proximity.WINDOW_SLACK_MIN, "radius": SURGE_RADIUS_M if surge else ga.MAX_DETOUR_M})).all()
+        "slack": proximity.WINDOW_SLACK_MIN, "radius": SURGE_RADIUS_M if surge else ga.MAX_DETOUR_M,
+        "verified_only": get_settings().verified_drivers_only})).all()
     best = {}
     for r in rows:  # a driver with two availabilities or vehicles appears once, with their nearest route
         if r.driver_id not in best or r.detour_m < best[r.driver_id].detour_m:

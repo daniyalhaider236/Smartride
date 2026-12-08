@@ -43,7 +43,7 @@ flowchart LR
 | Task ID | Task Title | Owner | Scope / Files Touched | Ceiling | Status |
 | :--- | :--- | :--- | :--- | :---: | :---: |
 | **Task-2.1** | Users, Authentication & Verification Schema | Daniyal | `services/backend/app/domain/auth_identity/models.py`, `schemas.py`, migration | 3 files | PENDING |
-| **Task-2.2** | Driver Profiles & Vehicle Documentation | Daniyal | `services/backend/app/domain/verification/models.py`, `sensitive_access_log` schema | 3 files | PENDING |
+| **Task-2.2** | Driver Profiles & Vehicle Documentation | Daniyal | `services/backend/app/domain/verification/models.py`, `sensitive_access_log` schema | 3 files | DONE (FR02: guided capture, private upload, console review, audited reveal; S3/R2 adapter needs an account) |
 | **Task-2.3** | Recurring Commute Subscriptions & Recurrence | Daniyal | `services/backend/app/domain/subscriptions/models.py`, recurrence generator | 3 files | DONE |
 | **Task-2.4** | PostGIS GiST Spatial Indexing & Spatial Seams | Daniyal | PostGIS GiST index migrations, spatial bounding box queries (`ST_DWithin`) | 3 files | PENDING |
 | **Task-2.5** | Seat Allocation Aggregate & Pessimistic Lock | Daniyal | `services/backend/app/domain/carpool/capacity.py` (`SELECT ... FOR UPDATE`), unit test | 3 files | DONE |

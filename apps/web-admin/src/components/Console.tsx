@@ -6,6 +6,7 @@ import { useConsole } from '../store'
 import AlertPanel from './AlertPanel'
 import AlertQueue from './AlertQueue'
 import FleetMap from './FleetMap'
+import Verifications from './Verifications'
 
 const POLL_MS = 5000 // ADR-0010: polling until the WebSocket gateway exists
 
@@ -24,7 +25,7 @@ function beep() {
 
 export default function Console({ staff }: { staff: Staff }) {
   const qc = useQueryClient()
-  const { filter, selected, select } = useConsole()
+  const { filter, selected, select, view, setView } = useConsole()
   const alerts = useQuery({
     queryKey: ['alerts', filter],
     queryFn: () => api.alerts(filter === 'OPEN' ? undefined : filter),
@@ -63,6 +64,14 @@ export default function Console({ staff }: { staff: Staff }) {
           <span className="grid h-8 w-8 place-items-center rounded-inner bg-brand-teal font-extrabold">S</span>
           <p className="font-extrabold">Smart<span className="text-primary">Ride</span>
             <span className="ml-sm font-medium text-text-muted">Dispatcher</span></p>
+          <nav className="ml-xl flex gap-xs" aria-label="Console sections">
+            {(['incidents', 'verifications'] as const).map((v) => (
+              <button key={v} onClick={() => setView(v)} aria-current={view === v ? 'page' : undefined}
+                className={`rounded-pill px-md py-xs text-sm font-bold ${view === v ? 'bg-primary text-on-primary' : 'text-text-muted hover:text-text'}`}>
+                {v === 'incidents' ? 'Incidents' : 'Driver verification'}
+              </button>
+            ))}
+          </nav>
         </div>
         <div className="flex items-center gap-lg text-sm">
           <span className="text-text-muted">{fleet.data?.length ?? 0} trips live · {alerts.data?.length ?? 0} alerts</span>
@@ -76,6 +85,7 @@ export default function Console({ staff }: { staff: Staff }) {
           New {TYPE_LABEL[banner.type]}{banner.reporter ? ` from ${banner.reporter}` : ''}: open it
         </button>
       )}
+      {view === 'verifications' ? <Verifications staff={staff} /> : (
       <main className="grid min-h-0 grid-cols-[1fr_440px]">
         <FleetMap fleet={fleet.data ?? []} alerts={alerts.data ?? []} focus={banner ?? current} onPick={select} />
         <aside className="flex min-h-0 flex-col border-l border-border bg-card">
@@ -86,6 +96,7 @@ export default function Console({ staff }: { staff: Staff }) {
           )}
         </aside>
       </main>
+      )}
     </div>
   )
 }

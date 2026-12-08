@@ -15,7 +15,7 @@ part 'driver_profile.g.dart';
 /// Properties:
 /// * [userId] 
 /// * [vehicle] 
-/// * [verificationStatus] - Prototype accepts unverified drivers; document review is deferred.
+/// * [verificationStatus] - Document review (Task-2.2, FR02). Outside development only approved drivers are matched.
 @BuiltValue()
 abstract class DriverProfile implements Built<DriverProfile, DriverProfileBuilder> {
   @BuiltValueField(wireName: r'user_id')
@@ -24,7 +24,7 @@ abstract class DriverProfile implements Built<DriverProfile, DriverProfileBuilde
   @BuiltValueField(wireName: r'vehicle')
   Vehicle get vehicle;
 
-  /// Prototype accepts unverified drivers; document review is deferred.
+  /// Document review (Task-2.2, FR02). Outside development only approved drivers are matched.
   @BuiltValueField(wireName: r'verification_status')
   DriverProfileVerificationStatusEnum get verificationStatus;
   // enum verificationStatusEnum {  unverified,  pending,  approved,  rejected,  };
@@ -141,7 +141,7 @@ class _$DriverProfileSerializer implements PrimitiveSerializer<DriverProfile> {
 }
 
 
-/// Prototype accepts unverified drivers; document review is deferred.
+/// Document review (Task-2.2, FR02). Outside development only approved drivers are matched.
 class DriverProfileVerificationStatusEnum extends EnumClass {
 
   @BuiltValueEnumConst(wireName: r'unverified')

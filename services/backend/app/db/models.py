@@ -86,6 +86,33 @@ class DriverProfile(Base):
     user_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"), primary_key=True)
     verification_status: Mapped[str] = mapped_column(String(12), nullable=False, server_default="unverified")
     created_at: Mapped[datetime] = _created()
+    # Task-2.2 (FR02): submitted fields and the review outcome. The CNIC number is sensitive: masked in the console
+    # and revealed only with an audit row (FR02-03).
+    cnic_number: Mapped[str | None] = mapped_column(String(13))
+    licence_number: Mapped[str | None] = mapped_column(String(30))
+    submitted_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    reviewed_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    reviewed_by: Mapped[uuid.UUID | None] = mapped_column(ForeignKey("staff_users.id", ondelete="SET NULL"))
+    rejection_code: Mapped[str | None] = mapped_column(String(30))
+
+
+class DriverDocument(Base):
+    """One uploaded scan; the latest submitted set is the one under review (Task-2.2, FR02-01)."""
+
+    __tablename__ = "driver_documents"
+    __table_args__ = (
+        CheckConstraint("kind IN ('cnic_front','cnic_back','licence','vehicle_registration')", name="ck_doc_kind"),
+        CheckConstraint("status IN ('submitted','superseded')", name="ck_doc_status"),
+    )
+    id: Mapped[uuid.UUID] = _id()
+    driver_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("driver_profiles.user_id", ondelete="CASCADE"),
+                                                 nullable=False, index=True)
+    kind: Mapped[str] = mapped_column(String(20), nullable=False)
+    storage_key: Mapped[str] = mapped_column(String(200), nullable=False, unique=True)
+    content_type: Mapped[str] = mapped_column(String(40), nullable=False)
+    size_bytes: Mapped[int] = mapped_column(Integer, nullable=False)
+    status: Mapped[str] = mapped_column(String(10), nullable=False, server_default="submitted")
+    created_at: Mapped[datetime] = _created()
 
 
 class Vehicle(Base):
@@ -318,7 +345,7 @@ class Outbox(Base):
     __table_args__ = (
         CheckConstraint("kind IN ('confirm_reminder','assignment','safety_alert','sos_alert','sos_sms',"
                         "'noshow_reminder','standby_alert','driver_check','backup_offer','driver_changed',"
-                        "'offer_closed')",
+                        "'offer_closed','verification')",
                         name="ck_outbox_kind"),
         CheckConstraint("status IN ('pending','sent','no_device','expired','dead')", name="ck_outbox_status"),
         CheckConstraint("(channel = 'push' AND user_id IS NOT NULL) OR (channel = 'sms' AND phone IS NOT NULL)",

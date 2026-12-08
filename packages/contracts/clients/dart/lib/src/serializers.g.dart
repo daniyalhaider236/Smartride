@@ -12,6 +12,7 @@ Serializers _$serializers = (Serializers().toBuilder()
       ..add($SuccessEnvelope.serializer)
       ..add(AcceptReassignmentOffer200Response.serializer)
       ..add(AccountDeleted.serializer)
+      ..add(AdminDecideVerificationRequest.serializer)
       ..add(AdminLoginRequest.serializer)
       ..add(AdminRevealPhoneRequest.serializer)
       ..add(AdminTransitionAlertRequest.serializer)
@@ -21,10 +22,18 @@ Serializers _$serializers = (Serializers().toBuilder()
       ..add(CommuteStatusEnum.serializer)
       ..add(ConfirmRide200Response.serializer)
       ..add(CreateCommute201Response.serializer)
+      ..add(CreateDocumentUploadUrl200Response.serializer)
       ..add(DeleteMe200Response.serializer)
+      ..add(DocumentKind.serializer)
+      ..add(DocumentUpload.serializer)
+      ..add(DocumentUploadRequest.serializer)
+      ..add(DocumentUploadRequestContentTypeEnum.serializer)
+      ..add(DocumentsSubmit.serializer)
       ..add(DriverProfile.serializer)
       ..add(DriverProfileInput.serializer)
       ..add(DriverProfileVerificationStatusEnum.serializer)
+      ..add(DriverVerification.serializer)
+      ..add(DriverVerificationStatusEnum.serializer)
       ..add(EmergencyContact.serializer)
       ..add(EmergencyContactsInput.serializer)
       ..add(ErrorCode.serializer)
@@ -34,6 +43,7 @@ Serializers _$serializers = (Serializers().toBuilder()
       ..add(FirebaseExchangeRequest.serializer)
       ..add(GeoPoint.serializer)
       ..add(GetAvailability200Response.serializer)
+      ..add(GetDriverDocuments200Response.serializer)
       ..add(GetDriverProfile200Response.serializer)
       ..add(GetEmergencyContacts200Response.serializer)
       ..add(GetHealth200Response.serializer)
@@ -96,6 +106,12 @@ Serializers _$serializers = (Serializers().toBuilder()
           const FullType(BuiltList, const [const FullType(Commute)]),
           () => ListBuilder<Commute>())
       ..addBuilderFactory(
+          const FullType(BuiltList, const [const FullType(DocumentKind)]),
+          () => ListBuilder<DocumentKind>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [const FullType(DocumentKind)]),
+          () => ListBuilder<DocumentKind>())
+      ..addBuilderFactory(
           const FullType(BuiltList, const [const FullType(EmergencyContact)]),
           () => ListBuilder<EmergencyContact>())
       ..addBuilderFactory(
@@ -119,6 +135,10 @@ Serializers _$serializers = (Serializers().toBuilder()
       ..addBuilderFactory(
           const FullType(BuiltList, const [const FullType(TripMember)]),
           () => ListBuilder<TripMember>())
+      ..addBuilderFactory(
+          const FullType(
+              BuiltMap, const [const FullType(String), const FullType(String)]),
+          () => MapBuilder<String, String>())
       ..addBuilderFactory(
           const FullType(BuiltMap, const [
             const FullType(String),

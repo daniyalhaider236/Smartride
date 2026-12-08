@@ -20,6 +20,7 @@ from sqlalchemy import select, text, update
 from sqlalchemy.dialects.postgresql import insert
 from sqlalchemy.ext.asyncio import AsyncSession
 
+from app.core.config import get_settings
 from app.core.envelope import AppError, ErrorCode
 from app.db.models import DailyRideInstance, JobRun, Trip, TripMember
 from app.domain.commutes import recurrence as rec
@@ -38,6 +39,8 @@ SELECT a.driver_id, v.id AS vehicle_id, LEAST(a.seats, v.seats) AS seats,
 FROM driver_availability a
 JOIN vehicles v ON v.driver_id = a.driver_id AND v.is_active
 WHERE a.is_active AND (a.days_mask & :bit) <> 0
+  AND (NOT CAST(:verified_only AS boolean) OR EXISTS (SELECT 1 FROM driver_profiles dp
+       WHERE dp.user_id = a.driver_id AND dp.verification_status = 'approved'))  -- FR02: approved drivers only
 """)
 
 _CANDIDATES = text("""
@@ -96,7 +99,7 @@ async def _plan(rows, seats_left: dict, service_date: date, leg: str) -> tuple[d
 async def _match_leg(session: AsyncSession, service_date: date, leg: str, run_id: uuid.UUID) -> dict:
     bit = 1 << service_date.weekday()
     params = {"d": service_date, "leg": leg, "bit": bit, "radius": ga.MAX_DETOUR_M,
-              "slack": proximity.WINDOW_SLACK_MIN}
+              "slack": proximity.WINDOW_SLACK_MIN, "verified_only": get_settings().verified_drivers_only}
     rows = (await session.execute(_CANDIDATES, params)).all()
     drivers = {r.driver_id: r for r in (await session.execute(_DRIVERS, params)).all()}
 

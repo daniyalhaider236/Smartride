@@ -30,6 +30,29 @@ export interface FleetTrip {
   position: { lat: number; lng: number; at: string; speed_mps: number | null } | null
 }
 
+export type VerificationStatus = 'pending' | 'approved' | 'rejected'
+
+export interface VerificationRow { driver_id: string; name: string; status: VerificationStatus; submitted_at: string | null }
+
+export interface VerificationDoc { id: string; kind: string; label: string; size_bytes: number; content_type: string }
+
+export interface VerificationCase {
+  driver_id: string
+  name: string
+  status: VerificationStatus | 'unverified'
+  submitted_at: string | null
+  fields: {
+    cnic_number: string | null
+    licence_number: string | null
+    vehicle: { make_model: string; colour: string | null; plate: string; seats: number } | null
+  }
+  documents: VerificationDoc[]
+  reviewed_at: string | null
+  reviewed_by: string | null
+  rejection_code: string | null
+  rejection_reasons: Record<string, string>
+}
+
 export interface Staff { id: string; email: string; display_name: string; role: string }
 
 export class ApiError extends Error {
@@ -63,6 +86,20 @@ export const api = {
       method: 'POST', body: JSON.stringify({ reason }),
     }),
   fleet: () => call<FleetTrip[]>('/fleet'),
+  // Driver verification (Task-2.2, FR02-02/03): scans and the CNIC number come only from audited reveals.
+  verifications: (status: VerificationStatus) => call<VerificationRow[]>(`/verifications?status=${status}`),
+  verification: (driverId: string) => call<VerificationCase>(`/verifications/${driverId}`),
+  revealDocument: (driverId: string, docId: string, reason: string) =>
+    call<{ url: string; content_type: string; expires_in_s: number }>(
+      `/verifications/${driverId}/documents/${docId}/reveal`, { method: 'POST', body: JSON.stringify({ reason }) }),
+  revealCnic: (driverId: string, reason: string) =>
+    call<{ cnic_number: string }>(`/verifications/${driverId}/reveal-cnic`, {
+      method: 'POST', body: JSON.stringify({ reason }),
+    }),
+  decide: (driverId: string, decision: 'approve' | 'reject', rejectionCode?: string) =>
+    call<VerificationCase>(`/verifications/${driverId}/${decision}`, {
+      method: 'POST', body: JSON.stringify({ rejection_code: rejectionCode ?? null }),
+    }),
 }
 
 export const NEXT: Partial<Record<AlertStatus, AlertStatus>> = {
