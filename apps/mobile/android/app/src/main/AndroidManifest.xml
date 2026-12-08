@@ -6,6 +6,15 @@
     <!-- Document scanning (Task-2.2) uses only the camera; the camera plugin's microphone and storage requests are
          dropped because SmartRide records no audio and keeps scans in memory until upload. -->
     <uses-permission android:name="android.permission.CAMERA"/>
+    <!-- Background GPS during a trip (Task-4.5, ADR-0003 §2.2): a foreground service of type location keeps the app
+         alive with the screen off. Started while the app is open, so "while in use" location is enough; no
+         background-location permission is requested. -->
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION"/>
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION"/>
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE"/>
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_LOCATION"/>
+    <uses-permission android:name="android.permission.WAKE_LOCK"/>
+    <uses-permission android:name="android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS"/>
     <uses-permission android:name="android.permission.RECORD_AUDIO" tools:node="remove"/>
     <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" tools:node="remove"/>
     <application
@@ -34,6 +43,12 @@
                 <category android:name="android.intent.category.LAUNCHER"/>
             </intent-filter>
         </activity>
+        <!-- flutter_foreground_task service (name fixed by the plugin). Ends with the app: tracking runs in the app. -->
+        <service
+            android:name="com.pravera.flutter_foreground_task.service.ForegroundService"
+            android:foregroundServiceType="location"
+            android:stopWithTask="true"
+            android:exported="false" />
         <!-- Don't delete the meta-data below.
              This is used by the Flutter tool to generate GeneratedPluginRegistrant.java -->
         <meta-data

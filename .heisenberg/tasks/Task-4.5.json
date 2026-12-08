@@ -1,0 +1,28 @@
+{
+  "task_id": "Task-4.5",
+  "task_type": "feature",
+  "status": "complete",
+  "selected_skills": [
+    "codebase-design",
+    "testing-verification"
+  ],
+  "required_artifacts": [
+    "design.md",
+    "verification.md"
+  ],
+  "required_before_edit": [
+    "design.md"
+  ],
+  "files_in_scope": [
+    "apps/mobile/lib/features/tracking/",
+    "apps/mobile/lib/features/trips/presentation/live_trip_screen.dart",
+    "apps/mobile/lib/features/settings/presentation/settings_page.dart",
+    "apps/mobile/android/app/src/main/",
+    "apps/mobile/pubspec.yaml",
+    "apps/mobile/pubspec.lock",
+    "apps/mobile/test/",
+    "docs/DEPENDENCIES.md",
+    "roadmap_wbs.md"
+  ],
+  "requires_graperoot": false
+}

@@ -36,6 +36,8 @@ void main() {
 
   testWidgets('delete stays disabled until DELETE is typed', (tester) async {
     await pumpSettings(tester);
+    await tester.ensureVisible(find.text('Delete my account'));
+    await tester.pumpAndSettle();
     await tester.tap(find.text('Delete my account'));
     await tester.pumpAndSettle();
     expect(find.text('Delete your account?'), findsOneWidget);

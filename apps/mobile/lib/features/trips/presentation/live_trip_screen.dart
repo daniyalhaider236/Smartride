@@ -4,10 +4,8 @@ import 'dart:math' as math;
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:location/location.dart' as gps;
 import 'package:maplibre_gl/maplibre_gl.dart';
 import 'package:smartride_api/smartride_api.dart';
-import 'package:uuid/uuid.dart';
 
 import '../../../core/config/env.dart';
 import '../../../core/network/api_failure.dart';
@@ -18,6 +16,8 @@ import '../../../core/widgets/app_card.dart';
 import '../../commute/data/commute_repository.dart';
 import '../../ratings/data/rating_repository.dart';
 import '../../safety/presentation/sos_button.dart';
+import '../../tracking/battery_setup_screen.dart';
+import '../../tracking/driver_tracker.dart';
 import '../application/trip_progress.dart';
 import '../data/trip_repository.dart';
 import 'trip_cards.dart';
@@ -53,15 +53,6 @@ class _LiveTripScreenState extends ConsumerState<LiveTripScreen> {
   bool _simulating = false;
   String? _error;
 
-  // Driver GPS sharing.
-  final _gps = gps.Location();
-  StreamSubscription<gps.LocationData>? _gpsSub;
-  final _deviceId = 'phone-${const Uuid().v4().substring(0, 8)}';
-  final _queue = <LocationSample>[];
-  int _seq = 0;
-  ({double lat, double lng})? _lastFix;
-  String? _gpsProblem;
-
   TripRepository get _repo => ref.read(tripRepositoryProvider);
 
   @override
@@ -73,8 +64,7 @@ class _LiveTripScreenState extends ConsumerState<LiveTripScreen> {
 
   @override
   void dispose() {
-    _timer?.cancel();
-    _gpsSub?.cancel();
+    _timer?.cancel(); // GPS sharing carries on in the tracker until the trip ends
     super.dispose();
   }
 
@@ -90,7 +80,6 @@ class _LiveTripScreenState extends ConsumerState<LiveTripScreen> {
         if (trip.status != TripStatus.inProgress) _simulating = false;
       });
       _syncGps();
-      await _flush();
       await _drawCar();
       if (trip.status == TripStatus.completed || trip.status == TripStatus.cancelled) _timer?.cancel();
       if (trip.status == TripStatus.completed) ref.invalidate(pendingRatingsProvider); // FR14: rate it
@@ -99,64 +88,16 @@ class _LiveTripScreenState extends ConsumerState<LiveTripScreen> {
     }
   }
 
-  // ---- Driver GPS -----------------------------------------------------------------------------------------
+  // ---- Driver GPS (Task-4.5: the app-wide tracker shares it, also in the background) -------------------
 
   void _syncGps() {
+    final tracker = ref.read(driverTrackerProvider);
     final want = widget.asDriver && !_simulating && _trip.status == TripStatus.inProgress;
-    if (want && _gpsSub == null) {
-      _startGps();
-    } else if (!want && _gpsSub != null) {
-      _gpsSub!.cancel();
-      _gpsSub = null;
+    if (want && tracker.tripId != _trip.id) {
+      tracker.start(_trip.id);
+    } else if (!want && tracker.tripId == _trip.id) {
+      tracker.stop();
     }
-  }
-
-  Future<void> _startGps() async {
-    _gpsSub = const Stream<gps.LocationData>.empty().listen((_) {}); // placeholder so we start only once
-    try {
-      if (!await _gps.serviceEnabled() && !await _gps.requestService()) {
-        return _gpsOff('Location is turned off, so riders cannot see your car.');
-      }
-      var perm = await _gps.hasPermission();
-      if (perm == gps.PermissionStatus.denied) perm = await _gps.requestPermission();
-      if (perm != gps.PermissionStatus.granted && perm != gps.PermissionStatus.grantedLimited) {
-        return _gpsOff('Allow location so riders can see your car.');
-      }
-      await _gps.changeSettings(accuracy: gps.LocationAccuracy.high, interval: 3000, distanceFilter: 5);
-      await _gpsSub?.cancel();
-      _gpsSub = _gps.onLocationChanged.listen(_onFix);
-      if (mounted) setState(() => _gpsProblem = null);
-    } catch (_) {
-      _gpsOff('Could not start location sharing.');
-    }
-  }
-
-  void _gpsOff(String why) {
-    if (mounted) setState(() => _gpsProblem = why);
-  }
-
-  void _onFix(gps.LocationData d) {
-    _lastFix = (lat: d.latitude, lng: d.longitude);
-    final t = d.time == null ? DateTime.now() : DateTime.fromMillisecondsSinceEpoch(d.time!.toInt());
-    _queue.add(LocationSample((b) => b
-      ..seq = _seq++
-      ..eventTime = t.toUtc()
-      ..lat = d.latitude
-      ..lng = d.longitude
-      ..accuracyM = d.accuracy == null ? null : math.max(0, d.accuracy!)
-      ..speedMps = d.speed == null || d.speed! < 0 ? null : d.speed
-      ..headingDeg = d.heading == null || d.heading! < 0 || d.heading! > 360 ? null : d.heading));
-    if (_queue.length > 500) _queue.removeRange(0, _queue.length - 500);
-  }
-
-  /// Sends queued samples; on failure they stay queued and go with the next poll (offline flush).
-  Future<void> _flush() async {
-    if (_queue.isEmpty || _trip.status != TripStatus.inProgress) return;
-    final batch = List<LocationSample>.of(_queue);
-    try {
-      await _repo.uploadLocations(_trip.id, _deviceId, batch);
-      _queue.removeRange(0, batch.length);
-    } on ApiFailure catch (_) {/* retried next poll */}
   }
 
   // ---- Map ------------------------------------------------------------------------------------------------
@@ -219,10 +160,15 @@ class _LiveTripScreenState extends ConsumerState<LiveTripScreen> {
     }
   }
 
+  /// Before the first trip of this app run, offers the battery settings that keep GPS sharing alive.
+  Future<void> _startTrip() async {
+    await BatterySetupScreen.offerBeforeTrip(context, ref);
+    if (mounted) await _act(() => _repo.start(_trip.id));
+  }
+
   Future<void> _simulate() async {
     setState(() => _simulating = true);
-    _gpsSub?.cancel();
-    _gpsSub = null;
+    _syncGps();
     _car = null;
     await _map?.clearCircles();
     await _act(() => _repo.simulate(_trip.id));
@@ -238,6 +184,7 @@ class _LiveTripScreenState extends ConsumerState<LiveTripScreen> {
     final c = AppColors.of(context);
     final t = Theme.of(context).textTheme;
     final done = _trip.status == TripStatus.completed;
+    final gpsProblem = widget.asDriver ? ref.watch(driverTrackerProvider).problem : null;
     return Scaffold(
       appBar: AppBar(title: Text(legLabel(_trip.leg))),
       body: Column(children: [
@@ -258,8 +205,8 @@ class _LiveTripScreenState extends ConsumerState<LiveTripScreen> {
               top: Tokens.spaceLg,
               child: _Banner(
                 text: widget.asDriver ? driverHeadline(_trip) : riderHeadline(_trip),
-                note: _error ?? _gpsProblem ?? _signalNote(),
-                warn: _error != null || _gpsProblem != null,
+                note: _error ?? gpsProblem ?? _signalNote(),
+                warn: _error != null || gpsProblem != null,
               ),
             ),
           ]),
@@ -294,7 +241,9 @@ class _LiveTripScreenState extends ConsumerState<LiveTripScreen> {
   List<Widget> _sos() => [
         SosHoldButton(
           tripId: _trip.id,
-          locate: () => _lastFix ?? (_pos == null ? null : (lat: _pos!.lat, lng: _pos!.lng)),
+          locate: () =>
+              (widget.asDriver ? ref.read(driverTrackerProvider).lastFix : null) ??
+              (_pos == null ? null : (lat: _pos!.lat, lng: _pos!.lng)),
         ),
         const SizedBox(height: Tokens.spaceLg),
       ];
@@ -328,7 +277,7 @@ class _LiveTripScreenState extends ConsumerState<LiveTripScreen> {
         Text('${_trip.members.length} rider${_trip.members.length == 1 ? '' : 's'} to pick up', style: t.titleMedium),
         const SizedBox(height: Tokens.spaceMd),
         AppButton(label: 'Start trip', icon: Icons.play_arrow, height: Tokens.sizeButtonDriverPrimary,
-            loading: _busy, onPressed: _busy ? null : () => _act(() => _repo.start(_trip.id))),
+            loading: _busy, onPressed: _busy ? null : _startTrip),
       ],
       for (final m in _trip.members) ...[
         Row(children: [
