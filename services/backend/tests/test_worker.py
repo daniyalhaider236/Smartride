@@ -13,7 +13,8 @@ def test_schedule_is_20_22_2215_pkt():
     s = build_scheduler()
     got = {j.id: (str(j.trigger.fields[5]), str(j.trigger.fields[6])) for j in s.get_jobs()
            if j.id != "relay_outbox"}
-    assert got == {"generate_rides": ("20", "0"), "lock_rides": ("22", "0"), "nightly_matching": ("22", "15")}
+    assert got == {"generate_rides": ("20", "0"), "lock_rides": ("22", "0"), "nightly_matching": ("22", "15"),
+                   "score_drivers": ("22", "40")}
     relay = s.get_job("relay_outbox")  # Task-3.8: outbox relay every 10 s
     assert relay is not None and relay.trigger.interval.total_seconds() == 10
     assert str(s.timezone) == "Asia/Karachi"

@@ -19,6 +19,9 @@ from app.db.models import Outbox, PushToken
 log = logging.getLogger("smartride.relay")
 BACKOFF = [timedelta(seconds=15), timedelta(minutes=1), timedelta(minutes=5), timedelta(minutes=15)]
 BATCH = 50
+# Rows are stamped by PostgreSQL's clock and compared with this process's clock; on Windows the two can differ by a
+# few milliseconds, so a row stamped "now" is treated as due (shortest retry gap is 15 s, so backoff is unaffected).
+CLOCK_TOLERANCE = timedelta(seconds=1)
 
 
 def default_provider() -> INotificationProvider:
@@ -43,7 +46,7 @@ async def relay_once(session: AsyncSession, provider: INotificationProvider, now
                      only_users: set | None = None, sms: ISmsProvider | None = None,
                      only_phones: set | None = None) -> dict:
     """Send what is due. Commits. Returns counts by outcome. `only_users` scopes a pass (tests use it)."""
-    q = select(Outbox).where(Outbox.status == "pending", Outbox.next_attempt_at <= now)
+    q = select(Outbox).where(Outbox.status == "pending", Outbox.next_attempt_at <= now + CLOCK_TOLERANCE)
     if only_users is not None or only_phones is not None:
         q = q.where(Outbox.user_id.in_(only_users or set()) | Outbox.phone.in_(only_phones or set()))
     rows = (await session.execute(q.order_by(Outbox.created_at).limit(BATCH)

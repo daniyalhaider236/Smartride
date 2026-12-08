@@ -1,0 +1,28 @@
+{
+  "task_id": "Task-5.3",
+  "selected_skills": [
+    "codebase-design",
+    "testing-verification"
+  ],
+  "artifacts": [
+    ".heisenberg/artifacts/Task-5.3/design.md",
+    ".heisenberg/artifacts/Task-5.3/verification.md"
+  ],
+  "files_checked": [
+    "services/backend/app/domain/scoring/",
+    "services/backend/app/ml/",
+    "services/backend/app/services/driver_scores.py",
+    "services/backend/app/db/models.py",
+    "services/backend/migrations/versions/",
+    "services/backend/app/worker/",
+    "services/backend/tests/",
+    "services/backend/pyproject.toml",
+    "docs/evaluation/driver-scoring/",
+    "docs/DEPENDENCIES.md",
+    "roadmap_wbs.md"
+  ],
+  "verification": [
+    "see .heisenberg/artifacts/Task-5.3/verification.md"
+  ],
+  "created_at": "2026-12-08"
+}

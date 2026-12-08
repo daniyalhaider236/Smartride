@@ -20,6 +20,7 @@ Libraries added under `AGENTS.md`. Versions are pinned where installed; licences
 | apscheduler | 3.11.3 | MIT | ADR-0001 / ADR-0005 worker scheduler |
 | deap | 1.4.3 | LGPL-3.0 | AIDR-0001 (Task-5.1 genetic algorithm); pulls in numpy 2.5.5 (BSD-3-Clause) |
 | matplotlib (dev only) | 3.10.8 | Matplotlib License (PSF-based, BSD-compatible) | Task-5.2 benchmark convergence plot (AIDR-0001 §2.3); not used at runtime |
+| scikit-learn (dev only) | 1.7.2 | BSD-3-Clause | AIDR-0002 (Task-5.3 training, Platt/isotonic calibration, random forest challenger); runtime uses the exported JSON model; pulls in scipy 1.18.1 (BSD-3-Clause), joblib (BSD-3-Clause), threadpoolctl (BSD-3-Clause) |
 | firebase_messaging (mobile) | 17.1.0 | BSD-3-Clause | ADR-0001/ADR-0003 FCM; Task-3.8 push registration and foreground banners |
 | url_launcher (mobile) | 6.3.3 | BSD-3-Clause | Task-3.5 SOS: native SMS intent and one-tap dial (FR12-03) |
 | httpx (dev) | 0.28.1 | BSD-3-Clause | Testing |
