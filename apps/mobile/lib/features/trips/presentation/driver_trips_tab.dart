@@ -8,6 +8,8 @@ import '../../../core/widgets/vehicle_art.dart';
 import '../../commute/presentation/rider_home_tab.dart' show ErrorCard;
 import '../../fares/data/fare_repository.dart';
 import '../../fares/presentation/fare_cards.dart';
+import '../../ratings/data/rating_repository.dart';
+import '../../ratings/presentation/rating_cards.dart';
 import '../../rides/presentation/day_choice_card.dart' show dateOf, dayName;
 import '../data/trip_repository.dart';
 import 'reassignment_cards.dart';
@@ -29,6 +31,7 @@ class DriverTripsTab extends ConsumerWidget {
         ref.invalidate(upcomingTripsProvider);
         ref.invalidate(reassignmentOffersProvider);
         ref.invalidate(openFaresProvider);
+        ref.invalidate(pendingRatingsProvider);
         await ref.read(upcomingTripsProvider.future);
       },
       child: ListView(
@@ -46,6 +49,7 @@ class DriverTripsTab extends ConsumerWidget {
             BackupOfferCard(offer: offer),
             const SizedBox(height: Tokens.spaceLg),
           ],
+          const PendingRatingsSection(), // FR14-01: rate riders from completed trips
           // Riders' fare offers waiting for an answer (Task-2.6, FR09-02).
           for (final fare in fares) ...[
             FareOfferCard(fare: fare),

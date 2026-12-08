@@ -25,6 +25,7 @@ from app.core.envelope import AppError, ErrorCode
 from app.db.models import DailyRideInstance, JobRun, Trip, TripMember
 from app.domain.commutes import recurrence as rec
 from app.domain.matching import ga, proximity
+from app.domain.scoring import ratings as rating_rules
 from app.services import optimiser_runner, outbox
 from app.services.commutes import ensure_rides, lock_due_rides
 
@@ -53,6 +54,7 @@ WITH riders AS (
   WHERE r.service_date = :d AND r.leg = :leg AND r.status IN ('scheduled', 'confirmed') AND r.trip_id IS NULL
 ), drivers AS (""" + _DRIVERS.text + """)
 SELECT r.ride_id, dr.driver_id, r.pickup_time,
+       (SELECT u.punctuality_score FROM users u WHERE u.id = r.rider_id) AS punctuality,
        ST_Distance(r.p::geography, dr.line::geography) + ST_Distance(r.d::geography, dr.line::geography) AS detour_m,
        ST_Length(dr.line::geography)
          * (ST_LineLocatePoint(dr.line, r.d) - ST_LineLocatePoint(dr.line, r.p)) AS overlap_m
@@ -84,7 +86,8 @@ log = logging.getLogger(__name__)
 
 async def _plan(rows, seats_left: dict, service_date: date, leg: str) -> tuple[dict, str, dict]:
     """GA plan under the watchdog, or the greedy baseline plan. Returns (plan, engine, details for the summary)."""
-    pairs = [ga.Pair(r.ride_id, r.driver_id, max(r.overlap_m, 0.0), r.detour_m) for r in rows]
+    pairs = [ga.Pair(r.ride_id, r.driver_id, max(r.overlap_m, 0.0), r.detour_m, rating_rules.priority(r.punctuality))
+             for r in rows]
     # Reproducible nightly runs: the same date and leg always evolve from the same seed.
     seed = int(service_date.strftime("%Y%m%d")) * 2 + (leg == "return")
     try:

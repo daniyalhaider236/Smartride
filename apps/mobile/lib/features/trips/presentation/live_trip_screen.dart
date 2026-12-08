@@ -16,6 +16,7 @@ import '../../../core/theme/tokens.g.dart';
 import '../../../core/widgets/app_button.dart';
 import '../../../core/widgets/app_card.dart';
 import '../../commute/data/commute_repository.dart';
+import '../../ratings/data/rating_repository.dart';
 import '../../safety/presentation/sos_button.dart';
 import '../application/trip_progress.dart';
 import '../data/trip_repository.dart';
@@ -92,6 +93,7 @@ class _LiveTripScreenState extends ConsumerState<LiveTripScreen> {
       await _flush();
       await _drawCar();
       if (trip.status == TripStatus.completed || trip.status == TripStatus.cancelled) _timer?.cancel();
+      if (trip.status == TripStatus.completed) ref.invalidate(pendingRatingsProvider); // FR14: rate it
     } on ApiFailure catch (f) {
       if (mounted) setState(() => _error = f.message);
     }
@@ -208,6 +210,7 @@ class _LiveTripScreenState extends ConsumerState<LiveTripScreen> {
       if (trip.status == TripStatus.completed) {
         ref.invalidate(upcomingTripsProvider);
         ref.invalidate(ridesProvider);
+        ref.invalidate(pendingRatingsProvider);
       }
     } on ApiFailure catch (e) {
       if (mounted) ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(e.message)));

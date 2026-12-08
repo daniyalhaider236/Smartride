@@ -71,7 +71,9 @@ async def nightly_matching(now: datetime | None = None):
 async def score_drivers(now: datetime | None = None):
     """22:40 PKT, after the binding run: refresh every driver's score inputs (Task-5.3, shadow mode)."""
     async def body(session, now):
-        return await driver_scores.refresh_all(session, now)
+        out = await driver_scores.refresh_all(session, now)
+        out["riders"] = await driver_scores.refresh_riders(session, now)  # FR14-01 rider punctuality
+        return out
     return await _run("score_drivers", body, now)
 
 

@@ -9,6 +9,8 @@ import '../../../core/widgets/vehicle_art.dart';
 import '../../commute/data/commute_repository.dart';
 import '../../commute/presentation/rider_home_tab.dart' show ErrorCard;
 import '../../fares/presentation/fare_cards.dart';
+import '../../ratings/data/rating_repository.dart';
+import '../../ratings/presentation/rating_cards.dart';
 import '../../trips/data/trip_repository.dart';
 import '../../trips/presentation/trip_cards.dart';
 import 'coming_check_card.dart';
@@ -25,6 +27,7 @@ class RidesTab extends ConsumerWidget {
     return RefreshIndicator(
       onRefresh: () async {
         ref.invalidate(ridesProvider);
+        ref.invalidate(pendingRatingsProvider);
         await ref.read(ridesProvider.future);
       },
       child: ListView(
@@ -38,6 +41,7 @@ class RidesTab extends ConsumerWidget {
             passengers: 1,
           ),
           const SizedBox(height: Tokens.spaceXxl),
+          const PendingRatingsSection(), // FR14-01: rate last week's completed rides
           ...rides.when(
             loading: () => [const Center(child: CircularProgressIndicator())],
             error: (e, _) =>

@@ -16,6 +16,7 @@ import 'package:smartride_api/src/api/commutes_api.dart';
 import 'package:smartride_api/src/api/dev_api.dart';
 import 'package:smartride_api/src/api/fares_api.dart';
 import 'package:smartride_api/src/api/profile_api.dart';
+import 'package:smartride_api/src/api/ratings_api.dart';
 import 'package:smartride_api/src/api/rides_api.dart';
 import 'package:smartride_api/src/api/safety_api.dart';
 import 'package:smartride_api/src/api/system_api.dart';
@@ -155,6 +156,12 @@ class SmartrideApi {
   /// by doing that all interceptors will not be executed
   ProfileApi getProfileApi() {
     return ProfileApi(dio, serializers);
+  }
+
+  /// Get RatingsApi instance, base route and serializer can be overridden by a given but be careful,
+  /// by doing that all interceptors will not be executed
+  RatingsApi getRatingsApi() {
+    return RatingsApi(dio, serializers);
   }
 
   /// Get RidesApi instance, base route and serializer can be overridden by a given but be careful,

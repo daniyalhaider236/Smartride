@@ -1,7 +1,7 @@
 openapi: 3.0.3
 info:
   title: SmartRide Prototype API
-  version: 0.2.1
+  version: 0.2.2
   description: >
     Contract for the 30% prototype journey (ADR-0006). Every JSON response is
     wrapped in SuccessEnvelope or ErrorEnvelope (ADR-0001). Real-time messages
@@ -20,6 +20,7 @@ tags:
   - name: rides
   - name: trips
   - name: fares
+  - name: ratings
   - name: safety
   - name: dev
 
@@ -741,6 +742,53 @@ paths:
         - { name: flagged, in: query, schema: { type: boolean, default: true } }
       responses:
         "200": { description: Fare sessions with bids }
+
+  /api/v1/ratings/pending:
+    get:
+      tags: [ratings]
+      operationId: listPendingRatings
+      description: Completed rides from the last 7 days the caller can still rate, for their active role (UC14).
+      responses:
+        "200":
+          description: Rides to rate
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: "#/components/schemas/SuccessEnvelope"
+                  - type: object
+                    properties:
+                      data:
+                        type: array
+                        items: { $ref: "#/components/schemas/PendingRating" }
+
+  /api/v1/ratings:
+    post:
+      tags: [ratings]
+      operationId: rateRide
+      description: >-
+        Rate the other party of a completed ride with 1-5 stars and tags
+        (FR14-01, TC-14 step 1). One rating per party per ride; a duplicate
+        gets 409 (TC-14 step 2).
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/RatingInput" }
+      responses:
+        "201":
+          description: Rating stored
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: "#/components/schemas/SuccessEnvelope"
+                  - type: object
+                    properties:
+                      data: { $ref: "#/components/schemas/Rating" }
+        "404": { $ref: "#/components/responses/Error" }
+        "409": { $ref: "#/components/responses/Error" }
+        "422": { $ref: "#/components/responses/Error" }
 
   /api/v1/reassignment-offers:
     get:
@@ -1559,6 +1607,46 @@ components:
         escrow_balance_pkr: { type: integer, description: "Rider negative = still owes; driver positive = still due" }
         entries: { type: array, items: { $ref: "#/components/schemas/WalletEntry" } }
         settlements: { type: array, items: { $ref: "#/components/schemas/WeeklySettlement" } }
+
+    RatingTag:
+      type: object
+      required: [key, label]
+      properties:
+        key: { type: string }
+        label: { type: string }
+
+    PendingRating:
+      type: object
+      required: [ride_id, trip_id, rater_role, with, service_date, leg, tags]
+      properties:
+        ride_id: { type: string, format: uuid }
+        trip_id: { type: string, format: uuid }
+        rater_role: { type: string, enum: [rider, driver], description: The caller's side }
+        with: { type: string, description: First name of the person to rate }
+        service_date: { type: string, format: date }
+        leg: { $ref: "#/components/schemas/Leg" }
+        pickup_time: { type: string, nullable: true }
+        tags: { type: array, items: { $ref: "#/components/schemas/RatingTag" }, description: Tags allowed for this direction }
+
+    RatingInput:
+      type: object
+      additionalProperties: false
+      required: [ride_id, stars]
+      properties:
+        ride_id: { type: string, format: uuid }
+        stars: { type: integer, minimum: 1, maximum: 5 }
+        tags: { type: array, maxItems: 6, items: { type: string } }
+
+    Rating:
+      type: object
+      required: [id, ride_id, rater_role, stars, tags, created_at]
+      properties:
+        id: { type: string, format: uuid }
+        ride_id: { type: string, format: uuid }
+        rater_role: { type: string, enum: [rider, driver] }
+        stars: { type: integer, minimum: 1, maximum: 5 }
+        tags: { type: array, items: { type: string } }
+        created_at: { type: string, format: date-time }
 
     LocationSample:
       type: object

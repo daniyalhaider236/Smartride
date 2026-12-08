@@ -60,6 +60,7 @@ import 'package:smartride_api/src/model/health.dart';
 import 'package:smartride_api/src/model/leg.dart';
 import 'package:smartride_api/src/model/list_commutes200_response.dart';
 import 'package:smartride_api/src/model/list_fares200_response.dart';
+import 'package:smartride_api/src/model/list_pending_ratings200_response.dart';
 import 'package:smartride_api/src/model/list_reassignment_offers200_response.dart';
 import 'package:smartride_api/src/model/list_rides200_response.dart';
 import 'package:smartride_api/src/model/list_trips200_response.dart';
@@ -70,9 +71,14 @@ import 'package:smartride_api/src/model/matching_run_request.dart';
 import 'package:smartride_api/src/model/matching_run_result.dart';
 import 'package:smartride_api/src/model/member_status.dart';
 import 'package:smartride_api/src/model/meta.dart';
+import 'package:smartride_api/src/model/pending_rating.dart';
 import 'package:smartride_api/src/model/place.dart';
 import 'package:smartride_api/src/model/push_token_registered.dart';
 import 'package:smartride_api/src/model/push_token_request.dart';
+import 'package:smartride_api/src/model/rate_ride201_response.dart';
+import 'package:smartride_api/src/model/rating.dart';
+import 'package:smartride_api/src/model/rating_input.dart';
+import 'package:smartride_api/src/model/rating_tag.dart';
 import 'package:smartride_api/src/model/reassignment_offer.dart';
 import 'package:smartride_api/src/model/refresh_request.dart';
 import 'package:smartride_api/src/model/register_push_token200_response.dart';
@@ -153,6 +159,7 @@ part 'serializers.g.dart';
   Leg,
   ListCommutes200Response,
   ListFares200Response,
+  ListPendingRatings200Response,
   ListReassignmentOffers200Response,
   ListRides200Response,
   ListTrips200Response,
@@ -163,9 +170,14 @@ part 'serializers.g.dart';
   MatchingRunResult,
   MemberStatus,
   Meta,
+  PendingRating,
   Place,
   PushTokenRegistered,
   PushTokenRequest,
+  RateRide201Response,
+  Rating,
+  RatingInput,
+  RatingTag,
   ReassignmentOffer,
   RefreshRequest,
   RegisterPushToken200Response,
@@ -215,6 +227,10 @@ Serializers serializers = (_$serializers.toBuilder()
         () => ListBuilder<WeeklySettlement>(),
       )
       ..addBuilderFactory(
+        const FullType(BuiltList, [FullType(PendingRating)]),
+        () => ListBuilder<PendingRating>(),
+      )
+      ..addBuilderFactory(
         const FullType(BuiltList, [FullType(Commute)]),
         () => ListBuilder<Commute>(),
       )
@@ -225,6 +241,10 @@ Serializers serializers = (_$serializers.toBuilder()
       ..addBuilderFactory(
         const FullType(BuiltList, [FullType(LocationSample)]),
         () => ListBuilder<LocationSample>(),
+      )
+      ..addBuilderFactory(
+        const FullType(BuiltList, [FullType(RatingTag)]),
+        () => ListBuilder<RatingTag>(),
       )
       ..addBuilderFactory(
         const FullType(BuiltList, [FullType(ReassignmentOffer)]),
@@ -261,6 +281,10 @@ Serializers serializers = (_$serializers.toBuilder()
       ..addBuilderFactory(
         const FullType(BuiltList, [FullType(WalletEntry)]),
         () => ListBuilder<WalletEntry>(),
+      )
+      ..addBuilderFactory(
+        const FullType(BuiltList, [FullType(String)]),
+        () => ListBuilder<String>(),
       )
       ..add(AvailabilityInput.serializer)
       ..add(CommuteInput.serializer)
