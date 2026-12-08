@@ -82,7 +82,7 @@ flowchart LR
 | **Task-4.2** | Mobile Design Tokens & Ethereal Glass Theme | Umer | `apps/mobile/lib/theme/tokens.dart`, `app_theme.dart` (zero raw hex/px) | 3 files | DONE |
 | **Task-4.3** | Authentication & Phone OTP Verification Flow | Umer | `apps/mobile/lib/features/auth/` (presentation, state, repository) | 4 files | DONE |
 | **Task-4.4** | Commuter Recurring Ride Subscription View | Umer | `apps/mobile/lib/features/subscriptions/` (screens, map picker) | 4 files | DONE |
-| **Task-4.5** | Background GPS Service & OEM Battery Bypass | Umer | `apps/mobile/lib/features/tracking/background_service.dart`, battery settings screen | 3 files | PARTIAL (foreground only) |
+| **Task-4.5** | Background GPS Service & OEM Battery Bypass | Umer | `apps/mobile/lib/features/tracking/background_service.dart`, battery settings screen | 3 files | DONE (`lib/features/tracking/`: app-wide tracker, location foreground service with wake lock, battery-exemption and maker autostart screen; tracking ends if the app is swiped away; phone check of screen-off sharing pending) |
 | **Task-4.6** | Live Vehicle Tracking & 60fps Route Display | Umer | `apps/mobile/lib/features/tracking/live_map_view.dart`, polyline renderer | 3 files | DONE |
 | **Task-4.7** | Zero-Delay SOS Screen & Dual-Vector Trigger | Umer | `apps/mobile/lib/features/safety/sos_widget.dart`, native SMS intent | 3 files | DONE (3 s hold, SMS intent with live link, dial 15/1122, 30 s I-am-safe; Task-3.5) |
 | **Task-4.8** | Web Admin Portal (Vite + React + MapLibre GL) | Umer | `apps/web-admin/` (scaffold, MapLibre fleet map, anomaly alert queue) | 5 files | DONE (staff cookie login, alert queue, audited phone reveal, live map; 2026-12-08) |

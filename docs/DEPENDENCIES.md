@@ -53,7 +53,8 @@ No security advisory check has been run yet.
 | firebase_core | ^5.2.0 | BSD-3-Clause | ADR-0007 |
 | firebase_auth | ^7.1.0 | BSD-3-Clause | ADR-0007 |
 | maplibre_gl | ^0.28.1 | BSD-3-Clause | ADR-0008 (map; built for Java 17, see apps/mobile/android/build.gradle.kts) |
-| location | ^10.2.0 | MIT | ADR-0007 (driver GPS sharing on the live trip screen, Task-4.5 foreground form) |
+| location | ^10.2.0 | MIT | ADR-0007 (driver GPS; Task-4.5 tracker shares it with the app in the background) |
+| flutter_foreground_task | ^11.0.3 | MIT | ADR-0003 §2.2 (location foreground service and battery exemption, Task-4.5) |
 | built_value (dev) | ^8.13.1 | BSD-3-Clause | Supporting (tests deserialise generated models) |
 | Google Services Gradle plugin | 4.6.0 | Apache-2.0 | Firebase config |
 | Plus Jakarta Sans (variable font, bundled) | google/fonts main, fetched 2026-12-05 | SIL OFL 1.1 (`assets/fonts/OFL.txt`) | FDR-0002 |

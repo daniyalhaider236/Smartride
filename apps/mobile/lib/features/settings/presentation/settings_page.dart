@@ -9,6 +9,7 @@ import '../../../core/theme/tokens.g.dart';
 import '../../../core/widgets/app_card.dart';
 import '../../auth/application/session_controller.dart';
 import '../../safety/presentation/emergency_contacts_card.dart';
+import '../../tracking/battery_setup_screen.dart';
 
 /// Settings: appearance for everyone (light, dark, match phone) and deleting the account.
 class SettingsPage extends ConsumerWidget {
@@ -55,6 +56,20 @@ class SettingsPage extends ConsumerWidget {
         const SizedBox(height: Tokens.spaceXxl),
         _SectionLabel('Safety'),
         const EmergencyContactsCard(),
+        const SizedBox(height: Tokens.spaceMd),
+        AppCard(
+          child: Material(
+            type: MaterialType.transparency, // the tile's ink draws on the card
+            child: ListTile(
+              contentPadding: EdgeInsets.zero,
+              leading: Icon(Icons.battery_charging_full, color: c.primary),
+              title: Text('Reliable trip tracking', style: t.titleMedium),
+              subtitle: Text('Battery settings that keep location sharing on during trips', style: t.bodySmall),
+              trailing: Icon(Icons.chevron_right, color: c.textMuted),
+              onTap: () => BatterySetupScreen.open(context),
+            ),
+          ),
+        ),
         const SizedBox(height: Tokens.spaceXxl),
         _SectionLabel('Your account'),
         AppCard(

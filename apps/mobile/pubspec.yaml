@@ -50,6 +50,7 @@ dependencies:
   url_launcher: ^6.3.3
   camera: ^0.12.2
   image: ^4.13.1
+  flutter_foreground_task: ^11.0.3
 
 dev_dependencies:
   flutter_test:
