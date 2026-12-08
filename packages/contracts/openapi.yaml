@@ -1,7 +1,7 @@
 openapi: 3.0.3
 info:
   title: SmartRide Prototype API
-  version: 0.1.8
+  version: 0.1.9
   description: >
     Contract for the 30% prototype journey (ADR-0006). Every JSON response is
     wrapped in SuccessEnvelope or ErrorEnvelope (ADR-0001). Real-time messages
@@ -477,6 +477,59 @@ paths:
         "403": { $ref: "#/components/responses/Error" }
         "409": { $ref: "#/components/responses/Error" }
 
+  /api/v1/trips/{tripId}/on-my-way:
+    parameters:
+      - $ref: "#/components/parameters/TripId"
+    post:
+      tags: [trips]
+      operationId: confirmOnMyWay
+      description: The trip's driver confirms they are heading out; the trip is not reassigned (FR08-01, UC08 alternative).
+      responses:
+        "200": { $ref: "#/components/responses/TripResponse" }
+        "404": { $ref: "#/components/responses/Error" }
+        "409": { $ref: "#/components/responses/Error" }
+
+  /api/v1/reassignment-offers:
+    get:
+      tags: [trips]
+      operationId: listReassignmentOffers
+      description: Open backup and surge requests for the calling driver (FR08-02/03).
+      responses:
+        "200":
+          description: Offers
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: "#/components/schemas/SuccessEnvelope"
+                  - type: object
+                    properties:
+                      data:
+                        type: array
+                        items: { $ref: "#/components/schemas/ReassignmentOffer" }
+
+  /api/v1/reassignment-offers/{offerId}/accept:
+    parameters:
+      - $ref: "#/components/parameters/OfferId"
+    post:
+      tags: [trips]
+      operationId: acceptReassignmentOffer
+      description: First acceptor takes over the trip; a later acceptor gets 409 (FR08-02, TC-08 step 3).
+      responses:
+        "200": { $ref: "#/components/responses/ReassignmentOfferResponse" }
+        "404": { $ref: "#/components/responses/Error" }
+        "409": { $ref: "#/components/responses/Error" }
+
+  /api/v1/reassignment-offers/{offerId}/decline:
+    parameters:
+      - $ref: "#/components/parameters/OfferId"
+    post:
+      tags: [trips]
+      operationId: declineReassignmentOffer
+      responses:
+        "200": { $ref: "#/components/responses/ReassignmentOfferResponse" }
+        "404": { $ref: "#/components/responses/Error" }
+
   /api/v1/trips/{tripId}/complete:
     parameters:
       - $ref: "#/components/parameters/TripId"
@@ -651,6 +704,11 @@ components:
       in: path
       required: true
       schema: { type: string, format: uuid }
+    OfferId:
+      name: offerId
+      in: path
+      required: true
+      schema: { type: string, format: uuid }
     IdempotencyKey:
       name: Idempotency-Key
       in: header
@@ -785,6 +843,16 @@ components:
                 properties:
                   data: { $ref: "#/components/schemas/SosAlert" }
 
+    ReassignmentOfferResponse:
+      description: Reassignment offer
+      content:
+        application/json:
+          schema:
+            allOf:
+              - $ref: "#/components/schemas/SuccessEnvelope"
+              - type: object
+                properties:
+                  data: { $ref: "#/components/schemas/ReassignmentOffer" }
     TripResponse:
       description: Trip
       content:
@@ -1080,6 +1148,24 @@ components:
         co_rider_count: { type: integer, minimum: 0 }
         started_at: { type: string, format: date-time, nullable: true }
         completed_at: { type: string, format: date-time, nullable: true }
+        route_check:
+          type: boolean
+          description: The driver has not initiated the route and is being asked "On your way?" (Task-5.8, FR08-01).
+
+    ReassignmentOffer:
+      type: object
+      required: [id, trip_id, tier, leg, service_date, pickup_time, riders, distance_km, status]
+      properties:
+        id: { type: string, format: uuid }
+        trip_id: { type: string, format: uuid }
+        tier: { type: string, enum: [backup, surge] }
+        leg: { $ref: "#/components/schemas/Leg" }
+        service_date: { type: string, format: date }
+        pickup_time: { $ref: "#/components/schemas/LocalTime" }
+        riders: { type: integer, minimum: 1 }
+        distance_km: { type: number, format: double, description: From the driver's start to the first pickup }
+        status: { type: string, enum: [open, accepted, declined, withdrawn] }
+        eta: { type: string, format: date-time, description: "Estimated pickup; returned on accept" }
 
     LocationSample:
       type: object

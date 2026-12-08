@@ -43,6 +43,20 @@ class TripRepository {
 
   Future<Trip> start(String id) => _guard(() async => (await _api.getTripsApi().startTrip(tripId: id)).data!.data!);
 
+  /// "I'm on my way": the trip is not handed to a backup driver (FR08-01).
+  Future<Trip> onMyWay(String id) =>
+      _guard(() async => (await _api.getTripsApi().confirmOnMyWay(tripId: id)).data!.data!);
+
+  /// Open backup and surge requests for this driver (FR08-02/03).
+  Future<List<ReassignmentOffer>> offers() =>
+      _guard(() async => (await _api.getTripsApi().listReassignmentOffers()).data!.data!.toList());
+
+  Future<ReassignmentOffer> acceptOffer(String id) =>
+      _guard(() async => (await _api.getTripsApi().acceptReassignmentOffer(offerId: id)).data!.data!);
+
+  Future<ReassignmentOffer> declineOffer(String id) =>
+      _guard(() async => (await _api.getTripsApi().declineReassignmentOffer(offerId: id)).data!.data!);
+
   Future<Trip> complete(String id) =>
       _guard(() async => (await _api.getTripsApi().completeTrip(tripId: id)).data!.data!);
 
@@ -70,3 +84,6 @@ final tripRepositoryProvider = Provider<TripRepository>((ref) => TripRepository(
 
 final upcomingTripsProvider =
     FutureProvider.autoDispose<List<Trip>>((ref) => ref.watch(tripRepositoryProvider).upcoming());
+
+final reassignmentOffersProvider =
+    FutureProvider.autoDispose<List<ReassignmentOffer>>((ref) => ref.watch(tripRepositoryProvider).offers());

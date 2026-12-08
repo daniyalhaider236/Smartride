@@ -14,6 +14,7 @@ import 'package:built_value/iso_8601_date_time_serializer.dart';
 import 'package:smartride_api/src/date_serializer.dart';
 import 'package:smartride_api/src/model/date.dart';
 
+import 'package:smartride_api/src/model/accept_reassignment_offer200_response.dart';
 import 'package:smartride_api/src/model/account_deleted.dart';
 import 'package:smartride_api/src/model/admin_login_request.dart';
 import 'package:smartride_api/src/model/admin_reveal_phone_request.dart';
@@ -45,6 +46,7 @@ import 'package:smartride_api/src/model/get_trip_position200_response.dart';
 import 'package:smartride_api/src/model/health.dart';
 import 'package:smartride_api/src/model/leg.dart';
 import 'package:smartride_api/src/model/list_commutes200_response.dart';
+import 'package:smartride_api/src/model/list_reassignment_offers200_response.dart';
 import 'package:smartride_api/src/model/list_rides200_response.dart';
 import 'package:smartride_api/src/model/list_trips200_response.dart';
 import 'package:smartride_api/src/model/location_batch.dart';
@@ -57,6 +59,7 @@ import 'package:smartride_api/src/model/meta.dart';
 import 'package:smartride_api/src/model/place.dart';
 import 'package:smartride_api/src/model/push_token_registered.dart';
 import 'package:smartride_api/src/model/push_token_request.dart';
+import 'package:smartride_api/src/model/reassignment_offer.dart';
 import 'package:smartride_api/src/model/refresh_request.dart';
 import 'package:smartride_api/src/model/register_push_token200_response.dart';
 import 'package:smartride_api/src/model/ride_instance.dart';
@@ -87,6 +90,7 @@ import 'package:smartride_api/src/model/weekday.dart';
 part 'serializers.g.dart';
 
 @SerializersFor([
+  AcceptReassignmentOffer200Response,
   AccountDeleted,
   AdminLoginRequest,
   AdminRevealPhoneRequest,
@@ -118,6 +122,7 @@ part 'serializers.g.dart';
   Health,
   Leg,
   ListCommutes200Response,
+  ListReassignmentOffers200Response,
   ListRides200Response,
   ListTrips200Response,
   LocationBatch,
@@ -130,6 +135,7 @@ part 'serializers.g.dart';
   Place,
   PushTokenRegistered,
   PushTokenRequest,
+  ReassignmentOffer,
   RefreshRequest,
   RegisterPushToken200Response,
   RideInstance,
@@ -158,6 +164,10 @@ part 'serializers.g.dart';
   Weekday,
 ])
 Serializers serializers = (_$serializers.toBuilder()
+      ..addBuilderFactory(
+        const FullType(BuiltList, [FullType(ReassignmentOffer)]),
+        () => ListBuilder<ReassignmentOffer>(),
+      )
       ..addBuilderFactory(
         const FullType(BuiltList, [FullType(EmergencyContact)]),
         () => ListBuilder<EmergencyContact>(),

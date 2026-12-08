@@ -184,6 +184,7 @@ class Trip(Base):
     matching_run_id: Mapped[uuid.UUID | None] = mapped_column(ForeignKey("job_runs.id"))
     started_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
     completed_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    route_confirmed_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))  # "I'm on my way" (FR08)
     created_at: Mapped[datetime] = _created()
 
 
@@ -316,7 +317,8 @@ class Outbox(Base):
     __tablename__ = "outbox"
     __table_args__ = (
         CheckConstraint("kind IN ('confirm_reminder','assignment','safety_alert','sos_alert','sos_sms',"
-                        "'noshow_reminder','standby_alert')",
+                        "'noshow_reminder','standby_alert','driver_check','backup_offer','driver_changed',"
+                        "'offer_closed')",
                         name="ck_outbox_kind"),
         CheckConstraint("status IN ('pending','sent','no_device','expired','dead')", name="ck_outbox_status"),
         CheckConstraint("(channel = 'push' AND user_id IS NOT NULL) OR (channel = 'sms' AND phone IS NOT NULL)",
@@ -437,3 +439,44 @@ class RideRisk(Base):
     confirmed_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
     standby_driver_id: Mapped[uuid.UUID | None] = mapped_column(ForeignKey("users.id", ondelete="SET NULL"))
     standby_alerted_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+
+
+class TripReassignment(Base):
+    """Escalation state of one trip whose driver has not initiated the route (Task-5.8, FR08, UC08)."""
+
+    __tablename__ = "trip_reassignments"
+    __table_args__ = (
+        CheckConstraint("state IN ('primary_alerted','backups_queried','surge','reassigned','primary_resumed',"
+                        "'unfilled')", name="ck_reassign_state"),
+    )
+    id: Mapped[uuid.UUID] = _id()
+    trip_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("trips.id", ondelete="CASCADE"), unique=True, nullable=False)
+    primary_driver_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("users.id"), nullable=False)
+    pickup_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False)
+    state: Mapped[str] = mapped_column(String(16), nullable=False)
+    primary_alerted_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False)
+    backups_queried_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    surge_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    closed_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    new_driver_id: Mapped[uuid.UUID | None] = mapped_column(ForeignKey("users.id"))
+    log: Mapped[list] = mapped_column(JSONB, nullable=False, server_default=text("'[]'::jsonb"))
+
+
+class ReassignmentOffer(Base):
+    __tablename__ = "reassignment_offers"
+    __table_args__ = (
+        CheckConstraint("tier IN ('backup','surge')", name="ck_offer_tier"),
+        CheckConstraint("response IS NULL OR response IN ('accepted','declined','withdrawn')", name="ck_offer_response"),
+        UniqueConstraint("reassignment_id", "driver_id", name="uq_offer_driver"),
+    )
+    id: Mapped[uuid.UUID] = _id()
+    reassignment_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("trip_reassignments.id", ondelete="CASCADE"),
+                                                       nullable=False, index=True)
+    driver_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"), nullable=False, index=True)
+    tier: Mapped[str] = mapped_column(String(6), nullable=False)
+    rank: Mapped[int] = mapped_column(SmallInteger, nullable=False)
+    score: Mapped[float | None] = mapped_column(Float)
+    distance_m: Mapped[float | None] = mapped_column(Float)
+    offered_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False)
+    responded_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    response: Mapped[str | None] = mapped_column(String(9))

@@ -25,6 +25,8 @@ class _$Trip extends Trip {
   final DateTime? startedAt;
   @override
   final DateTime? completedAt;
+  @override
+  final bool? routeCheck;
 
   factory _$Trip([void Function(TripBuilder)? updates]) =>
       (TripBuilder()..update(updates))._build();
@@ -38,7 +40,8 @@ class _$Trip extends Trip {
       required this.members,
       this.coRiderCount,
       this.startedAt,
-      this.completedAt})
+      this.completedAt,
+      this.routeCheck})
       : super._();
   @override
   Trip rebuild(void Function(TripBuilder) updates) =>
@@ -59,7 +62,8 @@ class _$Trip extends Trip {
         members == other.members &&
         coRiderCount == other.coRiderCount &&
         startedAt == other.startedAt &&
-        completedAt == other.completedAt;
+        completedAt == other.completedAt &&
+        routeCheck == other.routeCheck;
   }
 
   @override
@@ -74,6 +78,7 @@ class _$Trip extends Trip {
     _$hash = $jc(_$hash, coRiderCount.hashCode);
     _$hash = $jc(_$hash, startedAt.hashCode);
     _$hash = $jc(_$hash, completedAt.hashCode);
+    _$hash = $jc(_$hash, routeCheck.hashCode);
     _$hash = $jf(_$hash);
     return _$hash;
   }
@@ -89,7 +94,8 @@ class _$Trip extends Trip {
           ..add('members', members)
           ..add('coRiderCount', coRiderCount)
           ..add('startedAt', startedAt)
-          ..add('completedAt', completedAt))
+          ..add('completedAt', completedAt)
+          ..add('routeCheck', routeCheck))
         .toString();
   }
 }
@@ -134,6 +140,10 @@ class TripBuilder implements Builder<Trip, TripBuilder> {
   DateTime? get completedAt => _$this._completedAt;
   set completedAt(DateTime? completedAt) => _$this._completedAt = completedAt;
 
+  bool? _routeCheck;
+  bool? get routeCheck => _$this._routeCheck;
+  set routeCheck(bool? routeCheck) => _$this._routeCheck = routeCheck;
+
   TripBuilder() {
     Trip._defaults(this);
   }
@@ -150,6 +160,7 @@ class TripBuilder implements Builder<Trip, TripBuilder> {
       _coRiderCount = $v.coRiderCount;
       _startedAt = $v.startedAt;
       _completedAt = $v.completedAt;
+      _routeCheck = $v.routeCheck;
       _$v = null;
     }
     return this;
@@ -184,6 +195,7 @@ class TripBuilder implements Builder<Trip, TripBuilder> {
             coRiderCount: coRiderCount,
             startedAt: startedAt,
             completedAt: completedAt,
+            routeCheck: routeCheck,
           );
     } catch (_) {
       late String _$failedField;

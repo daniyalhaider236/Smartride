@@ -14,7 +14,7 @@ from app.core.db import get_sessionmaker
 from app.db.models import JobRun
 from app.domain.commutes.recurrence import local_today
 from app.services.commutes import ensure_rides, lock_due_rides
-from app.services import driver_scores, noshow, outbox, relay, safety
+from app.services import driver_scores, noshow, outbox, reassignment, relay, safety
 from app.services.matching import run_matching
 
 log = logging.getLogger("smartride.worker")
@@ -98,6 +98,22 @@ async def noshow_tick():
         return None
 
 
+async def reassign_tick():
+    """Every minute: the 45/30/20-minute driver reassignment tiers (Task-5.8, FR08). Failures are logged; the next
+    minute tries again."""
+    try:
+        async with get_sessionmaker()() as session:
+            out = await reassignment.tick(session, _now())
+            await session.commit()
+        if any(out.values()):
+            log.info("reassignment: %s", out)
+            await relay.run_relay()
+        return out
+    except Exception:
+        log.exception("reassignment tick failed")
+        return None
+
+
 async def relay_outbox():
     """Send committed outbox notifications (Task-3.8). Runs every RELAY_EVERY_S and after each nightly job."""
     try:
@@ -120,3 +136,4 @@ RELAY_EVERY_S = 10
 SCHEDULE = [(generate_rides, 20, 0), (lock_rides, 22, 0), (nightly_matching, 22, 15), (score_drivers, 22, 40),
             (score_noshow, 22, 41)]
 NOSHOW_EVERY_S = 60
+REASSIGN_EVERY_S = 60

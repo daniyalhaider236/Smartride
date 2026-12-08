@@ -2,6 +2,7 @@
 .openapi-generator-ignore
 README.md
 analysis_options.yaml
+doc/AcceptReassignmentOffer200Response.md
 doc/AccountDeleted.md
 doc/AdminApi.md
 doc/AdminLoginRequest.md
@@ -38,6 +39,7 @@ doc/GetTripPosition200Response.md
 doc/Health.md
 doc/Leg.md
 doc/ListCommutes200Response.md
+doc/ListReassignmentOffers200Response.md
 doc/ListRides200Response.md
 doc/ListTrips200Response.md
 doc/LocationBatch.md
@@ -51,6 +53,7 @@ doc/Place.md
 doc/ProfileApi.md
 doc/PushTokenRegistered.md
 doc/PushTokenRequest.md
+doc/ReassignmentOffer.md
 doc/RefreshRequest.md
 doc/RegisterPushToken200Response.md
 doc/RideInstance.md
@@ -100,6 +103,7 @@ lib/src/auth/basic_auth.dart
 lib/src/auth/bearer_auth.dart
 lib/src/auth/oauth.dart
 lib/src/date_serializer.dart
+lib/src/model/accept_reassignment_offer200_response.dart
 lib/src/model/account_deleted.dart
 lib/src/model/admin_login_request.dart
 lib/src/model/admin_reveal_phone_request.dart
@@ -132,6 +136,7 @@ lib/src/model/get_trip_position200_response.dart
 lib/src/model/health.dart
 lib/src/model/leg.dart
 lib/src/model/list_commutes200_response.dart
+lib/src/model/list_reassignment_offers200_response.dart
 lib/src/model/list_rides200_response.dart
 lib/src/model/list_trips200_response.dart
 lib/src/model/location_batch.dart
@@ -144,6 +149,7 @@ lib/src/model/meta.dart
 lib/src/model/place.dart
 lib/src/model/push_token_registered.dart
 lib/src/model/push_token_request.dart
+lib/src/model/reassignment_offer.dart
 lib/src/model/refresh_request.dart
 lib/src/model/register_push_token200_response.dart
 lib/src/model/ride_instance.dart
@@ -172,6 +178,7 @@ lib/src/model/vehicle_position.dart
 lib/src/model/weekday.dart
 lib/src/serializers.dart
 pubspec.yaml
+test/accept_reassignment_offer200_response_test.dart
 test/account_deleted_test.dart
 test/admin_api_test.dart
 test/admin_login_request_test.dart
@@ -208,6 +215,7 @@ test/get_trip_position200_response_test.dart
 test/health_test.dart
 test/leg_test.dart
 test/list_commutes200_response_test.dart
+test/list_reassignment_offers200_response_test.dart
 test/list_rides200_response_test.dart
 test/list_trips200_response_test.dart
 test/location_batch_result_test.dart
@@ -221,6 +229,7 @@ test/place_test.dart
 test/profile_api_test.dart
 test/push_token_registered_test.dart
 test/push_token_request_test.dart
+test/reassignment_offer_test.dart
 test/refresh_request_test.dart
 test/register_push_token200_response_test.dart
 test/ride_instance_test.dart
