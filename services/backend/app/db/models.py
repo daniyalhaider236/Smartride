@@ -401,3 +401,22 @@ class SensitiveAccessLog(Base):
     access_reason: Mapped[str] = mapped_column(String(255), nullable=False)
     safety_event_id: Mapped[uuid.UUID | None] = mapped_column(UUID(as_uuid=True))
     accessed_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now(), nullable=False)
+
+
+class DriverScore(Base):
+    """Nightly precomputed driver score inputs (Task-5.3, AIDR-0002 §2.3 shadow mode): read at request time, never
+    computed on the hot path."""
+
+    __tablename__ = "driver_scores"
+    driver_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("driver_profiles.user_id", ondelete="CASCADE"),
+                                                 primary_key=True)
+    n_trips: Mapped[int] = mapped_column(Integer, nullable=False)
+    completion_rate: Mapped[float] = mapped_column(Float, nullable=False)
+    punctuality: Mapped[float] = mapped_column(Float, nullable=False)
+    rating: Mapped[float] = mapped_column(Float, nullable=False)
+    incidents_per_10: Mapped[float] = mapped_column(Float, nullable=False)
+    late_cancels_per_10: Mapped[float] = mapped_column(Float, nullable=False)
+    ml_p: Mapped[float] = mapped_column(Float, nullable=False)
+    alpha: Mapped[float] = mapped_column(Float, nullable=False)
+    model_version: Mapped[str] = mapped_column(String(40), nullable=False)
+    computed_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False)

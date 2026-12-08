@@ -1,0 +1,30 @@
+{
+  "task_id": "Task-5.3",
+  "task_type": "feature",
+  "status": "complete",
+  "selected_skills": [
+    "codebase-design",
+    "testing-verification"
+  ],
+  "required_artifacts": [
+    "design.md",
+    "verification.md"
+  ],
+  "required_before_edit": [
+    "design.md"
+  ],
+  "files_in_scope": [
+    "services/backend/app/domain/scoring/",
+    "services/backend/app/ml/",
+    "services/backend/app/services/driver_scores.py",
+    "services/backend/app/db/models.py",
+    "services/backend/migrations/versions/",
+    "services/backend/app/worker/",
+    "services/backend/tests/",
+    "services/backend/pyproject.toml",
+    "docs/evaluation/driver-scoring/",
+    "docs/DEPENDENCIES.md",
+    "roadmap_wbs.md"
+  ],
+  "requires_graperoot": false
+}

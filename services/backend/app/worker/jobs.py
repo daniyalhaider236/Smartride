@@ -14,7 +14,7 @@ from app.core.db import get_sessionmaker
 from app.db.models import JobRun
 from app.domain.commutes.recurrence import local_today
 from app.services.commutes import ensure_rides, lock_due_rides
-from app.services import outbox, relay, safety
+from app.services import driver_scores, outbox, relay, safety
 from app.services.matching import run_matching
 
 log = logging.getLogger("smartride.worker")
@@ -68,6 +68,13 @@ async def nightly_matching(now: datetime | None = None):
     return await _run("matching_nightly", body, now)
 
 
+async def score_drivers(now: datetime | None = None):
+    """22:40 PKT, after the binding run: refresh every driver's score inputs (Task-5.3, shadow mode)."""
+    async def body(session, now):
+        return await driver_scores.refresh_all(session, now)
+    return await _run("score_drivers", body, now)
+
+
 async def relay_outbox():
     """Send committed outbox notifications (Task-3.8). Runs every RELAY_EVERY_S and after each nightly job."""
     try:
@@ -87,4 +94,4 @@ async def relay_outbox():
 RELAY_EVERY_S = 10
 
 # (job, hour, minute) in Asia/Karachi
-SCHEDULE = [(generate_rides, 20, 0), (lock_rides, 22, 0), (nightly_matching, 22, 15)]
+SCHEDULE = [(generate_rides, 20, 0), (lock_rides, 22, 0), (nightly_matching, 22, 15), (score_drivers, 22, 40)]
