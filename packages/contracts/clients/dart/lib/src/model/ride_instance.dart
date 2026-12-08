@@ -23,6 +23,7 @@ part 'ride_instance.g.dart';
 /// * [confirmDeadline] - 22:00 PKT the previous day
 /// * [tripId] 
 /// * [comingCheck] - A no-show reminder is open (Task-5.7, FR07-02); the app asks \"Are you coming?\".
+/// * [fareAgreedPkr] - Final once agreed (FR09-02)
 @BuiltValue()
 abstract class RideInstance implements Built<RideInstance, RideInstanceBuilder> {
   @BuiltValueField(wireName: r'id')
@@ -56,6 +57,10 @@ abstract class RideInstance implements Built<RideInstance, RideInstanceBuilder> 
   /// A no-show reminder is open (Task-5.7, FR07-02); the app asks \"Are you coming?\".
   @BuiltValueField(wireName: r'coming_check')
   bool? get comingCheck;
+
+  /// Final once agreed (FR09-02)
+  @BuiltValueField(wireName: r'fare_agreed_pkr')
+  int? get fareAgreedPkr;
 
   RideInstance._();
 
@@ -127,6 +132,13 @@ class _$RideInstanceSerializer implements PrimitiveSerializer<RideInstance> {
       yield serializers.serialize(
         object.comingCheck,
         specifiedType: const FullType(bool),
+      );
+    }
+    if (object.fareAgreedPkr != null) {
+      yield r'fare_agreed_pkr';
+      yield serializers.serialize(
+        object.fareAgreedPkr,
+        specifiedType: const FullType.nullable(int),
       );
     }
   }
@@ -216,6 +228,14 @@ class _$RideInstanceSerializer implements PrimitiveSerializer<RideInstance> {
           ) as bool?;
           if (valueDes == null) continue;
           result.comingCheck = valueDes;
+          break;
+        case r'fare_agreed_pkr':
+          final valueDes = serializers.deserialize(
+            value,
+            specifiedType: const FullType.nullable(int),
+          ) as int?;
+          if (valueDes == null) continue;
+          result.fareAgreedPkr = valueDes;
           break;
         default:
           unhandled.add(key);

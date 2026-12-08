@@ -90,7 +90,7 @@ async def has_driver_profile(session: AsyncSession, user_id: uuid.UUID) -> bool:
 
 
 async def upsert_driver_profile(session: AsyncSession, user: User, make_model: str, colour: str | None,
-                                plate: str, seats: int) -> tuple[DriverProfile, Vehicle]:
+                                plate: str, seats: int, engine_cc: int | None = None) -> tuple[DriverProfile, Vehicle]:
     profile = await session.get(DriverProfile, user.id)
     if profile is None:
         profile = DriverProfile(user_id=user.id)
@@ -98,10 +98,13 @@ async def upsert_driver_profile(session: AsyncSession, user: User, make_model: s
         await session.flush()
     vehicle = await active_vehicle(session, user.id)
     if vehicle is None:
-        vehicle = Vehicle(driver_id=user.id, make_model=make_model, colour=colour, plate=plate.upper(), seats=seats)
+        vehicle = Vehicle(driver_id=user.id, make_model=make_model, colour=colour, plate=plate.upper(), seats=seats,
+                          engine_cc=engine_cc)
         session.add(vehicle)
     else:
         vehicle.make_model, vehicle.colour, vehicle.plate, vehicle.seats = make_model, colour, plate.upper(), seats
+        if engine_cc is not None:
+            vehicle.engine_cc = engine_cc
     if "driver" not in user.roles:
         user.roles = [*user.roles, "driver"]
     await session.flush()

@@ -40,6 +40,14 @@ Serializers _$serializers = (Serializers().toBuilder()
       ..add(ErrorEnvelope.serializer)
       ..add(ErrorEnvelopeError.serializer)
       ..add(ExchangeFirebaseToken200Response.serializer)
+      ..add(FareActionInput.serializer)
+      ..add(FareBid.serializer)
+      ..add(FareBidActionEnum.serializer)
+      ..add(FareBidByEnum.serializer)
+      ..add(FareSession.serializer)
+      ..add(FareSessionRoleEnum.serializer)
+      ..add(FareSessionStatusEnum.serializer)
+      ..add(FareSessionTurnEnum.serializer)
       ..add(FirebaseExchangeRequest.serializer)
       ..add(GeoPoint.serializer)
       ..add(GetAvailability200Response.serializer)
@@ -48,13 +56,16 @@ Serializers _$serializers = (Serializers().toBuilder()
       ..add(GetEmergencyContacts200Response.serializer)
       ..add(GetHealth200Response.serializer)
       ..add(GetMe200Response.serializer)
+      ..add(GetRideFare200Response.serializer)
       ..add(GetTrip200Response.serializer)
       ..add(GetTripPosition200Response.serializer)
+      ..add(GetWallet200Response.serializer)
       ..add(Health.serializer)
       ..add(HealthDatabaseEnum.serializer)
       ..add(HealthStatusEnum.serializer)
       ..add(Leg.serializer)
       ..add(ListCommutes200Response.serializer)
+      ..add(ListFares200Response.serializer)
       ..add(ListReassignmentOffers200Response.serializer)
       ..add(ListRides200Response.serializer)
       ..add(ListTrips200Response.serializer)
@@ -101,7 +112,13 @@ Serializers _$serializers = (Serializers().toBuilder()
       ..add(User.serializer)
       ..add(Vehicle.serializer)
       ..add(VehiclePosition.serializer)
+      ..add(Wallet.serializer)
+      ..add(WalletEntry.serializer)
+      ..add(WalletEntryEntryEnum.serializer)
+      ..add(WalletRoleEnum.serializer)
       ..add(Weekday.serializer)
+      ..add(WeeklySettlement.serializer)
+      ..add(WeeklySettlementStatusEnum.serializer)
       ..addBuilderFactory(
           const FullType(BuiltList, const [const FullType(Commute)]),
           () => ListBuilder<Commute>())
@@ -117,6 +134,12 @@ Serializers _$serializers = (Serializers().toBuilder()
       ..addBuilderFactory(
           const FullType(BuiltList, const [const FullType(EmergencyContact)]),
           () => ListBuilder<EmergencyContact>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [const FullType(FareBid)]),
+          () => ListBuilder<FareBid>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [const FullType(FareSession)]),
+          () => ListBuilder<FareSession>())
       ..addBuilderFactory(
           const FullType(BuiltList, const [const FullType(LocationSample)]),
           () => ListBuilder<LocationSample>())
@@ -135,6 +158,12 @@ Serializers _$serializers = (Serializers().toBuilder()
       ..addBuilderFactory(
           const FullType(BuiltList, const [const FullType(TripMember)]),
           () => ListBuilder<TripMember>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [const FullType(WalletEntry)]),
+          () => ListBuilder<WalletEntry>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [const FullType(WeeklySettlement)]),
+          () => ListBuilder<WeeklySettlement>())
       ..addBuilderFactory(
           const FullType(
               BuiltMap, const [const FullType(String), const FullType(String)]),

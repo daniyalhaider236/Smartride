@@ -2,12 +2,13 @@
 
 from fastapi import APIRouter
 
-from app.api.v1 import (admin, auth, availability, commutes, dev, me, reassignment, rides, safety, storage,
+from app.api.v1 import (admin, auth, availability, commutes, dev, fares, me, reassignment, rides, safety, storage,
                         trips)
 from app.core.config import get_settings
 
 api_router = APIRouter()
 api_router.include_router(auth.router)
+api_router.include_router(fares.router)  # before me.router: /me/wallet
 api_router.include_router(me.router)
 api_router.include_router(commutes.router)
 api_router.include_router(rides.router)

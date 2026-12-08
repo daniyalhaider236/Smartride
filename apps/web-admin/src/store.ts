@@ -2,10 +2,12 @@ import { create } from 'zustand'
 
 import type { AlertStatus } from './api'
 
+export type View = 'incidents' | 'verifications' | 'fares'
+
 // UI state only (ADR-0004: Zustand for selection and filters; server data lives in react-query).
 interface ConsoleState {
-  view: 'incidents' | 'verifications'
-  setView: (v: 'incidents' | 'verifications') => void
+  view: View
+  setView: (v: View) => void
   driver: string | null
   selectDriver: (id: string | null) => void
   selected: string | null

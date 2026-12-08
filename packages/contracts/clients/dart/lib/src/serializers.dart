@@ -41,6 +41,9 @@ import 'package:smartride_api/src/model/error_code.dart';
 import 'package:smartride_api/src/model/error_envelope.dart';
 import 'package:smartride_api/src/model/error_envelope_error.dart';
 import 'package:smartride_api/src/model/exchange_firebase_token200_response.dart';
+import 'package:smartride_api/src/model/fare_action_input.dart';
+import 'package:smartride_api/src/model/fare_bid.dart';
+import 'package:smartride_api/src/model/fare_session.dart';
 import 'package:smartride_api/src/model/firebase_exchange_request.dart';
 import 'package:smartride_api/src/model/geo_point.dart';
 import 'package:smartride_api/src/model/get_availability200_response.dart';
@@ -49,11 +52,14 @@ import 'package:smartride_api/src/model/get_driver_profile200_response.dart';
 import 'package:smartride_api/src/model/get_emergency_contacts200_response.dart';
 import 'package:smartride_api/src/model/get_health200_response.dart';
 import 'package:smartride_api/src/model/get_me200_response.dart';
+import 'package:smartride_api/src/model/get_ride_fare200_response.dart';
 import 'package:smartride_api/src/model/get_trip200_response.dart';
 import 'package:smartride_api/src/model/get_trip_position200_response.dart';
+import 'package:smartride_api/src/model/get_wallet200_response.dart';
 import 'package:smartride_api/src/model/health.dart';
 import 'package:smartride_api/src/model/leg.dart';
 import 'package:smartride_api/src/model/list_commutes200_response.dart';
+import 'package:smartride_api/src/model/list_fares200_response.dart';
 import 'package:smartride_api/src/model/list_reassignment_offers200_response.dart';
 import 'package:smartride_api/src/model/list_rides200_response.dart';
 import 'package:smartride_api/src/model/list_trips200_response.dart';
@@ -93,7 +99,10 @@ import 'package:smartride_api/src/model/upload_locations200_response.dart';
 import 'package:smartride_api/src/model/user.dart';
 import 'package:smartride_api/src/model/vehicle.dart';
 import 'package:smartride_api/src/model/vehicle_position.dart';
+import 'package:smartride_api/src/model/wallet.dart';
+import 'package:smartride_api/src/model/wallet_entry.dart';
 import 'package:smartride_api/src/model/weekday.dart';
+import 'package:smartride_api/src/model/weekly_settlement.dart';
 
 part 'serializers.g.dart';
 
@@ -125,6 +134,9 @@ part 'serializers.g.dart';
   ErrorEnvelope,
   ErrorEnvelopeError,
   ExchangeFirebaseToken200Response,
+  FareActionInput,
+  FareBid,
+  FareSession,
   FirebaseExchangeRequest,
   GeoPoint,
   GetAvailability200Response,
@@ -133,11 +145,14 @@ part 'serializers.g.dart';
   GetEmergencyContacts200Response,
   GetHealth200Response,
   GetMe200Response,
+  GetRideFare200Response,
   GetTrip200Response,
   GetTripPosition200Response,
+  GetWallet200Response,
   Health,
   Leg,
   ListCommutes200Response,
+  ListFares200Response,
   ListReassignmentOffers200Response,
   ListRides200Response,
   ListTrips200Response,
@@ -177,13 +192,12 @@ part 'serializers.g.dart';
   User,
   Vehicle,
   VehiclePosition,
+  Wallet,
+  WalletEntry,
   Weekday,
+  WeeklySettlement,
 ])
 Serializers serializers = (_$serializers.toBuilder()
-      ..addBuilderFactory(
-        const FullType(BuiltList, [FullType(ReassignmentOffer)]),
-        () => ListBuilder<ReassignmentOffer>(),
-      )
       ..addBuilderFactory(
         const FullType(BuiltMap, [FullType(String), FullType(String)]),
         () => MapBuilder<String, String>(),
@@ -191,6 +205,34 @@ Serializers serializers = (_$serializers.toBuilder()
       ..addBuilderFactory(
         const FullType(BuiltList, [FullType(EmergencyContact)]),
         () => ListBuilder<EmergencyContact>(),
+      )
+      ..addBuilderFactory(
+        const FullType(BuiltList, [FullType(FareBid)]),
+        () => ListBuilder<FareBid>(),
+      )
+      ..addBuilderFactory(
+        const FullType(BuiltList, [FullType(WeeklySettlement)]),
+        () => ListBuilder<WeeklySettlement>(),
+      )
+      ..addBuilderFactory(
+        const FullType(BuiltList, [FullType(Commute)]),
+        () => ListBuilder<Commute>(),
+      )
+      ..addBuilderFactory(
+        const FullType(BuiltList, [FullType(Role)]),
+        () => ListBuilder<Role>(),
+      )
+      ..addBuilderFactory(
+        const FullType(BuiltList, [FullType(LocationSample)]),
+        () => ListBuilder<LocationSample>(),
+      )
+      ..addBuilderFactory(
+        const FullType(BuiltList, [FullType(ReassignmentOffer)]),
+        () => ListBuilder<ReassignmentOffer>(),
+      )
+      ..addBuilderFactory(
+        const FullType(BuiltList, [FullType(FareSession)]),
+        () => ListBuilder<FareSession>(),
       )
       ..addBuilderFactory(
         const FullType(BuiltSet, [FullType(Weekday)]),
@@ -205,10 +247,6 @@ Serializers serializers = (_$serializers.toBuilder()
         () => ListBuilder<RideInstance>(),
       )
       ..addBuilderFactory(
-        const FullType(BuiltList, [FullType(Commute)]),
-        () => ListBuilder<Commute>(),
-      )
-      ..addBuilderFactory(
         const FullType(BuiltMap, [FullType(String), FullType.nullable(JsonObject)]),
         () => MapBuilder<String, JsonObject?>(),
       )
@@ -217,16 +255,12 @@ Serializers serializers = (_$serializers.toBuilder()
         () => ListBuilder<Trip>(),
       )
       ..addBuilderFactory(
-        const FullType(BuiltList, [FullType(Role)]),
-        () => ListBuilder<Role>(),
-      )
-      ..addBuilderFactory(
         const FullType(BuiltList, [FullType(DocumentKind)]),
         () => ListBuilder<DocumentKind>(),
       )
       ..addBuilderFactory(
-        const FullType(BuiltList, [FullType(LocationSample)]),
-        () => ListBuilder<LocationSample>(),
+        const FullType(BuiltList, [FullType(WalletEntry)]),
+        () => ListBuilder<WalletEntry>(),
       )
       ..add(AvailabilityInput.serializer)
       ..add(CommuteInput.serializer)

@@ -47,7 +47,7 @@ flowchart LR
 | **Task-2.3** | Recurring Commute Subscriptions & Recurrence | Daniyal | `services/backend/app/domain/subscriptions/models.py`, recurrence generator | 3 files | DONE |
 | **Task-2.4** | PostGIS GiST Spatial Indexing & Spatial Seams | Daniyal | PostGIS GiST index migrations, spatial bounding box queries (`ST_DWithin`) | 3 files | PENDING |
 | **Task-2.5** | Seat Allocation Aggregate & Pessimistic Lock | Daniyal | `services/backend/app/domain/carpool/capacity.py` (`SELECT ... FOR UPDATE`), unit test | 3 files | DONE |
-| **Task-2.6** | Fare Calculation & Wallet Ledger | Daniyal | `services/backend/app/domain/billing/ledger.py`, transaction models | 3 files | PENDING |
+| **Task-2.6** | Fare Calculation & Wallet Ledger | Daniyal | `services/backend/app/domain/billing/ledger.py`, transaction models | 3 files | DONE (FR09: fuel baseline and fair range, turn-based bidding with >30% flag, simulated escrow and weekly cash settlement, console fare audit) |
 | **Task-2.7** | Durable Safety & Incident Persistence | Daniyal | `services/backend/app/domain/safety/models.py`, outbox table, persist-before-fanout | 3 files | DONE (`outbox` table, `app/services/outbox.py`, 2026-12-08) |
 | **Task-2.8** | Mock Commute Fixtures & Seed Scripts | Umer | `scripts/seed_db.py`, synthetic Lahore commuter and driver fixture data | 2 files | DONE (`scripts/dev/reset-demo.ps1`) |
 

@@ -25,6 +25,8 @@ class _$RideInstance extends RideInstance {
   final String? tripId;
   @override
   final bool? comingCheck;
+  @override
+  final int? fareAgreedPkr;
 
   factory _$RideInstance([void Function(RideInstanceBuilder)? updates]) =>
       (RideInstanceBuilder()..update(updates))._build();
@@ -38,7 +40,8 @@ class _$RideInstance extends RideInstance {
       required this.pickupTime,
       required this.confirmDeadline,
       this.tripId,
-      this.comingCheck})
+      this.comingCheck,
+      this.fareAgreedPkr})
       : super._();
   @override
   RideInstance rebuild(void Function(RideInstanceBuilder) updates) =>
@@ -59,7 +62,8 @@ class _$RideInstance extends RideInstance {
         pickupTime == other.pickupTime &&
         confirmDeadline == other.confirmDeadline &&
         tripId == other.tripId &&
-        comingCheck == other.comingCheck;
+        comingCheck == other.comingCheck &&
+        fareAgreedPkr == other.fareAgreedPkr;
   }
 
   @override
@@ -74,6 +78,7 @@ class _$RideInstance extends RideInstance {
     _$hash = $jc(_$hash, confirmDeadline.hashCode);
     _$hash = $jc(_$hash, tripId.hashCode);
     _$hash = $jc(_$hash, comingCheck.hashCode);
+    _$hash = $jc(_$hash, fareAgreedPkr.hashCode);
     _$hash = $jf(_$hash);
     return _$hash;
   }
@@ -89,7 +94,8 @@ class _$RideInstance extends RideInstance {
           ..add('pickupTime', pickupTime)
           ..add('confirmDeadline', confirmDeadline)
           ..add('tripId', tripId)
-          ..add('comingCheck', comingCheck))
+          ..add('comingCheck', comingCheck)
+          ..add('fareAgreedPkr', fareAgreedPkr))
         .toString();
   }
 }
@@ -135,6 +141,11 @@ class RideInstanceBuilder
   bool? get comingCheck => _$this._comingCheck;
   set comingCheck(bool? comingCheck) => _$this._comingCheck = comingCheck;
 
+  int? _fareAgreedPkr;
+  int? get fareAgreedPkr => _$this._fareAgreedPkr;
+  set fareAgreedPkr(int? fareAgreedPkr) =>
+      _$this._fareAgreedPkr = fareAgreedPkr;
+
   RideInstanceBuilder() {
     RideInstance._defaults(this);
   }
@@ -151,6 +162,7 @@ class RideInstanceBuilder
       _confirmDeadline = $v.confirmDeadline;
       _tripId = $v.tripId;
       _comingCheck = $v.comingCheck;
+      _fareAgreedPkr = $v.fareAgreedPkr;
       _$v = null;
     }
     return this;
@@ -187,6 +199,7 @@ class RideInstanceBuilder
               confirmDeadline, r'RideInstance', 'confirmDeadline'),
           tripId: tripId,
           comingCheck: comingCheck,
+          fareAgreedPkr: fareAgreedPkr,
         );
     replace(_$result);
     return _$result;

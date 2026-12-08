@@ -1,7 +1,7 @@
 openapi: 3.0.3
 info:
   title: SmartRide Prototype API
-  version: 0.2.0
+  version: 0.2.1
   description: >
     Contract for the 30% prototype journey (ADR-0006). Every JSON response is
     wrapped in SuccessEnvelope or ErrorEnvelope (ADR-0001). Real-time messages
@@ -19,6 +19,7 @@ tags:
   - name: availability
   - name: rides
   - name: trips
+  - name: fares
   - name: safety
   - name: dev
 
@@ -639,6 +640,108 @@ paths:
         "404": { $ref: "#/components/responses/Error" }
         "409": { $ref: "#/components/responses/Error" }
 
+  /api/v1/rides/{rideId}/fare:
+    parameters:
+      - $ref: "#/components/parameters/RideId"
+    get:
+      tags: [fares]
+      operationId: getRideFare
+      description: >-
+        The fare session for an assigned ride, opened on first look with the
+        fuel baseline and fair range shown before any bid (FR09-01, TC-09 step 1).
+      responses:
+        "200": { $ref: "#/components/responses/FareResponse" }
+        "404": { $ref: "#/components/responses/Error" }
+        "409": { $ref: "#/components/responses/Error" }
+
+  /api/v1/fares:
+    get:
+      tags: [fares]
+      operationId: listFares
+      description: Fare sessions for the caller's active role, newest first.
+      parameters:
+        - { name: status, in: query, schema: { type: string, enum: [open, agreed, rejected] } }
+      responses:
+        "200":
+          description: Fare sessions
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: "#/components/schemas/SuccessEnvelope"
+                  - type: object
+                    properties:
+                      data:
+                        type: array
+                        items: { $ref: "#/components/schemas/FareSession" }
+
+  /api/v1/fares/{fareId}:
+    parameters:
+      - $ref: "#/components/parameters/FareId"
+    get:
+      tags: [fares]
+      operationId: getFare
+      responses:
+        "200": { $ref: "#/components/responses/FareResponse" }
+        "404": { $ref: "#/components/responses/Error" }
+
+  /api/v1/fares/{fareId}/{action}:
+    parameters:
+      - $ref: "#/components/parameters/FareId"
+      - name: action
+        in: path
+        required: true
+        schema: { type: string, enum: [offer, counter, accept, reject, baseline] }
+    post:
+      tags: [fares]
+      operationId: fareAction
+      description: >-
+        Rider may offer, accept a counter or let the baseline stand; driver may
+        accept, counter, reject (ride returns to the pool) or let the baseline
+        stand. Turns alternate; amounts more than 30% off the baseline are
+        flagged (FR09-02, TC-09 steps 2-3).
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/FareActionInput" }
+      responses:
+        "200": { $ref: "#/components/responses/FareResponse" }
+        "404": { $ref: "#/components/responses/Error" }
+        "409": { $ref: "#/components/responses/Error" }
+        "422": { $ref: "#/components/responses/Error" }
+
+  /api/v1/me/wallet:
+    get:
+      tags: [fares]
+      operationId: getWallet
+      description: Simulated escrow entries and weekly cash settlements (FR09-03, TC-09 step 4). No real money moves.
+      responses:
+        "200": { $ref: "#/components/responses/WalletResponse" }
+
+  /api/v1/me/wallet/settlements/{settlementId}/settle:
+    parameters:
+      - { name: settlementId, in: path, required: true, schema: { type: string, format: uuid } }
+    post:
+      tags: [fares]
+      operationId: settleWeek
+      description: The driver confirms the week's cash was received; both escrow balances return to zero.
+      responses:
+        "200": { $ref: "#/components/responses/WalletResponse" }
+        "404": { $ref: "#/components/responses/Error" }
+        "409": { $ref: "#/components/responses/Error" }
+
+  /api/v1/admin/fares:
+    get:
+      tags: [admin]
+      operationId: adminFareAudit
+      security: [{ staffCookie: [] }]
+      description: Fare sessions with every bid and its deviation from the baseline (Q1.11), flagged only by default.
+      parameters:
+        - { name: flagged, in: query, schema: { type: boolean, default: true } }
+      responses:
+        "200": { description: Fare sessions with bids }
+
   /api/v1/reassignment-offers:
     get:
       tags: [trips]
@@ -854,6 +957,11 @@ components:
       in: path
       required: true
       schema: { type: string, format: uuid }
+    FareId:
+      name: fareId
+      in: path
+      required: true
+      schema: { type: string, format: uuid }
     OfferId:
       name: offerId
       in: path
@@ -1003,6 +1111,26 @@ components:
               - type: object
                 properties:
                   data: { $ref: "#/components/schemas/ReassignmentOffer" }
+    FareResponse:
+      description: Fare session
+      content:
+        application/json:
+          schema:
+            allOf:
+              - $ref: "#/components/schemas/SuccessEnvelope"
+              - type: object
+                properties:
+                  data: { $ref: "#/components/schemas/FareSession" }
+    WalletResponse:
+      description: Wallet
+      content:
+        application/json:
+          schema:
+            allOf:
+              - $ref: "#/components/schemas/SuccessEnvelope"
+              - type: object
+                properties:
+                  data: { $ref: "#/components/schemas/Wallet" }
     TripResponse:
       description: Trip
       content:
@@ -1153,6 +1281,7 @@ components:
         colour: { type: string, maxLength: 30 }
         plate: { type: string, maxLength: 15 }
         seats: { type: integer, minimum: 1, maximum: 4, description: Passenger seats offered }
+        engine_cc: { type: integer, minimum: 600, maximum: 6000, nullable: true, description: "Engine size; sets the fuel baseline (FR09-01)" }
 
     DriverProfileInput:
       type: object
@@ -1294,6 +1423,7 @@ components:
         coming_check:
           type: boolean
           description: A no-show reminder is open (Task-5.7, FR07-02); the app asks "Are you coming?".
+        fare_agreed_pkr: { type: integer, nullable: true, description: "Final once agreed (FR09-02)" }
 
     TripStatus:
       type: string
@@ -1358,6 +1488,77 @@ components:
         distance_km: { type: number, format: double, description: From the driver's start to the first pickup }
         status: { type: string, enum: [open, accepted, declined, withdrawn] }
         eta: { type: string, format: date-time, description: "Estimated pickup; returned on accept" }
+
+    FareBid:
+      type: object
+      required: [by, action, flagged, at]
+      properties:
+        by: { type: string, enum: [rider, driver] }
+        action: { type: string, enum: [offer, counter, accept, reject, baseline] }
+        amount_pkr: { type: integer, nullable: true }
+        deviation_pct: { type: number, format: double, nullable: true, description: Percent above (+) or below (-) the baseline }
+        flagged: { type: boolean, description: "More than 30% off the baseline" }
+        at: { type: string, format: date-time }
+
+    FareSession:
+      type: object
+      required: [id, ride_id, trip_id, role, with, service_date, leg, pickup_time, distance_km, fuel_price,
+                 fuel_cost_pkr, fair_low_pkr, fair_high_pkr, market_fair_pkr, status, bids]
+      properties:
+        id: { type: string, format: uuid }
+        ride_id: { type: string, format: uuid }
+        trip_id: { type: string, format: uuid }
+        role: { type: string, enum: [rider, driver], description: The caller's side }
+        with: { type: string, description: First name of the other side }
+        service_date: { type: string, format: date }
+        leg: { $ref: "#/components/schemas/Leg" }
+        pickup_time: { $ref: "#/components/schemas/LocalTime" }
+        distance_km: { type: number, format: double }
+        fuel_price: { type: number, format: double, description: PKR per litre used for the baseline }
+        fuel_cost_pkr: { type: integer, description: Base fuel cost of the rider's stretch }
+        fair_low_pkr: { type: integer }
+        fair_high_pkr: { type: integer }
+        market_fair_pkr: { type: integer, description: Baseline; the midpoint of the fair range }
+        status: { type: string, enum: [open, agreed, rejected] }
+        agreed_pkr: { type: integer, nullable: true }
+        turn: { type: string, enum: [rider, driver], nullable: true, description: Who acts next; null once closed }
+        bids: { type: array, items: { $ref: "#/components/schemas/FareBid" } }
+
+    FareActionInput:
+      type: object
+      additionalProperties: false
+      properties:
+        amount_pkr: { type: integer, minimum: 0, maximum: 20000, nullable: true, description: Required for offer and counter }
+
+    WalletEntry:
+      type: object
+      required: [entry, amount_pkr, week_start, at]
+      properties:
+        entry: { type: string, enum: [escrow_hold, escrow_credit, cash_settled] }
+        amount_pkr: { type: integer, description: Signed; a rider's hold is negative }
+        week_start: { type: string, format: date }
+        at: { type: string, format: date-time }
+
+    WeeklySettlement:
+      type: object
+      required: [id, week_start, with, amount_pkr, rides, status]
+      properties:
+        id: { type: string, format: uuid }
+        week_start: { type: string, format: date, description: Monday of the week }
+        with: { type: string }
+        amount_pkr: { type: integer }
+        rides: { type: integer }
+        status: { type: string, enum: [open, settled] }
+        settled_at: { type: string, format: date-time, nullable: true }
+
+    Wallet:
+      type: object
+      required: [role, escrow_balance_pkr, entries, settlements]
+      properties:
+        role: { type: string, enum: [rider, driver] }
+        escrow_balance_pkr: { type: integer, description: "Rider negative = still owes; driver positive = still due" }
+        entries: { type: array, items: { $ref: "#/components/schemas/WalletEntry" } }
+        settlements: { type: array, items: { $ref: "#/components/schemas/WeeklySettlement" } }
 
     LocationSample:
       type: object

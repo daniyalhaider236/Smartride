@@ -15,6 +15,7 @@ part 'vehicle.g.dart';
 /// * [colour] 
 /// * [plate] 
 /// * [seats] - Passenger seats offered
+/// * [engineCc] - Engine size; sets the fuel baseline (FR09-01)
 @BuiltValue()
 abstract class Vehicle implements Built<Vehicle, VehicleBuilder> {
   @BuiltValueField(wireName: r'make_model')
@@ -29,6 +30,10 @@ abstract class Vehicle implements Built<Vehicle, VehicleBuilder> {
   /// Passenger seats offered
   @BuiltValueField(wireName: r'seats')
   int get seats;
+
+  /// Engine size; sets the fuel baseline (FR09-01)
+  @BuiltValueField(wireName: r'engine_cc')
+  int? get engineCc;
 
   Vehicle._();
 
@@ -75,6 +80,13 @@ class _$VehicleSerializer implements PrimitiveSerializer<Vehicle> {
       object.seats,
       specifiedType: const FullType(int),
     );
+    if (object.engineCc != null) {
+      yield r'engine_cc';
+      yield serializers.serialize(
+        object.engineCc,
+        specifiedType: const FullType.nullable(int),
+      );
+    }
   }
 
   @override
@@ -126,6 +138,14 @@ class _$VehicleSerializer implements PrimitiveSerializer<Vehicle> {
             specifiedType: const FullType(int),
           ) as int;
           result.seats = valueDes;
+          break;
+        case r'engine_cc':
+          final valueDes = serializers.deserialize(
+            value,
+            specifiedType: const FullType.nullable(int),
+          ) as int?;
+          if (valueDes == null) continue;
+          result.engineCc = valueDes;
           break;
         default:
           unhandled.add(key);

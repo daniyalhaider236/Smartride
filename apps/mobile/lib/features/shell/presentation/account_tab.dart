@@ -11,6 +11,7 @@ import '../../../core/widgets/app_card.dart';
 import '../../../core/widgets/vehicle_art.dart';
 import '../../auth/application/session_controller.dart';
 import '../../auth/data/auth_repository.dart';
+import '../../fares/presentation/wallet_screen.dart';
 import '../../trips/presentation/dev_matching_card.dart';
 
 class AccountTab extends ConsumerStatefulWidget {
@@ -77,6 +78,21 @@ class _AccountTabState extends ConsumerState<AccountTab> {
               ),
             ],
           ),
+        ),
+        const SizedBox(height: Tokens.spaceLg),
+        AppCard(
+          child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+            Text('Wallet', style: t.titleMedium),
+            const SizedBox(height: Tokens.spaceXs),
+            Text(isDriver ? 'Agreed fares and the cash your riders pay each week.'
+                : 'Agreed fares and what you pay your driver each week.', style: t.bodySmall),
+            const SizedBox(height: Tokens.spaceLg),
+            AppButton(
+                label: 'Open wallet',
+                icon: Icons.account_balance_wallet_outlined,
+                variant: AppButtonVariant.secondary,
+                onPressed: () => WalletScreen.open(context)),
+          ]),
         ),
         const SizedBox(height: Tokens.spaceLg),
         const DevMatchingCard(),
