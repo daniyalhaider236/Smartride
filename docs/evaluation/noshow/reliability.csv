@@ -1,0 +1,50 @@
+model,mean_predicted,observed_rate
+Logistic regression (raw),0.045,0.0375
+Logistic regression (raw),0.0643,0.05
+Logistic regression (raw),0.0786,0.075
+Logistic regression (raw),0.0934,0.1125
+Logistic regression (raw),0.1121,0.12
+Logistic regression (raw),0.1338,0.125
+Logistic regression (raw),0.1629,0.1725
+Logistic regression (raw),0.2008,0.23
+Logistic regression (raw),0.2624,0.265
+Logistic regression (raw),0.4095,0.35
+Logistic regression + Platt (shipped),0.0338,0.0375
+Logistic regression + Platt (shipped),0.0512,0.05
+Logistic regression + Platt (shipped),0.0649,0.075
+Logistic regression + Platt (shipped),0.0795,0.1125
+Logistic regression + Platt (shipped),0.0986,0.12
+Logistic regression + Platt (shipped),0.1213,0.125
+Logistic regression + Platt (shipped),0.153,0.1725
+Logistic regression + Platt (shipped),0.1954,0.23
+Logistic regression + Platt (shipped),0.2665,0.265
+Logistic regression + Platt (shipped),0.4391,0.35
+Logistic regression + isotonic,0.022,0.0363
+Logistic regression + isotonic,0.0519,0.0672
+Logistic regression + isotonic,0.0715,0.088
+Logistic regression + isotonic,0.083,0.1325
+Logistic regression + isotonic,0.1223,0.1193
+Logistic regression + isotonic,0.1673,0.1905
+Logistic regression + isotonic,0.2394,0.2703
+Logistic regression + isotonic,0.2759,0.2659
+Logistic regression + isotonic,0.441,0.3586
+Random forest (challenger),0.0327,0.025
+Random forest (challenger),0.056,0.055
+Random forest (challenger),0.0756,0.0825
+Random forest (challenger),0.0966,0.105
+Random forest (challenger),0.1208,0.135
+Random forest (challenger),0.1484,0.165
+Random forest (challenger),0.1796,0.1575
+Random forest (challenger),0.2199,0.225
+Random forest (challenger),0.2754,0.225
+Random forest (challenger),0.3776,0.3625
+Rule-based fallback (UC07),0.0623,0.05
+Rule-based fallback (UC07),0.0809,0.065
+Rule-based fallback (UC07),0.1057,0.1275
+Rule-based fallback (UC07),0.1495,0.12
+Rule-based fallback (UC07),0.1942,0.125
+Rule-based fallback (UC07),0.2639,0.155
+Rule-based fallback (UC07),0.3441,0.1475
+Rule-based fallback (UC07),0.3963,0.22
+Rule-based fallback (UC07),0.4264,0.235
+Rule-based fallback (UC07),0.4655,0.2925

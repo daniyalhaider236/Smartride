@@ -72,6 +72,12 @@ class CommuteRepository {
         final r = travel ? await api.confirmRide(rideId: rideId) : await api.skipRide(rideId: rideId);
         return r.data!.data!;
       });
+
+  /// Answer the no-show reminder: "I'm coming" (Task-5.7, FR07).
+  Future<RideInstance> imComing(String rideId) => _guard(() async {
+        final r = await _api.getRidesApi().confirmComing(rideId: rideId);
+        return r.data!.data!;
+      });
 }
 
 final commuteRepositoryProvider = Provider<CommuteRepository>((ref) => CommuteRepository(ref.watch(apiProvider)));

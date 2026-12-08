@@ -14,7 +14,7 @@ from app.core.db import get_sessionmaker
 from app.db.models import JobRun
 from app.domain.commutes.recurrence import local_today
 from app.services.commutes import ensure_rides, lock_due_rides
-from app.services import driver_scores, outbox, relay, safety
+from app.services import driver_scores, noshow, outbox, relay, safety
 from app.services.matching import run_matching
 
 log = logging.getLogger("smartride.worker")
@@ -75,6 +75,29 @@ async def score_drivers(now: datetime | None = None):
     return await _run("score_drivers", body, now)
 
 
+async def score_noshow(now: datetime | None = None):
+    """22:40 PKT, after the binding run: P(no-show) for tomorrow's assigned rides (Task-5.7, FR07-01)."""
+    async def body(session, now):
+        return await noshow.score_rides(session, local_today(now) + timedelta(days=1), now)
+    return await _run("score_noshow", body, now)
+
+
+async def noshow_tick():
+    """Every minute: 60-minute reminders and 15-minute standby pre-alerts (FR07-02/03). Failures are logged; the
+    next minute tries again."""
+    try:
+        async with get_sessionmaker()() as session:
+            out = await noshow.tick(session, _now())
+            await session.commit()
+        if any(out.values()):
+            log.info("no-show: %s", out)
+            await relay.run_relay()
+        return out
+    except Exception:
+        log.exception("no-show tick failed")
+        return None
+
+
 async def relay_outbox():
     """Send committed outbox notifications (Task-3.8). Runs every RELAY_EVERY_S and after each nightly job."""
     try:
@@ -94,4 +117,6 @@ async def relay_outbox():
 RELAY_EVERY_S = 10
 
 # (job, hour, minute) in Asia/Karachi
-SCHEDULE = [(generate_rides, 20, 0), (lock_rides, 22, 0), (nightly_matching, 22, 15), (score_drivers, 22, 40)]
+SCHEDULE = [(generate_rides, 20, 0), (lock_rides, 22, 0), (nightly_matching, 22, 15), (score_drivers, 22, 40),
+            (score_noshow, 22, 41)]
+NOSHOW_EVERY_S = 60

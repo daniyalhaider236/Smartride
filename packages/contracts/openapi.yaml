@@ -1,7 +1,7 @@
 openapi: 3.0.3
 info:
   title: SmartRide Prototype API
-  version: 0.1.7
+  version: 0.1.8
   description: >
     Contract for the 30% prototype journey (ADR-0006). Every JSON response is
     wrapped in SuccessEnvelope or ErrorEnvelope (ADR-0001). Real-time messages
@@ -402,6 +402,18 @@ paths:
       operationId: confirmRide
       parameters:
         - $ref: "#/components/parameters/IdempotencyKey"
+      responses:
+        "200": { $ref: "#/components/responses/RideResponse" }
+        "404": { $ref: "#/components/responses/Error" }
+        "409": { $ref: "#/components/responses/Error" }
+
+  /api/v1/rides/{rideId}/coming:
+    parameters:
+      - $ref: "#/components/parameters/RideId"
+    post:
+      tags: [rides]
+      operationId: confirmComing
+      description: The rider answers the no-show reminder with "I'm coming"; no standby driver is alerted (FR07, TC-07 step 4).
       responses:
         "200": { $ref: "#/components/responses/RideResponse" }
         "404": { $ref: "#/components/responses/Error" }
@@ -1019,6 +1031,9 @@ components:
         pickup_time: { $ref: "#/components/schemas/LocalTime" }
         confirm_deadline: { type: string, format: date-time, description: 22:00 PKT the previous day }
         trip_id: { type: string, format: uuid, nullable: true }
+        coming_check:
+          type: boolean
+          description: A no-show reminder is open (Task-5.7, FR07-02); the app asks "Are you coming?".
 
     TripStatus:
       type: string

@@ -105,6 +105,7 @@ flowchart LR
 | **Task-5.4** | Deterministic 300m Spatial Corridor Anomaly Engine | Daniyal | `services/backend/app/domain/safety/corridor_engine.py`, Shapely buffer | 3 files | DONE (`app/domain/safety/corridor.py`, 98.9% simulated accuracy; straight-line route limit, see verification) |
 | **Task-5.5** | Lazy Google Roads API Snapping & Batch Enrichment| Umer | `services/worker/app/jobs/roads_snapping.py`, async batch client | 3 files | PENDING |
 | **Task-5.6** | End-to-End System Smoke Verification & Golden Path| Both | Integration test script covering golden commute path (onboard -> match -> track -> complete) | 3 files | DONE (two clean rehearsal runs, 2026-12-05) |
+| **Task-5.7** | Rider No-Show Prediction & Mitigation (documentation FR07, added 2026-12-08) | Daniyal | `app/ml/noshow_model.py`, nightly risk scoring, 60-min reminder, 15-min standby pre-alert | 3 files | DONE (LR + Platt, Brier 0.121 on synthetic data; rain has no live source yet) |
 
 ---
 
