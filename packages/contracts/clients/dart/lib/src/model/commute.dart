@@ -7,6 +7,7 @@ import 'package:smartride_api/src/model/commute_input.dart';
 import 'package:smartride_api/src/model/place.dart';
 import 'package:built_collection/built_collection.dart';
 import 'package:smartride_api/src/model/weekday.dart';
+import 'package:smartride_api/src/model/commute_day.dart';
 import 'package:smartride_api/src/model/date.dart';
 import 'package:built_value/built_value.dart';
 import 'package:built_value/serializer.dart';
@@ -21,6 +22,7 @@ part 'commute.g.dart';
 /// * [weekdays] 
 /// * [outboundTime] - Clock time in Asia/Karachi
 /// * [returnTime] - Clock time in Asia/Karachi
+/// * [schedule] 
 /// * [startDate] 
 /// * [endDate] 
 /// * [id] 
@@ -66,11 +68,20 @@ class _$CommuteSerializer implements PrimitiveSerializer<Commute> {
       object.createdAt,
       specifiedType: const FullType(DateTime),
     );
-    yield r'outbound_time';
-    yield serializers.serialize(
-      object.outboundTime,
-      specifiedType: const FullType(String),
-    );
+    if (object.schedule != null) {
+      yield r'schedule';
+      yield serializers.serialize(
+        object.schedule,
+        specifiedType: const FullType(BuiltList, [FullType(CommuteDay)]),
+      );
+    }
+    if (object.outboundTime != null) {
+      yield r'outbound_time';
+      yield serializers.serialize(
+        object.outboundTime,
+        specifiedType: const FullType(String),
+      );
+    }
     if (object.endDate != null) {
       yield r'end_date';
       yield serializers.serialize(
@@ -78,11 +89,13 @@ class _$CommuteSerializer implements PrimitiveSerializer<Commute> {
         specifiedType: const FullType.nullable(Date),
       );
     }
-    yield r'weekdays';
-    yield serializers.serialize(
-      object.weekdays,
-      specifiedType: const FullType(BuiltSet, [FullType(Weekday)]),
-    );
+    if (object.weekdays != null) {
+      yield r'weekdays';
+      yield serializers.serialize(
+        object.weekdays,
+        specifiedType: const FullType(BuiltSet, [FullType(Weekday)]),
+      );
+    }
     yield r'dropoff';
     yield serializers.serialize(
       object.dropoff,
@@ -145,11 +158,20 @@ class _$CommuteSerializer implements PrimitiveSerializer<Commute> {
           ) as DateTime;
           result.createdAt = valueDes;
           break;
+        case r'schedule':
+          final valueDes = serializers.deserialize(
+            value,
+            specifiedType: const FullType.nullable(BuiltList, [FullType(CommuteDay)]),
+          ) as BuiltList<CommuteDay>?;
+          if (valueDes == null) continue;
+          result.schedule.replace(valueDes);
+          break;
         case r'outbound_time':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(String),
-          ) as String;
+            specifiedType: const FullType.nullable(String),
+          ) as String?;
+          if (valueDes == null) continue;
           result.outboundTime = valueDes;
           break;
         case r'end_date':
@@ -163,8 +185,9 @@ class _$CommuteSerializer implements PrimitiveSerializer<Commute> {
         case r'weekdays':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(BuiltSet, [FullType(Weekday)]),
-          ) as BuiltSet<Weekday>;
+            specifiedType: const FullType.nullable(BuiltSet, [FullType(Weekday)]),
+          ) as BuiltSet<Weekday>?;
+          if (valueDes == null) continue;
           result.weekdays.replace(valueDes);
           break;
         case r'dropoff':

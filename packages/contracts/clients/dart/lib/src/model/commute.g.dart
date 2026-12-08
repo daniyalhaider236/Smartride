@@ -85,11 +85,13 @@ class _$Commute extends Commute {
   @override
   final Place dropoff;
   @override
-  final BuiltSet<Weekday> weekdays;
+  final BuiltSet<Weekday>? weekdays;
   @override
-  final String outboundTime;
+  final String? outboundTime;
   @override
   final String? returnTime;
+  @override
+  final BuiltList<CommuteDay>? schedule;
   @override
   final Date startDate;
   @override
@@ -104,9 +106,10 @@ class _$Commute extends Commute {
       required this.status,
       required this.pickup,
       required this.dropoff,
-      required this.weekdays,
-      required this.outboundTime,
+      this.weekdays,
+      this.outboundTime,
       this.returnTime,
+      this.schedule,
       required this.startDate,
       this.endDate})
       : super._();
@@ -129,6 +132,7 @@ class _$Commute extends Commute {
         weekdays == other.weekdays &&
         outboundTime == other.outboundTime &&
         returnTime == other.returnTime &&
+        schedule == other.schedule &&
         startDate == other.startDate &&
         endDate == other.endDate;
   }
@@ -144,6 +148,7 @@ class _$Commute extends Commute {
     _$hash = $jc(_$hash, weekdays.hashCode);
     _$hash = $jc(_$hash, outboundTime.hashCode);
     _$hash = $jc(_$hash, returnTime.hashCode);
+    _$hash = $jc(_$hash, schedule.hashCode);
     _$hash = $jc(_$hash, startDate.hashCode);
     _$hash = $jc(_$hash, endDate.hashCode);
     _$hash = $jf(_$hash);
@@ -161,6 +166,7 @@ class _$Commute extends Commute {
           ..add('weekdays', weekdays)
           ..add('outboundTime', outboundTime)
           ..add('returnTime', returnTime)
+          ..add('schedule', schedule)
           ..add('startDate', startDate)
           ..add('endDate', endDate))
         .toString();
@@ -207,6 +213,12 @@ class CommuteBuilder
   set returnTime(covariant String? returnTime) =>
       _$this._returnTime = returnTime;
 
+  ListBuilder<CommuteDay>? _schedule;
+  ListBuilder<CommuteDay> get schedule =>
+      _$this._schedule ??= ListBuilder<CommuteDay>();
+  set schedule(covariant ListBuilder<CommuteDay>? schedule) =>
+      _$this._schedule = schedule;
+
   Date? _startDate;
   Date? get startDate => _$this._startDate;
   set startDate(covariant Date? startDate) => _$this._startDate = startDate;
@@ -227,9 +239,10 @@ class CommuteBuilder
       _status = $v.status;
       _pickup = $v.pickup.toBuilder();
       _dropoff = $v.dropoff.toBuilder();
-      _weekdays = $v.weekdays.toBuilder();
+      _weekdays = $v.weekdays?.toBuilder();
       _outboundTime = $v.outboundTime;
       _returnTime = $v.returnTime;
+      _schedule = $v.schedule?.toBuilder();
       _startDate = $v.startDate;
       _endDate = $v.endDate;
       _$v = null;
@@ -262,10 +275,10 @@ class CommuteBuilder
                 status, r'Commute', 'status'),
             pickup: pickup.build(),
             dropoff: dropoff.build(),
-            weekdays: weekdays.build(),
-            outboundTime: BuiltValueNullFieldError.checkNotNull(
-                outboundTime, r'Commute', 'outboundTime'),
+            weekdays: _weekdays?.build(),
+            outboundTime: outboundTime,
             returnTime: returnTime,
+            schedule: _schedule?.build(),
             startDate: BuiltValueNullFieldError.checkNotNull(
                 startDate, r'Commute', 'startDate'),
             endDate: endDate,
@@ -278,7 +291,10 @@ class CommuteBuilder
         _$failedField = 'dropoff';
         dropoff.build();
         _$failedField = 'weekdays';
-        weekdays.build();
+        _weekdays?.build();
+
+        _$failedField = 'schedule';
+        _schedule?.build();
       } catch (e) {
         throw BuiltValueNestedFieldError(
             r'Commute', _$failedField, e.toString());

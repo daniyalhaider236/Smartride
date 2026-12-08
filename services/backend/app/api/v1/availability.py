@@ -8,7 +8,7 @@ from app.api.v1.schemas import AvailabilityInput, AvailabilityOut
 from app.core.db import get_session
 from app.core.envelope import success_body
 from app.db.models import User
-from app.domain.commutes.recurrence import weekdays_from_mask
+from app.domain.commutes.recurrence import WEEKDAYS, weekdays_from_mask
 from app.services import availability as svc
 from app.services.commutes import hhmm
 
@@ -24,6 +24,9 @@ def availability_out(v: svc.AvailabilityView) -> dict:
         weekdays=weekdays_from_mask(a.days_mask),
         outbound_window={"start": hhmm(a.outbound_start), "end": hhmm(a.outbound_end)},
         return_window=None if a.return_start is None else {"start": hhmm(a.return_start), "end": hhmm(a.return_end)},
+        schedule=[{"day": WEEKDAYS[i], "outbound_window": {"start": hhmm(o1), "end": hhmm(o2)},
+                   "return_window": None if r1 is None else {"start": hhmm(r1), "end": hhmm(r2)}}
+                  for i, (o1, o2, r1, r2) in v.days.items()],
     ).model_dump(mode="json")
 
 

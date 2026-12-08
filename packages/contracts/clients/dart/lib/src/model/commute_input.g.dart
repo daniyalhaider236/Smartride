@@ -24,6 +24,9 @@ abstract class CommuteInputBuilder {
   String? get returnTime;
   set returnTime(String? returnTime);
 
+  ListBuilder<CommuteDay> get schedule;
+  set schedule(ListBuilder<CommuteDay>? schedule);
+
   Date? get startDate;
   set startDate(Date? startDate);
 
@@ -37,11 +40,13 @@ class _$$CommuteInput extends $CommuteInput {
   @override
   final Place dropoff;
   @override
-  final BuiltSet<Weekday> weekdays;
+  final BuiltSet<Weekday>? weekdays;
   @override
-  final String outboundTime;
+  final String? outboundTime;
   @override
   final String? returnTime;
+  @override
+  final BuiltList<CommuteDay>? schedule;
   @override
   final Date startDate;
   @override
@@ -53,9 +58,10 @@ class _$$CommuteInput extends $CommuteInput {
   _$$CommuteInput._(
       {required this.pickup,
       required this.dropoff,
-      required this.weekdays,
-      required this.outboundTime,
+      this.weekdays,
+      this.outboundTime,
       this.returnTime,
+      this.schedule,
       required this.startDate,
       this.endDate})
       : super._();
@@ -75,6 +81,7 @@ class _$$CommuteInput extends $CommuteInput {
         weekdays == other.weekdays &&
         outboundTime == other.outboundTime &&
         returnTime == other.returnTime &&
+        schedule == other.schedule &&
         startDate == other.startDate &&
         endDate == other.endDate;
   }
@@ -87,6 +94,7 @@ class _$$CommuteInput extends $CommuteInput {
     _$hash = $jc(_$hash, weekdays.hashCode);
     _$hash = $jc(_$hash, outboundTime.hashCode);
     _$hash = $jc(_$hash, returnTime.hashCode);
+    _$hash = $jc(_$hash, schedule.hashCode);
     _$hash = $jc(_$hash, startDate.hashCode);
     _$hash = $jc(_$hash, endDate.hashCode);
     _$hash = $jf(_$hash);
@@ -101,6 +109,7 @@ class _$$CommuteInput extends $CommuteInput {
           ..add('weekdays', weekdays)
           ..add('outboundTime', outboundTime)
           ..add('returnTime', returnTime)
+          ..add('schedule', schedule)
           ..add('startDate', startDate)
           ..add('endDate', endDate))
         .toString();
@@ -137,6 +146,12 @@ class $CommuteInputBuilder
   set returnTime(covariant String? returnTime) =>
       _$this._returnTime = returnTime;
 
+  ListBuilder<CommuteDay>? _schedule;
+  ListBuilder<CommuteDay> get schedule =>
+      _$this._schedule ??= ListBuilder<CommuteDay>();
+  set schedule(covariant ListBuilder<CommuteDay>? schedule) =>
+      _$this._schedule = schedule;
+
   Date? _startDate;
   Date? get startDate => _$this._startDate;
   set startDate(covariant Date? startDate) => _$this._startDate = startDate;
@@ -154,9 +169,10 @@ class $CommuteInputBuilder
     if ($v != null) {
       _pickup = $v.pickup.toBuilder();
       _dropoff = $v.dropoff.toBuilder();
-      _weekdays = $v.weekdays.toBuilder();
+      _weekdays = $v.weekdays?.toBuilder();
       _outboundTime = $v.outboundTime;
       _returnTime = $v.returnTime;
+      _schedule = $v.schedule?.toBuilder();
       _startDate = $v.startDate;
       _endDate = $v.endDate;
       _$v = null;
@@ -184,10 +200,10 @@ class $CommuteInputBuilder
           _$$CommuteInput._(
             pickup: pickup.build(),
             dropoff: dropoff.build(),
-            weekdays: weekdays.build(),
-            outboundTime: BuiltValueNullFieldError.checkNotNull(
-                outboundTime, r'$CommuteInput', 'outboundTime'),
+            weekdays: _weekdays?.build(),
+            outboundTime: outboundTime,
             returnTime: returnTime,
+            schedule: _schedule?.build(),
             startDate: BuiltValueNullFieldError.checkNotNull(
                 startDate, r'$CommuteInput', 'startDate'),
             endDate: endDate,
@@ -200,7 +216,10 @@ class $CommuteInputBuilder
         _$failedField = 'dropoff';
         dropoff.build();
         _$failedField = 'weekdays';
-        weekdays.build();
+        _weekdays?.build();
+
+        _$failedField = 'schedule';
+        _schedule?.build();
       } catch (e) {
         throw BuiltValueNestedFieldError(
             r'$CommuteInput', _$failedField, e.toString());

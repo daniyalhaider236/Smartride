@@ -11,7 +11,7 @@ from app.api.v1.schemas import CommuteInput, CommuteOut
 from app.core.db import get_session
 from app.core.envelope import success_body
 from app.db.models import User
-from app.domain.commutes.recurrence import weekdays_from_mask
+from app.domain.commutes.recurrence import WEEKDAYS, weekdays_from_mask
 from app.services import commutes as svc
 
 router = APIRouter(prefix="/commutes", tags=["commutes"])
@@ -25,6 +25,8 @@ def commute_out(v: svc.CommuteView) -> dict:
         dropoff={"point": {"lat": v.dropoff[0], "lng": v.dropoff[1]}, "label": s.dropoff_label},
         weekdays=weekdays_from_mask(s.days_mask), outbound_time=svc.hhmm(s.outbound_time),
         return_time=svc.hhmm(s.return_time), start_date=s.start_date, end_date=s.end_date,
+        schedule=[{"day": WEEKDAYS[i], "outbound_time": svc.hhmm(o), "return_time": svc.hhmm(r)}
+                  for i, (o, r) in v.days.items()],
     ).model_dump(mode="json")
 
 

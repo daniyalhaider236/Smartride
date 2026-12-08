@@ -3,6 +3,7 @@
 //
 
 // ignore_for_file: unused_element
+import 'package:smartride_api/src/model/availability_day.dart';
 import 'package:smartride_api/src/model/place.dart';
 import 'package:built_collection/built_collection.dart';
 import 'package:smartride_api/src/model/time_window.dart';
@@ -12,7 +13,7 @@ import 'package:built_value/serializer.dart';
 
 part 'availability_input.g.dart';
 
-/// AvailabilityInput
+/// Either the same windows every day (weekdays and outbound_window, optional return_window) or a per-day schedule (Task-3.12), never both.
 ///
 /// Properties:
 /// * [origin] 
@@ -20,6 +21,7 @@ part 'availability_input.g.dart';
 /// * [weekdays] 
 /// * [outboundWindow] 
 /// * [returnWindow] 
+/// * [schedule] 
 /// * [seats] 
 /// * [isActive] 
 @BuiltValue(instantiable: false)
@@ -31,13 +33,16 @@ abstract class AvailabilityInput  {
   Place get destination;
 
   @BuiltValueField(wireName: r'weekdays')
-  BuiltSet<Weekday> get weekdays;
+  BuiltSet<Weekday>? get weekdays;
 
   @BuiltValueField(wireName: r'outbound_window')
-  TimeWindow get outboundWindow;
+  TimeWindow? get outboundWindow;
 
   @BuiltValueField(wireName: r'return_window')
   TimeWindow? get returnWindow;
+
+  @BuiltValueField(wireName: r'schedule')
+  BuiltList<AvailabilityDay>? get schedule;
 
   @BuiltValueField(wireName: r'seats')
   int get seats;
@@ -71,21 +76,32 @@ class _$AvailabilityInputSerializer implements PrimitiveSerializer<AvailabilityI
       object.destination,
       specifiedType: const FullType(Place),
     );
-    yield r'weekdays';
-    yield serializers.serialize(
-      object.weekdays,
-      specifiedType: const FullType(BuiltSet, [FullType(Weekday)]),
-    );
-    yield r'outbound_window';
-    yield serializers.serialize(
-      object.outboundWindow,
-      specifiedType: const FullType(TimeWindow),
-    );
+    if (object.weekdays != null) {
+      yield r'weekdays';
+      yield serializers.serialize(
+        object.weekdays,
+        specifiedType: const FullType(BuiltSet, [FullType(Weekday)]),
+      );
+    }
+    if (object.outboundWindow != null) {
+      yield r'outbound_window';
+      yield serializers.serialize(
+        object.outboundWindow,
+        specifiedType: const FullType(TimeWindow),
+      );
+    }
     if (object.returnWindow != null) {
       yield r'return_window';
       yield serializers.serialize(
         object.returnWindow,
         specifiedType: const FullType.nullable(TimeWindow),
+      );
+    }
+    if (object.schedule != null) {
+      yield r'schedule';
+      yield serializers.serialize(
+        object.schedule,
+        specifiedType: const FullType(BuiltList, [FullType(AvailabilityDay)]),
       );
     }
     yield r'seats';
@@ -181,15 +197,17 @@ class _$$AvailabilityInputSerializer implements PrimitiveSerializer<$Availabilit
         case r'weekdays':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(BuiltSet, [FullType(Weekday)]),
-          ) as BuiltSet<Weekday>;
+            specifiedType: const FullType.nullable(BuiltSet, [FullType(Weekday)]),
+          ) as BuiltSet<Weekday>?;
+          if (valueDes == null) continue;
           result.weekdays.replace(valueDes);
           break;
         case r'outbound_window':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(TimeWindow),
-          ) as TimeWindow;
+            specifiedType: const FullType.nullable(TimeWindow),
+          ) as TimeWindow?;
+          if (valueDes == null) continue;
           result.outboundWindow.replace(valueDes);
           break;
         case r'return_window':
@@ -199,6 +217,14 @@ class _$$AvailabilityInputSerializer implements PrimitiveSerializer<$Availabilit
           ) as TimeWindow?;
           if (valueDes == null) continue;
           result.returnWindow.replace(valueDes);
+          break;
+        case r'schedule':
+          final valueDes = serializers.deserialize(
+            value,
+            specifiedType: const FullType.nullable(BuiltList, [FullType(AvailabilityDay)]),
+          ) as BuiltList<AvailabilityDay>?;
+          if (valueDes == null) continue;
+          result.schedule.replace(valueDes);
           break;
         case r'seats':
           final valueDes = serializers.deserialize(

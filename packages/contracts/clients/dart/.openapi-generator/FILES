@@ -12,8 +12,10 @@ doc/AdminTransitionAlertRequest.md
 doc/AuthApi.md
 doc/Availability.md
 doc/AvailabilityApi.md
+doc/AvailabilityDay.md
 doc/AvailabilityInput.md
 doc/Commute.md
+doc/CommuteDay.md
 doc/CommuteInput.md
 doc/CommutesApi.md
 doc/ConfirmRide200Response.md
@@ -137,8 +139,10 @@ lib/src/model/admin_login_request.dart
 lib/src/model/admin_reveal_phone_request.dart
 lib/src/model/admin_transition_alert_request.dart
 lib/src/model/availability.dart
+lib/src/model/availability_day.dart
 lib/src/model/availability_input.dart
 lib/src/model/commute.dart
+lib/src/model/commute_day.dart
 lib/src/model/commute_input.dart
 lib/src/model/confirm_ride200_response.dart
 lib/src/model/create_commute201_response.dart
@@ -237,8 +241,10 @@ test/admin_reveal_phone_request_test.dart
 test/admin_transition_alert_request_test.dart
 test/auth_api_test.dart
 test/availability_api_test.dart
+test/availability_day_test.dart
 test/availability_input_test.dart
 test/availability_test.dart
+test/commute_day_test.dart
 test/commute_input_test.dart
 test/commute_test.dart
 test/commutes_api_test.dart

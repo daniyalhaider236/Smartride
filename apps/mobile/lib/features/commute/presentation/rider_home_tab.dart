@@ -118,7 +118,9 @@ class _CommuteCardState extends ConsumerState<CommuteCard> {
     final c = AppColors.of(context);
     final t = Theme.of(context).textTheme;
     final m = widget.commute;
-    final times = m.returnTime == null ? 'Pickup ${m.outboundTime}' : 'Pickup ${m.outboundTime} · return ${m.returnTime}';
+    final (days, timeLines) = scheduleSummary([
+      for (final d in commuteDays(m)) (d.$1, d.$3 == null ? 'Pickup ${d.$2}' : 'Pickup ${d.$2} · return ${d.$3}')
+    ]);
     return AppCard(
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -144,9 +146,9 @@ class _CommuteCardState extends ConsumerState<CommuteCard> {
           ),
           _Stop(icon: Icons.place, label: m.dropoff.label ?? 'Drop-off', color: c.primary),
           const SizedBox(height: Tokens.spaceLg),
-          Text(weekdaySummary(m.weekdays.map((d) => d.name)), style: t.labelLarge),
+          Text(days, style: t.labelLarge),
           const SizedBox(height: Tokens.spaceXs),
-          Text(times, style: t.bodyMedium!.copyWith(color: c.textMuted)),
+          for (final line in timeLines) Text(line, style: t.bodyMedium!.copyWith(color: c.textMuted)),
           const SizedBox(height: Tokens.spaceLg),
           Row(
             children: [

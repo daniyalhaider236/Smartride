@@ -21,8 +21,10 @@ import 'package:smartride_api/src/model/admin_login_request.dart';
 import 'package:smartride_api/src/model/admin_reveal_phone_request.dart';
 import 'package:smartride_api/src/model/admin_transition_alert_request.dart';
 import 'package:smartride_api/src/model/availability.dart';
+import 'package:smartride_api/src/model/availability_day.dart';
 import 'package:smartride_api/src/model/availability_input.dart';
 import 'package:smartride_api/src/model/commute.dart';
+import 'package:smartride_api/src/model/commute_day.dart';
 import 'package:smartride_api/src/model/commute_input.dart';
 import 'package:smartride_api/src/model/confirm_ride200_response.dart';
 import 'package:smartride_api/src/model/create_commute201_response.dart';
@@ -120,8 +122,10 @@ part 'serializers.g.dart';
   AdminRevealPhoneRequest,
   AdminTransitionAlertRequest,
   Availability,
+  AvailabilityDay,
   AvailabilityInput,$AvailabilityInput,
   Commute,
+  CommuteDay,
   CommuteInput,$CommuteInput,
   ConfirmRide200Response,
   CreateCommute201Response,
@@ -247,6 +251,10 @@ Serializers serializers = (_$serializers.toBuilder()
         () => ListBuilder<RatingTag>(),
       )
       ..addBuilderFactory(
+        const FullType(BuiltList, [FullType(AvailabilityDay)]),
+        () => ListBuilder<AvailabilityDay>(),
+      )
+      ..addBuilderFactory(
         const FullType(BuiltList, [FullType(ReassignmentOffer)]),
         () => ListBuilder<ReassignmentOffer>(),
       )
@@ -269,6 +277,10 @@ Serializers serializers = (_$serializers.toBuilder()
       ..addBuilderFactory(
         const FullType(BuiltMap, [FullType(String), FullType.nullable(JsonObject)]),
         () => MapBuilder<String, JsonObject?>(),
+      )
+      ..addBuilderFactory(
+        const FullType(BuiltList, [FullType(CommuteDay)]),
+        () => ListBuilder<CommuteDay>(),
       )
       ..addBuilderFactory(
         const FullType(BuiltList, [FullType(Trip)]),

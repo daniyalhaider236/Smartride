@@ -170,6 +170,42 @@ class DriverAvailability(Base):
     )
 
 
+class AvailabilityDayWindow(Base):
+    """Per-weekday windows for a driver whose times differ by day (Task-3.12). With no rows, every day in
+    `days_mask` uses the windows on `driver_availability`; with rows, each running day has its own row."""
+
+    __tablename__ = "availability_day_windows"
+    __table_args__ = (
+        CheckConstraint("weekday BETWEEN 0 AND 6", name="ck_day_windows_weekday"),
+        CheckConstraint("outbound_start < outbound_end", name="ck_day_windows_outbound"),
+        CheckConstraint("(return_start IS NULL AND return_end IS NULL) OR return_start < return_end",
+                        name="ck_day_windows_return"),
+    )
+    availability_id: Mapped[uuid.UUID] = mapped_column(
+        ForeignKey("driver_availability.id", ondelete="CASCADE"), primary_key=True)
+    weekday: Mapped[int] = mapped_column(SmallInteger, primary_key=True, comment="0 = Monday")
+    outbound_start: Mapped[time] = mapped_column(Time, nullable=False)
+    outbound_end: Mapped[time] = mapped_column(Time, nullable=False)
+    return_start: Mapped[time | None] = mapped_column(Time)
+    return_end: Mapped[time | None] = mapped_column(Time)
+
+
+class CommuteDayTime(Base):
+    """Per-weekday pickup times for a commute whose times differ by day (Task-3.12). With no rows, every day in
+    `days_mask` uses the times on `recurring_subscriptions`; with rows, each commute day has its own row."""
+
+    __tablename__ = "commute_day_times"
+    __table_args__ = (
+        CheckConstraint("weekday BETWEEN 0 AND 6", name="ck_day_times_weekday"),
+        CheckConstraint("return_time IS NULL OR return_time > outbound_time", name="ck_day_times_order"),
+    )
+    subscription_id: Mapped[uuid.UUID] = mapped_column(
+        ForeignKey("recurring_subscriptions.id", ondelete="CASCADE"), primary_key=True)
+    weekday: Mapped[int] = mapped_column(SmallInteger, primary_key=True, comment="0 = Monday")
+    outbound_time: Mapped[time] = mapped_column(Time, nullable=False)
+    return_time: Mapped[time | None] = mapped_column(Time)
+
+
 class RecurringSubscription(Base):
     """A rider's commute (API name: Commute)."""
 

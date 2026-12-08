@@ -24,6 +24,9 @@ abstract class AvailabilityInputBuilder {
   TimeWindowBuilder get returnWindow;
   set returnWindow(TimeWindowBuilder? returnWindow);
 
+  ListBuilder<AvailabilityDay> get schedule;
+  set schedule(ListBuilder<AvailabilityDay>? schedule);
+
   int? get seats;
   set seats(int? seats);
 
@@ -37,11 +40,13 @@ class _$$AvailabilityInput extends $AvailabilityInput {
   @override
   final Place destination;
   @override
-  final BuiltSet<Weekday> weekdays;
+  final BuiltSet<Weekday>? weekdays;
   @override
-  final TimeWindow outboundWindow;
+  final TimeWindow? outboundWindow;
   @override
   final TimeWindow? returnWindow;
+  @override
+  final BuiltList<AvailabilityDay>? schedule;
   @override
   final int seats;
   @override
@@ -54,9 +59,10 @@ class _$$AvailabilityInput extends $AvailabilityInput {
   _$$AvailabilityInput._(
       {required this.origin,
       required this.destination,
-      required this.weekdays,
-      required this.outboundWindow,
+      this.weekdays,
+      this.outboundWindow,
       this.returnWindow,
+      this.schedule,
       required this.seats,
       this.isActive})
       : super._();
@@ -78,6 +84,7 @@ class _$$AvailabilityInput extends $AvailabilityInput {
         weekdays == other.weekdays &&
         outboundWindow == other.outboundWindow &&
         returnWindow == other.returnWindow &&
+        schedule == other.schedule &&
         seats == other.seats &&
         isActive == other.isActive;
   }
@@ -90,6 +97,7 @@ class _$$AvailabilityInput extends $AvailabilityInput {
     _$hash = $jc(_$hash, weekdays.hashCode);
     _$hash = $jc(_$hash, outboundWindow.hashCode);
     _$hash = $jc(_$hash, returnWindow.hashCode);
+    _$hash = $jc(_$hash, schedule.hashCode);
     _$hash = $jc(_$hash, seats.hashCode);
     _$hash = $jc(_$hash, isActive.hashCode);
     _$hash = $jf(_$hash);
@@ -104,6 +112,7 @@ class _$$AvailabilityInput extends $AvailabilityInput {
           ..add('weekdays', weekdays)
           ..add('outboundWindow', outboundWindow)
           ..add('returnWindow', returnWindow)
+          ..add('schedule', schedule)
           ..add('seats', seats)
           ..add('isActive', isActive))
         .toString();
@@ -143,6 +152,12 @@ class $AvailabilityInputBuilder
   set returnWindow(covariant TimeWindowBuilder? returnWindow) =>
       _$this._returnWindow = returnWindow;
 
+  ListBuilder<AvailabilityDay>? _schedule;
+  ListBuilder<AvailabilityDay> get schedule =>
+      _$this._schedule ??= ListBuilder<AvailabilityDay>();
+  set schedule(covariant ListBuilder<AvailabilityDay>? schedule) =>
+      _$this._schedule = schedule;
+
   int? _seats;
   int? get seats => _$this._seats;
   set seats(covariant int? seats) => _$this._seats = seats;
@@ -160,9 +175,10 @@ class $AvailabilityInputBuilder
     if ($v != null) {
       _origin = $v.origin.toBuilder();
       _destination = $v.destination.toBuilder();
-      _weekdays = $v.weekdays.toBuilder();
-      _outboundWindow = $v.outboundWindow.toBuilder();
+      _weekdays = $v.weekdays?.toBuilder();
+      _outboundWindow = $v.outboundWindow?.toBuilder();
       _returnWindow = $v.returnWindow?.toBuilder();
+      _schedule = $v.schedule?.toBuilder();
       _seats = $v.seats;
       _isActive = $v.isActive;
       _$v = null;
@@ -190,9 +206,10 @@ class $AvailabilityInputBuilder
           _$$AvailabilityInput._(
             origin: origin.build(),
             destination: destination.build(),
-            weekdays: weekdays.build(),
-            outboundWindow: outboundWindow.build(),
+            weekdays: _weekdays?.build(),
+            outboundWindow: _outboundWindow?.build(),
             returnWindow: _returnWindow?.build(),
+            schedule: _schedule?.build(),
             seats: BuiltValueNullFieldError.checkNotNull(
                 seats, r'$AvailabilityInput', 'seats'),
             isActive: isActive,
@@ -205,11 +222,13 @@ class $AvailabilityInputBuilder
         _$failedField = 'destination';
         destination.build();
         _$failedField = 'weekdays';
-        weekdays.build();
+        _weekdays?.build();
         _$failedField = 'outboundWindow';
-        outboundWindow.build();
+        _outboundWindow?.build();
         _$failedField = 'returnWindow';
         _returnWindow?.build();
+        _$failedField = 'schedule';
+        _schedule?.build();
       } catch (e) {
         throw BuiltValueNestedFieldError(
             r'$AvailabilityInput', _$failedField, e.toString());

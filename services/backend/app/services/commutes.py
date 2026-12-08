@@ -14,10 +14,12 @@ from sqlalchemy.dialects.postgresql import insert
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.core.envelope import AppError, ErrorCode
-from app.db.models import DailyRideInstance, RecurringSubscription
+from app.db.models import CommuteDayTime, DailyRideInstance, RecurringSubscription
 from app.domain.commutes import recurrence as rec
 
 MAX_RANGE_DAYS = 14
+# weekday (0 = Monday) -> (outbound pickup, return pickup or None)
+DayTimes = dict[int, tuple[time, time | None]]
 OPEN_STATES = ("scheduled", "confirmed", "skipped")
 
 
@@ -26,6 +28,7 @@ class CommuteView:
     sub: RecurringSubscription
     pickup: tuple[float, float]
     dropoff: tuple[float, float]
+    days: DayTimes  # effective times for every commute day (Task-3.12)
 
 
 def point(lat: float, lng: float) -> WKTElement:
@@ -54,19 +57,66 @@ def validate_route(pickup, dropoff, names: tuple[str, str] = ("pickup", "dropoff
                        {"fields": [{"field": names[1], "message": f"at least 300 m from {names[0]}"}]})
 
 
-def _validate(body, today: date, keep_start: date | None = None) -> None:
-    validate_route(body.pickup.point, body.dropoff.point)
-    errors = []
+def _days(body, errors: list) -> DayTimes:
+    """The commute's days and times: one `schedule` entry per day (Task-3.12), or the same times every weekday."""
+    if body.schedule is not None:
+        if body.weekdays is not None or body.outbound_time is not None or body.return_time is not None:
+            errors.append({"field": "schedule", "message": "send either schedule or weekdays and times, not both"})
+        days: DayTimes = {}
+        for d in body.schedule:
+            i = rec.WEEKDAYS.index(d.day)
+            if i in days:
+                errors.append({"field": "schedule", "message": f"{d.day} appears twice"})
+                continue
+            out, ret = parse_hhmm(d.outbound_time), parse_hhmm(d.return_time)
+            if ret is not None and ret <= out:
+                errors.append({"field": "schedule", "message": f"{d.day}: return_time must be after outbound_time"})
+            days[i] = (out, ret)
+        return days
+    if body.weekdays is None or body.outbound_time is None:
+        errors.append({"field": "weekdays", "message": "weekdays and outbound_time are required without a schedule"})
+        return {}
     if len(set(body.weekdays)) != len(body.weekdays):
         errors.append({"field": "weekdays", "message": "duplicate day"})
-    if body.return_time is not None and parse_hhmm(body.return_time) <= parse_hhmm(body.outbound_time):
+    out, ret = parse_hhmm(body.outbound_time), parse_hhmm(body.return_time)
+    if ret is not None and ret <= out:
         errors.append({"field": "return_time", "message": "must be after outbound_time"})
+    return {rec.WEEKDAYS.index(d): (out, ret) for d in body.weekdays}
+
+
+def _validate(body, today: date, keep_start: date | None = None) -> DayTimes:
+    validate_route(body.pickup.point, body.dropoff.point)
+    errors = []
+    days = _days(body, errors)
     if body.start_date < today and body.start_date != keep_start:
         errors.append({"field": "start_date", "message": "cannot be in the past"})
     if body.end_date is not None and body.end_date < body.start_date:
         errors.append({"field": "end_date", "message": "must be on or after start_date"})
     if errors:
         raise AppError(ErrorCode.VALIDATION_ERROR, "Commute details are invalid.", {"fields": errors})
+    return days
+
+
+def _mask(days: DayTimes) -> int:
+    return sum(1 << i for i in days)
+
+
+async def day_rows(session: AsyncSession, sub_ids) -> dict[uuid.UUID, DayTimes]:
+    """Per-day times stored for these commutes; a commute with none uses the same times every day."""
+    ids = list(sub_ids)
+    out: dict[uuid.UUID, DayTimes] = {}
+    if not ids:
+        return out
+    c = CommuteDayTime
+    for row in (await session.execute(select(c).where(c.subscription_id.in_(ids)))).scalars():
+        out.setdefault(row.subscription_id, {})[row.weekday] = (row.outbound_time, row.return_time)
+    return out
+
+
+def effective_days(sub: RecurringSubscription, rows: DayTimes | None) -> DayTimes:
+    if rows:
+        return dict(sorted(rows.items()))
+    return {i: (sub.outbound_time, sub.return_time) for i in range(7) if sub.days_mask & (1 << i)}
 
 
 def _select_views():
@@ -75,14 +125,16 @@ def _select_views():
                   func.ST_Y(s.dropoff_geom), func.ST_X(s.dropoff_geom))
 
 
-def _view(row) -> CommuteView:
-    return CommuteView(row[0], (row[1], row[2]), (row[3], row[4]))
+async def _views(session: AsyncSession, rows) -> list[CommuteView]:
+    per_day = await day_rows(session, (r[0].id for r in rows))
+    return [CommuteView(r[0], (r[1], r[2]), (r[3], r[4]), effective_days(r[0], per_day.get(r[0].id)))
+            for r in rows]
 
 
 async def list_commutes(session: AsyncSession, rider_id: uuid.UUID) -> list[CommuteView]:
     rows = await session.execute(_select_views().where(RecurringSubscription.rider_id == rider_id)
                                  .order_by(RecurringSubscription.created_at))
-    return [_view(r) for r in rows.all()]
+    return await _views(session, rows.all())
 
 
 async def get_commute(session: AsyncSession, rider_id: uuid.UUID, commute_id: uuid.UUID) -> CommuteView:
@@ -90,7 +142,7 @@ async def get_commute(session: AsyncSession, rider_id: uuid.UUID, commute_id: uu
                                                        RecurringSubscription.rider_id == rider_id))).first()
     if row is None:
         raise AppError(ErrorCode.NOT_FOUND, "Commute not found.")
-    return _view(row)
+    return (await _views(session, [row]))[0]
 
 
 async def _check_overlap(session, rider_id, body, mask, exclude: uuid.UUID | None) -> None:
@@ -107,27 +159,36 @@ async def _check_overlap(session, rider_id, body, mask, exclude: uuid.UUID | Non
         raise AppError(ErrorCode.CONFLICT, "You already have a commute on one of these days.")
 
 
-def _apply(sub: RecurringSubscription, body, mask: int) -> None:
+def _apply(sub: RecurringSubscription, body, days: DayTimes) -> None:
     sub.pickup_geom = point(body.pickup.point.lat, body.pickup.point.lng)
     sub.pickup_label = body.pickup.label
     sub.dropoff_geom = point(body.dropoff.point.lat, body.dropoff.point.lng)
     sub.dropoff_label = body.dropoff.label
-    sub.days_mask = mask
-    sub.outbound_time = parse_hhmm(body.outbound_time)
-    sub.return_time = parse_hhmm(body.return_time)
+    sub.days_mask = _mask(days)
+    # The first commute day's times; with a per-day schedule the rows in commute_day_times decide each day.
+    sub.outbound_time, sub.return_time = days[min(days)]
     sub.start_date = body.start_date
     sub.end_date = body.end_date
 
 
+async def _save_days(session: AsyncSession, sub_id: uuid.UUID, body, days: DayTimes) -> None:
+    c = CommuteDayTime
+    await session.execute(c.__table__.delete().where(c.subscription_id == sub_id))
+    if body.schedule is not None:
+        await session.execute(insert(c).values([
+            {"subscription_id": sub_id, "weekday": i, "outbound_time": o, "return_time": r}
+            for i, (o, r) in days.items()]))
+
+
 async def create_commute(session: AsyncSession, rider_id: uuid.UUID, body, now: datetime) -> uuid.UUID:
     today = rec.local_today(now)
-    _validate(body, today)
-    mask = rec.mask_from_weekdays(body.weekdays)
-    await _check_overlap(session, rider_id, body, mask, None)
+    days = _validate(body, today)
+    await _check_overlap(session, rider_id, body, _mask(days), None)
     sub = RecurringSubscription(id=uuid.uuid4(), rider_id=rider_id, status="active")
-    _apply(sub, body, mask)
+    _apply(sub, body, days)
     session.add(sub)
     await session.flush()
+    await _save_days(session, sub.id, body, days)
     await ensure_rides(session, rider_id, today, today + timedelta(days=1), now)
     return sub.id
 
@@ -147,12 +208,12 @@ async def replace_commute(session: AsyncSession, rider_id: uuid.UUID, commute_id
     if view.sub.status != "active":
         raise AppError(ErrorCode.INVALID_STATE_TRANSITION, "Only an active commute can be changed.")
     today = rec.local_today(now)
-    _validate(body, today, keep_start=view.sub.start_date)
-    mask = rec.mask_from_weekdays(body.weekdays)
-    await _check_overlap(session, rider_id, body, mask, commute_id)
-    _apply(view.sub, body, mask)
+    days = _validate(body, today, keep_start=view.sub.start_date)
+    await _check_overlap(session, rider_id, body, _mask(days), commute_id)
+    _apply(view.sub, body, days)
     await _drop_unlocked_rides(session, commute_id, now, cancel=False)
     await session.flush()
+    await _save_days(session, commute_id, body, days)
     await ensure_rides(session, rider_id, today, today + timedelta(days=1), now)
 
 
@@ -193,9 +254,13 @@ async def ensure_rides(session: AsyncSession, rider_id: uuid.UUID | None, frm: d
     if rider_id is not None:
         q = q.where(s.rider_id == rider_id)
     rows = []
-    for sub in (await session.execute(q)).scalars():
+    subs = list((await session.execute(q)).scalars())
+    per_day = await day_rows(session, (sub.id for sub in subs))
+    for sub in subs:
+        days = effective_days(sub, per_day.get(sub.id))
         for day in rec.service_dates(sub.days_mask, sub.start_date, sub.end_date, frm, to):
-            legs = [("outbound", sub.outbound_time)] + ([("return", sub.return_time)] if sub.return_time else [])
+            out_t, ret_t = days.get(day.weekday(), (sub.outbound_time, sub.return_time))
+            legs = [("outbound", out_t)] + ([("return", ret_t)] if ret_t else [])
             for leg, t in legs:
                 locked = rec.is_locked(day, now)
                 rows.append({"id": uuid.uuid4(), "subscription_id": sub.id, "rider_id": sub.rider_id,
