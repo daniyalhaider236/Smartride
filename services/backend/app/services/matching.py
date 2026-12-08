@@ -29,7 +29,7 @@ from app.services import optimiser_runner, outbox
 from app.services.commutes import ensure_rides, lock_due_rides
 
 _DRIVERS = text("""
-SELECT a.driver_id, v.id AS vehicle_id, LEAST(a.seats, v.seats) AS seats,
+SELECT a.driver_id, v.id AS vehicle_id, LEAST(a.seats, v.seats) AS seats, a.route_line,
        CASE WHEN :leg = 'outbound' THEN ST_MakeLine(a.origin_geom, a.destination_geom)
             ELSE ST_MakeLine(a.destination_geom, a.origin_geom) END AS line,
        ST_AsEWKT(CASE WHEN :leg = 'outbound' THEN ST_MakeLine(a.origin_geom, a.destination_geom)
@@ -58,8 +58,10 @@ SELECT r.ride_id, dr.driver_id, r.pickup_time,
          * (ST_LineLocatePoint(dr.line, r.d) - ST_LineLocatePoint(dr.line, r.p)) AS overlap_m
 FROM riders r JOIN drivers dr ON dr.driver_id <> r.rider_id AND dr.ws IS NOT NULL
 WHERE r.pickup_time BETWEEN dr.ws - make_interval(mins => :slack) AND dr.we + make_interval(mins => :slack)
-  AND ST_DWithin(r.p::geography, dr.line::geography, :radius)
-  AND ST_DWithin(r.d::geography, dr.line::geography, :radius)
+  -- Range filters in projected metres (UTM 43N, Task-2.4) on the stored route, which has the same points in
+  -- either direction, so idx_availability_route_utm applies. Detour and overlap above stay on geography.
+  AND ST_DWithin(ST_Transform(dr.route_line, 32643), ST_Transform(r.p, 32643), :radius)
+  AND ST_DWithin(ST_Transform(dr.route_line, 32643), ST_Transform(r.d, 32643), :radius)
   AND ST_LineLocatePoint(dr.line, r.p) < ST_LineLocatePoint(dr.line, r.d)
 """)
 

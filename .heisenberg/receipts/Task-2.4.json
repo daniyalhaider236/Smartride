@@ -1,0 +1,23 @@
+{
+  "task_id": "Task-2.4",
+  "selected_skills": [
+    "codebase-design",
+    "testing-verification"
+  ],
+  "artifacts": [
+    ".heisenberg/artifacts/Task-2.4/design.md",
+    ".heisenberg/artifacts/Task-2.4/verification.md"
+  ],
+  "files_checked": [
+    "services/backend/app/db/models.py",
+    "services/backend/migrations/versions/",
+    "services/backend/app/services/matching.py",
+    "services/backend/app/services/reassignment.py",
+    "services/backend/tests/",
+    "roadmap_wbs.md"
+  ],
+  "verification": [
+    "see .heisenberg/artifacts/Task-2.4/verification.md"
+  ],
+  "created_at": "2026-12-08"
+}
