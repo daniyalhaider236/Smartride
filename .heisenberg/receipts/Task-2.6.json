@@ -1,0 +1,29 @@
+{
+  "task_id": "Task-2.6",
+  "selected_skills": [
+    "codebase-design",
+    "testing-verification"
+  ],
+  "artifacts": [
+    ".heisenberg/artifacts/Task-2.6/design.md",
+    ".heisenberg/artifacts/Task-2.6/verification.md"
+  ],
+  "files_checked": [
+    "services/backend/app/domain/billing/",
+    "services/backend/app/services/fares.py",
+    "services/backend/app/services/accounts.py",
+    "services/backend/app/api/v1/",
+    "services/backend/app/core/config.py",
+    "services/backend/app/db/models.py",
+    "services/backend/migrations/versions/",
+    "services/backend/tests/",
+    "packages/contracts/",
+    "apps/mobile/",
+    "apps/web-admin/",
+    "roadmap_wbs.md"
+  ],
+  "verification": [
+    "see .heisenberg/artifacts/Task-2.6/verification.md"
+  ],
+  "created_at": "2026-12-08"
+}

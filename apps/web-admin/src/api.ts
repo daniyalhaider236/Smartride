@@ -53,6 +53,22 @@ export interface VerificationCase {
   rejection_reasons: Record<string, string>
 }
 
+export interface FareBid {
+  by: 'rider' | 'driver'
+  action: 'offer' | 'counter' | 'accept' | 'reject' | 'baseline'
+  amount_pkr: number | null
+  deviation_pct: number | null
+  flagged: boolean
+  at: string
+}
+
+export interface FareAudit {
+  id: string; rider: string; driver: string; created_at: string
+  status: 'open' | 'agreed' | 'rejected'; flagged: boolean; distance_km: number
+  fuel_cost_pkr: number; market_fair_pkr: number; fair_low_pkr: number; fair_high_pkr: number
+  agreed_pkr: number | null; bids: FareBid[]
+}
+
 export interface Staff { id: string; email: string; display_name: string; role: string }
 
 export class ApiError extends Error {
@@ -100,6 +116,8 @@ export const api = {
     call<VerificationCase>(`/verifications/${driverId}/${decision}`, {
       method: 'POST', body: JSON.stringify({ rejection_code: rejectionCode ?? null }),
     }),
+  // Fare audit (Task-2.6; FR09-02, genesis Q1.11): every bid with its deviation from the baseline.
+  fares: (flaggedOnly: boolean) => call<FareAudit[]>(`/fares?flagged=${flaggedOnly}`),
 }
 
 export const NEXT: Partial<Record<AlertStatus, AlertStatus>> = {

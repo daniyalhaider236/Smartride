@@ -88,7 +88,8 @@ async def put_emergency_contacts(body: EmergencyContactsInput, request: Request,
 def _profile_out(profile: DriverProfile, vehicle) -> dict:
     return DriverProfileOut(user_id=profile.user_id, verification_status=profile.verification_status,
                             vehicle=VehicleIO(make_model=vehicle.make_model, colour=vehicle.colour,
-                                              plate=vehicle.plate, seats=vehicle.seats)).model_dump(mode="json")
+                                              plate=vehicle.plate, seats=vehicle.seats,
+                                              engine_cc=vehicle.engine_cc)).model_dump(mode="json")
 
 
 @router.get("/driver-profile")
@@ -105,7 +106,8 @@ async def get_driver_profile(request: Request, user: User = Depends(current_user
 async def put_driver_profile(body: DriverProfileInput, request: Request, user: User = Depends(current_user),
                              session: AsyncSession = Depends(get_session)):
     v = body.vehicle
-    profile, vehicle = await accounts.upsert_driver_profile(session, user, v.make_model, v.colour, v.plate, v.seats)
+    profile, vehicle = await accounts.upsert_driver_profile(session, user, v.make_model, v.colour, v.plate, v.seats,
+                                                            v.engine_cc)
     data = _profile_out(profile, vehicle)
     await session.commit()
     return success_body(data, request_id(request))

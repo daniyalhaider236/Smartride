@@ -124,6 +124,7 @@ class Vehicle(Base):
     colour: Mapped[str | None] = mapped_column(String(30))
     plate: Mapped[str] = mapped_column(String(15), nullable=False)
     seats: Mapped[int] = mapped_column(SmallInteger, nullable=False)
+    engine_cc: Mapped[int | None] = mapped_column(SmallInteger)  # fuel use for the fare baseline (FR09-01)
     is_active: Mapped[bool] = mapped_column(Boolean, nullable=False, server_default=text("true"))
     created_at: Mapped[datetime] = _created()
 
@@ -240,6 +241,8 @@ class DailyRideInstance(Base):
     confirm_deadline: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False)
     status: Mapped[str] = mapped_column(String(12), nullable=False, server_default="scheduled")
     trip_id: Mapped[uuid.UUID | None] = mapped_column(ForeignKey("trips.id"), index=True)
+    fare_agreed_pkr: Mapped[int | None] = mapped_column(Integer)  # FR09: written once, at agreement
+    fare_agreed_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
     updated_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True), server_default=func.now(), onupdate=func.now(), nullable=False
     )
@@ -345,7 +348,7 @@ class Outbox(Base):
     __table_args__ = (
         CheckConstraint("kind IN ('confirm_reminder','assignment','safety_alert','sos_alert','sos_sms',"
                         "'noshow_reminder','standby_alert','driver_check','backup_offer','driver_changed',"
-                        "'offer_closed','verification')",
+                        "'offer_closed','verification','fare')",
                         name="ck_outbox_kind"),
         CheckConstraint("status IN ('pending','sent','no_device','expired','dead')", name="ck_outbox_status"),
         CheckConstraint("(channel = 'push' AND user_id IS NOT NULL) OR (channel = 'sms' AND phone IS NOT NULL)",
@@ -507,3 +510,83 @@ class ReassignmentOffer(Base):
     offered_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False)
     responded_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
     response: Mapped[str | None] = mapped_column(String(9))
+
+
+class FareSession(Base):
+    """One fare negotiation between a rider and the trip's driver for one ride (Task-2.6, FR09, UC09)."""
+
+    __tablename__ = "fare_sessions"
+    __table_args__ = (CheckConstraint("status IN ('open','agreed','rejected')", name="ck_fare_session_status"),)
+    id: Mapped[uuid.UUID] = _id()
+    ride_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("daily_ride_instances.id", ondelete="CASCADE"),
+                                               unique=True, nullable=False)
+    trip_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("trips.id", ondelete="CASCADE"), nullable=False, index=True)
+    rider_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"), nullable=False, index=True)
+    driver_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"), nullable=False, index=True)
+    distance_m: Mapped[float] = mapped_column(Float, nullable=False)
+    fuel_cost_pkr: Mapped[int] = mapped_column(Integer, nullable=False)
+    fair_low_pkr: Mapped[int] = mapped_column(Integer, nullable=False)
+    fair_high_pkr: Mapped[int] = mapped_column(Integer, nullable=False)
+    market_fair_pkr: Mapped[int] = mapped_column(Integer, nullable=False)
+    fuel_price: Mapped[float] = mapped_column(Float, nullable=False)
+    status: Mapped[str] = mapped_column(String(8), nullable=False, server_default="open")
+    flagged: Mapped[bool] = mapped_column(Boolean, nullable=False, server_default=text("false"))
+    agreed_pkr: Mapped[int | None] = mapped_column(Integer)
+    closed_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    created_at: Mapped[datetime] = _created()
+
+
+class FareBid(Base):
+    """Append-only: offers, counters and outcomes in order (FR09-02; audit view Q1.11)."""
+
+    __tablename__ = "fare_bids"
+    __table_args__ = (
+        CheckConstraint("by_role IN ('rider','driver')", name="ck_fare_bid_role"),
+        CheckConstraint("action IN ('offer','counter','accept','reject','baseline')", name="ck_fare_bid_action"),
+        UniqueConstraint("session_id", "seq", name="uq_fare_bid_seq"),
+    )
+    id: Mapped[uuid.UUID] = _id()
+    session_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("fare_sessions.id", ondelete="CASCADE"), nullable=False,
+                                                  index=True)
+    seq: Mapped[int] = mapped_column(Integer, nullable=False)  # order within the session, set under its row lock
+    by_role: Mapped[str] = mapped_column(String(6), nullable=False)
+    action: Mapped[str] = mapped_column(String(8), nullable=False)
+    amount_pkr: Mapped[int | None] = mapped_column(Integer)
+    deviation: Mapped[float | None] = mapped_column(Float)
+    flagged: Mapped[bool] = mapped_column(Boolean, nullable=False, server_default=text("false"))
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False)
+
+
+class WalletEntry(Base):
+    """Append-only simulated wallet (FR09-03, Revision D4): no real money moves."""
+
+    __tablename__ = "wallet_entries"
+    __table_args__ = (
+        CheckConstraint("entry IN ('escrow_hold','escrow_credit','cash_settled')", name="ck_wallet_entry"),
+    )
+    id: Mapped[uuid.UUID] = _id()
+    user_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"), nullable=False, index=True)
+    ride_id: Mapped[uuid.UUID | None] = mapped_column(ForeignKey("daily_ride_instances.id", ondelete="CASCADE"))
+    settlement_id: Mapped[uuid.UUID | None] = mapped_column(ForeignKey("weekly_settlements.id", ondelete="CASCADE"))
+    entry: Mapped[str] = mapped_column(String(14), nullable=False)
+    amount_pkr: Mapped[int] = mapped_column(Integer, nullable=False)  # + credit, - debit
+    week_start: Mapped[date] = mapped_column(Date, nullable=False)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False)
+
+
+class WeeklySettlement(Base):
+    """Cash owed by one rider to one driver for one week (FR09-03 weekly cash-settlement ledger)."""
+
+    __tablename__ = "weekly_settlements"
+    __table_args__ = (
+        CheckConstraint("status IN ('open','settled')", name="ck_settlement_status"),
+        UniqueConstraint("week_start", "driver_id", "rider_id", name="uq_settlement_week_pair"),
+    )
+    id: Mapped[uuid.UUID] = _id()
+    week_start: Mapped[date] = mapped_column(Date, nullable=False)
+    driver_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"), nullable=False, index=True)
+    rider_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"), nullable=False, index=True)
+    amount_pkr: Mapped[int] = mapped_column(Integer, nullable=False, server_default="0")
+    rides: Mapped[int] = mapped_column(SmallInteger, nullable=False, server_default="0")
+    status: Mapped[str] = mapped_column(String(8), nullable=False, server_default="open")
+    settled_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))

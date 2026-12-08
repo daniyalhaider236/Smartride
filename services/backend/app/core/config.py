@@ -42,6 +42,10 @@ class Settings(BaseSettings):
     storage_dir: str = str(Path(__file__).resolve().parents[2] / "var" / "storage")
     require_verified_drivers: bool | None = None
 
+    # Task-2.6: the fuel index behind the Market-Fair baseline (FR09-01). A configurable estimate, not a sourced
+    # price [TBD - source needed]; set FUEL_PRICE_PKR_PER_LITRE to the current pump price.
+    fuel_price_pkr_per_litre: float = 270.0
+
     @property
     def verified_drivers_only(self) -> bool:
         return (not self.is_development) if self.require_verified_drivers is None else self.require_verified_drivers

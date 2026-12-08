@@ -6,6 +6,7 @@ import { useConsole } from '../store'
 import AlertPanel from './AlertPanel'
 import AlertQueue from './AlertQueue'
 import FleetMap from './FleetMap'
+import FareAuditView from './FareAudit'
 import Verifications from './Verifications'
 
 const POLL_MS = 5000 // ADR-0010: polling until the WebSocket gateway exists
@@ -65,10 +66,10 @@ export default function Console({ staff }: { staff: Staff }) {
           <p className="font-extrabold">Smart<span className="text-primary">Ride</span>
             <span className="ml-sm font-medium text-text-muted">Dispatcher</span></p>
           <nav className="ml-xl flex gap-xs" aria-label="Console sections">
-            {(['incidents', 'verifications'] as const).map((v) => (
+            {(['incidents', 'verifications', 'fares'] as const).map((v) => (
               <button key={v} onClick={() => setView(v)} aria-current={view === v ? 'page' : undefined}
                 className={`rounded-pill px-md py-xs text-sm font-bold ${view === v ? 'bg-primary text-on-primary' : 'text-text-muted hover:text-text'}`}>
-                {v === 'incidents' ? 'Incidents' : 'Driver verification'}
+                {{ incidents: 'Incidents', verifications: 'Driver verification', fares: 'Fare audit' }[v]}
               </button>
             ))}
           </nav>
@@ -85,7 +86,7 @@ export default function Console({ staff }: { staff: Staff }) {
           New {TYPE_LABEL[banner.type]}{banner.reporter ? ` from ${banner.reporter}` : ''}: open it
         </button>
       )}
-      {view === 'verifications' ? <Verifications staff={staff} /> : (
+      {view === 'fares' ? <FareAuditView /> : view === 'verifications' ? <Verifications staff={staff} /> : (
       <main className="grid min-h-0 grid-cols-[1fr_440px]">
         <FleetMap fleet={fleet.data ?? []} alerts={alerts.data ?? []} focus={banner ?? current} onPick={select} />
         <aside className="flex min-h-0 flex-col border-l border-border bg-card">

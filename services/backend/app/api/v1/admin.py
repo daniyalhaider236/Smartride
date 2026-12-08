@@ -16,7 +16,7 @@ from app.core.envelope import AppError, ErrorCode, success_body
 from app.db.models import StaffUser
 from app.domain.auth import staff as staff_auth
 from app.domain.auth.tokens import TokenExpired, TokenInvalid
-from app.services import admin, relay, verification
+from app.services import admin, fares, relay, verification
 
 router = APIRouter(prefix="/admin", tags=["admin"])
 COOKIE = "sr_staff"
@@ -155,3 +155,10 @@ async def decide(driver_id: uuid.UUID, decision: Literal["approve", "reject"], b
     await session.commit()
     relay.nudge_if_queued(session)  # the driver hears the outcome right away (UC02 step 6)
     return success_body(data, request_id(request))
+
+
+@router.get("/fares")
+async def fare_audit(request: Request, flagged: bool = Query(True), _: StaffUser = Depends(current_staff),
+                     session: AsyncSession = Depends(get_session)):
+    """Live fare audit view (FR09-02, genesis Q1.11): offers, counters and deviation from the Market-Fair baseline."""
+    return success_body(await fares.audit(session, flagged), request_id(request))

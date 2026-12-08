@@ -6,6 +6,8 @@ import '../../../core/theme/tokens.g.dart';
 import '../../../core/widgets/app_card.dart';
 import '../../../core/widgets/vehicle_art.dart';
 import '../../commute/presentation/rider_home_tab.dart' show ErrorCard;
+import '../../fares/data/fare_repository.dart';
+import '../../fares/presentation/fare_cards.dart';
 import '../../rides/presentation/day_choice_card.dart' show dateOf, dayName;
 import '../data/trip_repository.dart';
 import 'reassignment_cards.dart';
@@ -20,11 +22,13 @@ class DriverTripsTab extends ConsumerWidget {
     final t = Theme.of(context).textTheme;
     final trips = ref.watch(upcomingTripsProvider);
     final offers = ref.watch(reassignmentOffersProvider).value ?? const [];
+    final fares = ref.watch(openFaresProvider).value ?? const [];
     final now = DateTime.now();
     return RefreshIndicator(
       onRefresh: () async {
         ref.invalidate(upcomingTripsProvider);
         ref.invalidate(reassignmentOffersProvider);
+        ref.invalidate(openFaresProvider);
         await ref.read(upcomingTripsProvider.future);
       },
       child: ListView(
@@ -40,6 +44,11 @@ class DriverTripsTab extends ConsumerWidget {
           const SizedBox(height: Tokens.spaceXxl),
           for (final offer in offers) ...[
             BackupOfferCard(offer: offer),
+            const SizedBox(height: Tokens.spaceLg),
+          ],
+          // Riders' fare offers waiting for an answer (Task-2.6, FR09-02).
+          for (final fare in fares) ...[
+            FareOfferCard(fare: fare),
             const SizedBox(height: Tokens.spaceLg),
           ],
           ...trips.when(

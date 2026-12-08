@@ -8,6 +8,7 @@ import '../../../core/widgets/app_card.dart';
 import '../../../core/widgets/vehicle_art.dart';
 import '../../commute/data/commute_repository.dart';
 import '../../commute/presentation/rider_home_tab.dart' show ErrorCard;
+import '../../fares/presentation/fare_cards.dart';
 import '../../trips/data/trip_repository.dart';
 import '../../trips/presentation/trip_cards.dart';
 import 'coming_check_card.dart';
@@ -48,6 +49,11 @@ class RidesTab extends ConsumerWidget {
                     // An open "are you coming?" check comes first (Task-5.7).
                     for (final r in list.where((r) => r.comingCheck == true)) ...[
                       ComingCheckCard(ride: r),
+                      const SizedBox(height: Tokens.spaceLg),
+                    ],
+                    // Assigned rides whose fare is not agreed yet (Task-2.6, FR09).
+                    for (final r in list.where((r) => r.status == RideStatus.assigned && r.fareAgreedPkr == null)) ...[
+                      FarePromptCard(ride: r),
                       const SizedBox(height: Tokens.spaceLg),
                     ],
                     for (final e in ridesByDay(list).entries) ...[

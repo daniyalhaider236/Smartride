@@ -69,6 +69,7 @@ class VehicleIO(BaseModel):
     colour: str | None = Field(default=None, max_length=30)
     plate: str = Field(min_length=2, max_length=15)
     seats: int = Field(ge=1, le=4)
+    engine_cc: int | None = Field(default=None, ge=600, le=6000)  # fare baseline fuel use (FR09-01)
 
 
 class DriverProfileInput(BaseModel):
@@ -131,6 +132,7 @@ class RideOut(BaseModel):
     trip_id: uuid.UUID | None
     # Task-5.7 (FR07-02): a no-show reminder is open; the app asks "Are you coming?".
     coming_check: bool = False
+    fare_agreed_pkr: int | None = None  # FR09-03, once agreed
 
 
 # --- Driver availability (Task-3.9) ---

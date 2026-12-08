@@ -15,6 +15,8 @@ class _$Vehicle extends Vehicle {
   final String plate;
   @override
   final int seats;
+  @override
+  final int? engineCc;
 
   factory _$Vehicle([void Function(VehicleBuilder)? updates]) =>
       (VehicleBuilder()..update(updates))._build();
@@ -23,7 +25,8 @@ class _$Vehicle extends Vehicle {
       {required this.makeModel,
       this.colour,
       required this.plate,
-      required this.seats})
+      required this.seats,
+      this.engineCc})
       : super._();
   @override
   Vehicle rebuild(void Function(VehicleBuilder) updates) =>
@@ -39,7 +42,8 @@ class _$Vehicle extends Vehicle {
         makeModel == other.makeModel &&
         colour == other.colour &&
         plate == other.plate &&
-        seats == other.seats;
+        seats == other.seats &&
+        engineCc == other.engineCc;
   }
 
   @override
@@ -49,6 +53,7 @@ class _$Vehicle extends Vehicle {
     _$hash = $jc(_$hash, colour.hashCode);
     _$hash = $jc(_$hash, plate.hashCode);
     _$hash = $jc(_$hash, seats.hashCode);
+    _$hash = $jc(_$hash, engineCc.hashCode);
     _$hash = $jf(_$hash);
     return _$hash;
   }
@@ -59,7 +64,8 @@ class _$Vehicle extends Vehicle {
           ..add('makeModel', makeModel)
           ..add('colour', colour)
           ..add('plate', plate)
-          ..add('seats', seats))
+          ..add('seats', seats)
+          ..add('engineCc', engineCc))
         .toString();
   }
 }
@@ -83,6 +89,10 @@ class VehicleBuilder implements Builder<Vehicle, VehicleBuilder> {
   int? get seats => _$this._seats;
   set seats(int? seats) => _$this._seats = seats;
 
+  int? _engineCc;
+  int? get engineCc => _$this._engineCc;
+  set engineCc(int? engineCc) => _$this._engineCc = engineCc;
+
   VehicleBuilder() {
     Vehicle._defaults(this);
   }
@@ -94,6 +104,7 @@ class VehicleBuilder implements Builder<Vehicle, VehicleBuilder> {
       _colour = $v.colour;
       _plate = $v.plate;
       _seats = $v.seats;
+      _engineCc = $v.engineCc;
       _$v = null;
     }
     return this;
@@ -122,6 +133,7 @@ class VehicleBuilder implements Builder<Vehicle, VehicleBuilder> {
               BuiltValueNullFieldError.checkNotNull(plate, r'Vehicle', 'plate'),
           seats:
               BuiltValueNullFieldError.checkNotNull(seats, r'Vehicle', 'seats'),
+          engineCc: engineCc,
         );
     replace(_$result);
     return _$result;

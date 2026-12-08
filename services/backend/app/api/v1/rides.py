@@ -12,7 +12,7 @@ from app.core.db import get_session
 from app.core.envelope import success_body
 from app.db.models import DailyRideInstance, User
 from app.services import commutes as svc
-from app.services import noshow, relay
+from app.services import fares, noshow, relay
 
 router = APIRouter(prefix="/rides", tags=["rides"])
 
@@ -20,7 +20,8 @@ router = APIRouter(prefix="/rides", tags=["rides"])
 def ride_out(r: DailyRideInstance, coming_check: bool = False) -> dict:
     return RideOut(id=r.id, commute_id=r.subscription_id, service_date=r.service_date, leg=r.leg,
                    status=r.status, pickup_time=svc.hhmm(r.pickup_time), confirm_deadline=r.confirm_deadline,
-                   trip_id=r.trip_id, coming_check=coming_check).model_dump(mode="json")
+                   trip_id=r.trip_id, coming_check=coming_check,
+                   fare_agreed_pkr=r.fare_agreed_pkr).model_dump(mode="json")
 
 
 @router.get("")
@@ -66,4 +67,13 @@ async def coming(ride_id: uuid.UUID, request: Request, user: User = Depends(curr
     data = ride_out(ride)
     await session.commit()
     relay.nudge_if_queued(session)
+    return success_body(data, request_id(request))
+
+
+@router.get("/{ride_id}/fare")
+async def ride_fare(ride_id: uuid.UUID, request: Request, user: User = Depends(current_user),
+                    session: AsyncSession = Depends(get_session), now: datetime = Depends(get_now)):
+    """The fare negotiation for this ride, opened with its Market-Fair baseline on first look (FR09-01)."""
+    data = await fares.open_for_ride(session, user, ride_id, now)
+    await session.commit()
     return success_body(data, request_id(request))
