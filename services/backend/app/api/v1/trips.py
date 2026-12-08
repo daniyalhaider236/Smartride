@@ -12,9 +12,9 @@ from app.api.v1.schemas import LocationBatch
 from app.core.config import get_settings
 from app.core.db import get_session
 from app.core.envelope import success_body
-from app.db.models import User
+from app.db.models import Trip, User
 from app.domain.commutes.recurrence import local_today
-from app.services import relay, tracking
+from app.services import reassignment, relay, tracking
 from app.services import trips as svc
 
 router = APIRouter(prefix="/trips", tags=["trips"])
@@ -38,7 +38,21 @@ async def start_trip(trip_id: uuid.UUID, request: Request, user: User = Depends(
     # In development a trip may be started on any day so the journey can be demonstrated (ADR-0010 proposal).
     view = await tracking.start_trip(session, user, trip_id, now, local_today(now),
                                      any_day=get_settings().is_development)
+    await reassignment.primary_active(session, await session.get(Trip, trip_id), now)  # FR08: assignment retained
+    view["route_check"] = False
     await session.commit()
+    relay.nudge_if_queued(session)
+    return success_body(view, request_id(request))
+
+
+@router.post("/{trip_id}/on-my-way")
+async def on_my_way(trip_id: uuid.UUID, request: Request, user: User = Depends(current_user),
+                    session: AsyncSession = Depends(get_session), now: datetime = Depends(get_now)):
+    """The driver confirms they are heading out: no reassignment for this trip (FR08-01, UC08 alternative)."""
+    trip = await reassignment.on_my_way(session, user, trip_id, now)
+    view = await svc.trip_view(session, trip, user.id)
+    await session.commit()
+    relay.nudge_if_queued(session)
     return success_body(view, request_id(request))
 
 

@@ -11,7 +11,8 @@ from sqlalchemy import func, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.core.envelope import AppError, ErrorCode
-from app.db.models import DailyRideInstance, RecurringSubscription, Trip, TripMember, User, Vehicle
+from app.db.models import (DailyRideInstance, RecurringSubscription, Trip, TripMember, TripReassignment, User,
+                           Vehicle)
 from app.services.commutes import hhmm
 
 
@@ -51,6 +52,11 @@ async def trip_view(session: AsyncSession, trip: Trip, viewer_id: uuid.UUID) -> 
         raise AppError(ErrorCode.FORBIDDEN, "You are not on this trip.")
     for x in mine:
         x.pop("rider_id")
+    # FR08: the driver is being asked "on your way?" while an escalation for this trip is open
+    route_check = is_driver and trip.status == "planned" and (await session.execute(
+        select(func.count()).select_from(TripReassignment).where(
+            TripReassignment.trip_id == trip.id, TripReassignment.primary_driver_id == viewer_id,
+            TripReassignment.state.in_(("primary_alerted", "backups_queried", "surge"))))).scalar_one() > 0
     return {
         "id": str(trip.id), "service_date": trip.service_date.isoformat(), "leg": trip.leg, "status": trip.status,
         "driver": {"first_name": first_name(driver),
@@ -60,6 +66,7 @@ async def trip_view(session: AsyncSession, trip: Trip, viewer_id: uuid.UUID) -> 
         "co_rider_count": 0 if is_driver else len(members) - 1,
         "started_at": trip.started_at.isoformat() if trip.started_at else None,
         "completed_at": trip.completed_at.isoformat() if trip.completed_at else None,
+        "route_check": route_check,
     }
 
 

@@ -26,6 +26,7 @@ part 'trip.g.dart';
 /// * [coRiderCount] 
 /// * [startedAt] 
 /// * [completedAt] 
+/// * [routeCheck] - The driver has not initiated the route and is being asked \"On your way?\" (Task-5.8, FR08-01).
 @BuiltValue()
 abstract class Trip implements Built<Trip, TripBuilder> {
   @BuiltValueField(wireName: r'id')
@@ -57,6 +58,10 @@ abstract class Trip implements Built<Trip, TripBuilder> {
 
   @BuiltValueField(wireName: r'completed_at')
   DateTime? get completedAt;
+
+  /// The driver has not initiated the route and is being asked \"On your way?\" (Task-5.8, FR08-01).
+  @BuiltValueField(wireName: r'route_check')
+  bool? get routeCheck;
 
   Trip._();
 
@@ -130,6 +135,13 @@ class _$TripSerializer implements PrimitiveSerializer<Trip> {
       yield serializers.serialize(
         object.completedAt,
         specifiedType: const FullType.nullable(DateTime),
+      );
+    }
+    if (object.routeCheck != null) {
+      yield r'route_check';
+      yield serializers.serialize(
+        object.routeCheck,
+        specifiedType: const FullType(bool),
       );
     }
   }
@@ -220,6 +232,14 @@ class _$TripSerializer implements PrimitiveSerializer<Trip> {
           ) as DateTime?;
           if (valueDes == null) continue;
           result.completedAt = valueDes;
+          break;
+        case r'route_check':
+          final valueDes = serializers.deserialize(
+            value,
+            specifiedType: const FullType.nullable(bool),
+          ) as bool?;
+          if (valueDes == null) continue;
+          result.routeCheck = valueDes;
           break;
         default:
           unhandled.add(key);
