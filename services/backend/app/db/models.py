@@ -10,6 +10,7 @@ from typing import Any
 
 from geoalchemy2 import Geometry
 from sqlalchemy import (
+    Computed,
     BigInteger,
     Boolean,
     CheckConstraint,
@@ -141,6 +142,8 @@ class DriverAvailability(Base):
         ),
         Index("idx_availability_origin", "origin_geom", postgresql_using="gist"),
         Index("idx_availability_destination", "destination_geom", postgresql_using="gist"),
+        # Task-2.4: route range queries run in projected metres (UTM 43N), so the index is on that expression.
+        Index("idx_availability_route_utm", text("ST_Transform(route_line, 32643)"), postgresql_using="gist"),
     )
     id: Mapped[uuid.UUID] = _id()
     driver_id: Mapped[uuid.UUID] = mapped_column(
@@ -150,6 +153,9 @@ class DriverAvailability(Base):
     origin_label: Mapped[str | None] = mapped_column(String(120))
     destination_geom: Mapped[Any] = mapped_column(POINT, nullable=False)
     destination_label: Mapped[str | None] = mapped_column(String(120))
+    # The driver's straight route, kept by the database (never written by the app) for indexed range queries.
+    route_line: Mapped[Any] = mapped_column(
+        LINE, Computed("ST_MakeLine(origin_geom, destination_geom)", persisted=True))
     days_mask: Mapped[int] = mapped_column(SmallInteger, nullable=False, comment="bit 0 = Monday")
     outbound_start: Mapped[time] = mapped_column(Time, nullable=False)
     outbound_end: Mapped[time] = mapped_column(Time, nullable=False)
@@ -172,6 +178,8 @@ class RecurringSubscription(Base):
         CheckConstraint("end_date IS NULL OR end_date >= start_date", name="ck_subscriptions_dates"),
         Index("idx_subscriptions_pickup", "pickup_geom", postgresql_using="gist"),
         Index("idx_subscriptions_dropoff", "dropoff_geom", postgresql_using="gist"),
+        Index("idx_subscriptions_pickup_geog", text("(pickup_geom::geography)"), postgresql_using="gist"),
+        Index("idx_subscriptions_dropoff_geog", text("(dropoff_geom::geography)"), postgresql_using="gist"),
     )
     id: Mapped[uuid.UUID] = _id()
     rider_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"), index=True)

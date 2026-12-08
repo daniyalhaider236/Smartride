@@ -65,6 +65,8 @@ WITH pts AS (
   JOIN users u ON u.id = a.driver_id AND u.is_active
   WHERE a.is_active AND (a.days_mask & :bit) <> 0 AND a.driver_id <> :primary
     AND NOT EXISTS (SELECT 1 FROM trips o WHERE o.driver_id = a.driver_id AND o.service_date = :d AND o.leg = :leg)
+    -- Indexed prefilter (Task-2.4): the route must pass near one member's pickup; HAVING below checks every member.
+    AND ST_DWithin(ST_Transform(a.route_line, 32643), ST_Transform((SELECT p FROM pts LIMIT 1), 32643), :radius * 1.01)
     AND NOT EXISTS (SELECT 1 FROM trip_members m WHERE m.trip_id = :trip AND m.rider_id = a.driver_id)
     AND NOT EXISTS (SELECT 1 FROM reassignment_offers o
                     WHERE o.reassignment_id = :ra AND o.driver_id = a.driver_id)
