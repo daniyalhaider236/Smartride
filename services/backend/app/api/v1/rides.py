@@ -12,14 +12,15 @@ from app.core.db import get_session
 from app.core.envelope import success_body
 from app.db.models import DailyRideInstance, User
 from app.services import commutes as svc
+from app.services import noshow, relay
 
 router = APIRouter(prefix="/rides", tags=["rides"])
 
 
-def ride_out(r: DailyRideInstance) -> dict:
+def ride_out(r: DailyRideInstance, coming_check: bool = False) -> dict:
     return RideOut(id=r.id, commute_id=r.subscription_id, service_date=r.service_date, leg=r.leg,
                    status=r.status, pickup_time=svc.hhmm(r.pickup_time), confirm_deadline=r.confirm_deadline,
-                   trip_id=r.trip_id).model_dump(mode="json")
+                   trip_id=r.trip_id, coming_check=coming_check).model_dump(mode="json")
 
 
 @router.get("")
@@ -27,7 +28,8 @@ async def list_rides(request: Request, frm: date | None = Query(default=None, al
                      to: date | None = None, user: User = Depends(current_user),
                      session: AsyncSession = Depends(get_session), now: datetime = Depends(get_now)):
     rides = await svc.list_rides(session, user.id, frm, to, now)
-    data = [ride_out(r) for r in rides]
+    open_ = await noshow.open_checks(session, [r.id for r in rides])
+    data = [ride_out(r, r.id in open_) for r in rides]
     await session.commit()
     return success_body(data, request_id(request))
 
@@ -54,3 +56,14 @@ async def confirm_ride(ride_id: uuid.UUID, request: Request, user: User = Depend
 async def skip_ride(ride_id: uuid.UUID, request: Request, user: User = Depends(current_user),
                     session: AsyncSession = Depends(get_session), now: datetime = Depends(get_now)):
     return await _choose(ride_id, "skipped", request, user, session, now)
+
+
+@router.post("/{ride_id}/coming")
+async def coming(ride_id: uuid.UUID, request: Request, user: User = Depends(current_user),
+                 session: AsyncSession = Depends(get_session), now: datetime = Depends(get_now)):
+    """The rider answers the no-show reminder: "I'm coming" (Task-5.7, FR07; closes the case, no standby alert)."""
+    ride = await noshow.confirm_coming(session, user, ride_id, now)
+    data = ride_out(ride)
+    await session.commit()
+    relay.nudge_if_queued(session)
+    return success_body(data, request_id(request))

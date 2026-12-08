@@ -23,6 +23,8 @@ class _$RideInstance extends RideInstance {
   final DateTime confirmDeadline;
   @override
   final String? tripId;
+  @override
+  final bool? comingCheck;
 
   factory _$RideInstance([void Function(RideInstanceBuilder)? updates]) =>
       (RideInstanceBuilder()..update(updates))._build();
@@ -35,7 +37,8 @@ class _$RideInstance extends RideInstance {
       required this.status,
       required this.pickupTime,
       required this.confirmDeadline,
-      this.tripId})
+      this.tripId,
+      this.comingCheck})
       : super._();
   @override
   RideInstance rebuild(void Function(RideInstanceBuilder) updates) =>
@@ -55,7 +58,8 @@ class _$RideInstance extends RideInstance {
         status == other.status &&
         pickupTime == other.pickupTime &&
         confirmDeadline == other.confirmDeadline &&
-        tripId == other.tripId;
+        tripId == other.tripId &&
+        comingCheck == other.comingCheck;
   }
 
   @override
@@ -69,6 +73,7 @@ class _$RideInstance extends RideInstance {
     _$hash = $jc(_$hash, pickupTime.hashCode);
     _$hash = $jc(_$hash, confirmDeadline.hashCode);
     _$hash = $jc(_$hash, tripId.hashCode);
+    _$hash = $jc(_$hash, comingCheck.hashCode);
     _$hash = $jf(_$hash);
     return _$hash;
   }
@@ -83,7 +88,8 @@ class _$RideInstance extends RideInstance {
           ..add('status', status)
           ..add('pickupTime', pickupTime)
           ..add('confirmDeadline', confirmDeadline)
-          ..add('tripId', tripId))
+          ..add('tripId', tripId)
+          ..add('comingCheck', comingCheck))
         .toString();
   }
 }
@@ -125,6 +131,10 @@ class RideInstanceBuilder
   String? get tripId => _$this._tripId;
   set tripId(String? tripId) => _$this._tripId = tripId;
 
+  bool? _comingCheck;
+  bool? get comingCheck => _$this._comingCheck;
+  set comingCheck(bool? comingCheck) => _$this._comingCheck = comingCheck;
+
   RideInstanceBuilder() {
     RideInstance._defaults(this);
   }
@@ -140,6 +150,7 @@ class RideInstanceBuilder
       _pickupTime = $v.pickupTime;
       _confirmDeadline = $v.confirmDeadline;
       _tripId = $v.tripId;
+      _comingCheck = $v.comingCheck;
       _$v = null;
     }
     return this;
@@ -175,6 +186,7 @@ class RideInstanceBuilder
           confirmDeadline: BuiltValueNullFieldError.checkNotNull(
               confirmDeadline, r'RideInstance', 'confirmDeadline'),
           tripId: tripId,
+          comingCheck: comingCheck,
         );
     replace(_$result);
     return _$result;

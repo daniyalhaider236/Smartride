@@ -10,6 +10,7 @@ import '../../commute/data/commute_repository.dart';
 import '../../commute/presentation/rider_home_tab.dart' show ErrorCard;
 import '../../trips/data/trip_repository.dart';
 import '../../trips/presentation/trip_cards.dart';
+import 'coming_check_card.dart';
 import 'day_choice_card.dart';
 
 /// The coming week's rides with the travel-or-skip choice (Task-4.12).
@@ -44,6 +45,11 @@ class RidesTab extends ConsumerWidget {
                 ? [AppCard(child: Text('No rides this week. Set up your commute on Home (open the menu at the top right).',
                     style: t.bodyMedium))]
                 : [
+                    // An open "are you coming?" check comes first (Task-5.7).
+                    for (final r in list.where((r) => r.comingCheck == true)) ...[
+                      ComingCheckCard(ride: r),
+                      const SizedBox(height: Tokens.spaceLg),
+                    ],
                     for (final e in ridesByDay(list).entries) ...[
                       DayChoiceCard(day: e.key, rides: e.value),
                       const SizedBox(height: Tokens.spaceLg),

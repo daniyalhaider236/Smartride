@@ -15,6 +15,9 @@ import 'package:smartride_api/src/date_serializer.dart';
 import 'package:smartride_api/src/model/date.dart';
 
 import 'package:smartride_api/src/model/account_deleted.dart';
+import 'package:smartride_api/src/model/admin_login_request.dart';
+import 'package:smartride_api/src/model/admin_reveal_phone_request.dart';
+import 'package:smartride_api/src/model/admin_transition_alert_request.dart';
 import 'package:smartride_api/src/model/availability.dart';
 import 'package:smartride_api/src/model/availability_input.dart';
 import 'package:smartride_api/src/model/commute.dart';
@@ -85,6 +88,9 @@ part 'serializers.g.dart';
 
 @SerializersFor([
   AccountDeleted,
+  AdminLoginRequest,
+  AdminRevealPhoneRequest,
+  AdminTransitionAlertRequest,
   Availability,
   AvailabilityInput,$AvailabilityInput,
   Commute,

@@ -22,6 +22,7 @@ part 'ride_instance.g.dart';
 /// * [pickupTime] - Clock time in Asia/Karachi
 /// * [confirmDeadline] - 22:00 PKT the previous day
 /// * [tripId] 
+/// * [comingCheck] - A no-show reminder is open (Task-5.7, FR07-02); the app asks \"Are you coming?\".
 @BuiltValue()
 abstract class RideInstance implements Built<RideInstance, RideInstanceBuilder> {
   @BuiltValueField(wireName: r'id')
@@ -51,6 +52,10 @@ abstract class RideInstance implements Built<RideInstance, RideInstanceBuilder> 
 
   @BuiltValueField(wireName: r'trip_id')
   String? get tripId;
+
+  /// A no-show reminder is open (Task-5.7, FR07-02); the app asks \"Are you coming?\".
+  @BuiltValueField(wireName: r'coming_check')
+  bool? get comingCheck;
 
   RideInstance._();
 
@@ -115,6 +120,13 @@ class _$RideInstanceSerializer implements PrimitiveSerializer<RideInstance> {
       yield serializers.serialize(
         object.tripId,
         specifiedType: const FullType.nullable(String),
+      );
+    }
+    if (object.comingCheck != null) {
+      yield r'coming_check';
+      yield serializers.serialize(
+        object.comingCheck,
+        specifiedType: const FullType(bool),
       );
     }
   }
@@ -196,6 +208,14 @@ class _$RideInstanceSerializer implements PrimitiveSerializer<RideInstance> {
           ) as String?;
           if (valueDes == null) continue;
           result.tripId = valueDes;
+          break;
+        case r'coming_check':
+          final valueDes = serializers.deserialize(
+            value,
+            specifiedType: const FullType.nullable(bool),
+          ) as bool?;
+          if (valueDes == null) continue;
+          result.comingCheck = valueDes;
           break;
         default:
           unhandled.add(key);

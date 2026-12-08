@@ -315,7 +315,8 @@ class Outbox(Base):
 
     __tablename__ = "outbox"
     __table_args__ = (
-        CheckConstraint("kind IN ('confirm_reminder','assignment','safety_alert','sos_alert','sos_sms')",
+        CheckConstraint("kind IN ('confirm_reminder','assignment','safety_alert','sos_alert','sos_sms',"
+                        "'noshow_reminder','standby_alert')",
                         name="ck_outbox_kind"),
         CheckConstraint("status IN ('pending','sent','no_device','expired','dead')", name="ck_outbox_status"),
         CheckConstraint("(channel = 'push' AND user_id IS NOT NULL) OR (channel = 'sms' AND phone IS NOT NULL)",
@@ -420,3 +421,19 @@ class DriverScore(Base):
     alpha: Mapped[float] = mapped_column(Float, nullable=False)
     model_version: Mapped[str] = mapped_column(String(40), nullable=False)
     computed_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False)
+
+
+class RideRisk(Base):
+    """No-show risk of one ride and the mitigation steps taken (Task-5.7; FR07-01..03, UC07)."""
+
+    __tablename__ = "ride_risks"
+    ride_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("daily_ride_instances.id", ondelete="CASCADE"),
+                                               primary_key=True)
+    p_no_show: Mapped[float] = mapped_column(Float, nullable=False)
+    model: Mapped[str] = mapped_column(String(40), nullable=False)  # model version, or "rule_fallback"
+    rain_known: Mapped[bool] = mapped_column(Boolean, nullable=False, server_default=text("false"))
+    computed_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False)
+    reminder_sent_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    confirmed_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    standby_driver_id: Mapped[uuid.UUID | None] = mapped_column(ForeignKey("users.id", ondelete="SET NULL"))
+    standby_alerted_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))

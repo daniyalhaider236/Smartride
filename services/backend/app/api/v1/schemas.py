@@ -129,6 +129,8 @@ class RideOut(BaseModel):
     pickup_time: str
     confirm_deadline: datetime
     trip_id: uuid.UUID | None
+    # Task-5.7 (FR07-02): a no-show reminder is open; the app asks "Are you coming?".
+    coming_check: bool = False
 
 
 # --- Driver availability (Task-3.9) ---

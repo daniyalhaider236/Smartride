@@ -104,4 +104,5 @@ def relay_off(monkeypatch):
         return {}
     monkeypatch.setattr(relay, "run_relay", nothing)
     from app.worker import jobs
-    monkeypatch.setattr(jobs, "relay_outbox", nothing)  # also skips SOS escalation over development data
+    monkeypatch.setattr(jobs, "relay_outbox", nothing)
+    monkeypatch.setattr(jobs, "noshow_tick", nothing)  # tests call noshow.tick directly, scoped to their riders  # also skips SOS escalation over development data

@@ -10,6 +10,7 @@ export 'package:smartride_api/src/auth/oauth.dart';
 export 'package:smartride_api/src/serializers.dart';
 export 'package:smartride_api/src/model/date.dart';
 
+export 'package:smartride_api/src/api/admin_api.dart';
 export 'package:smartride_api/src/api/auth_api.dart';
 export 'package:smartride_api/src/api/availability_api.dart';
 export 'package:smartride_api/src/api/commutes_api.dart';
@@ -21,6 +22,9 @@ export 'package:smartride_api/src/api/system_api.dart';
 export 'package:smartride_api/src/api/trips_api.dart';
 
 export 'package:smartride_api/src/model/account_deleted.dart';
+export 'package:smartride_api/src/model/admin_login_request.dart';
+export 'package:smartride_api/src/model/admin_reveal_phone_request.dart';
+export 'package:smartride_api/src/model/admin_transition_alert_request.dart';
 export 'package:smartride_api/src/model/availability.dart';
 export 'package:smartride_api/src/model/availability_input.dart';
 export 'package:smartride_api/src/model/commute.dart';

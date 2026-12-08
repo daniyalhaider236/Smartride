@@ -1,0 +1,30 @@
+{
+  "task_id": "Task-5.7",
+  "selected_skills": [
+    "codebase-design",
+    "testing-verification"
+  ],
+  "artifacts": [
+    ".heisenberg/artifacts/Task-5.7/design.md",
+    ".heisenberg/artifacts/Task-5.7/verification.md"
+  ],
+  "files_checked": [
+    "services/backend/app/ml/",
+    "services/backend/app/domain/scoring/noshow.py",
+    "services/backend/app/services/noshow.py",
+    "services/backend/app/services/outbox.py",
+    "services/backend/app/api/v1/rides.py",
+    "services/backend/app/db/models.py",
+    "services/backend/migrations/versions/",
+    "services/backend/app/worker/",
+    "services/backend/tests/",
+    "packages/contracts/",
+    "apps/mobile/",
+    "docs/evaluation/noshow/",
+    "roadmap_wbs.md"
+  ],
+  "verification": [
+    "see .heisenberg/artifacts/Task-5.7/verification.md"
+  ],
+  "created_at": "2026-12-08"
+}
