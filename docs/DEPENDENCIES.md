@@ -23,6 +23,8 @@ Libraries added under `AGENTS.md`. Versions are pinned where installed; licences
 | scikit-learn (dev only) | 1.7.2 | BSD-3-Clause | AIDR-0002 (Task-5.3 training, Platt/isotonic calibration, random forest challenger); runtime uses the exported JSON model; pulls in scipy 1.18.1 (BSD-3-Clause), joblib (BSD-3-Clause), threadpoolctl (BSD-3-Clause) |
 | firebase_messaging (mobile) | 17.1.0 | BSD-3-Clause | ADR-0001/ADR-0003 FCM; Task-3.8 push registration and foreground banners |
 | url_launcher (mobile) | 6.3.3 | BSD-3-Clause | Task-3.5 SOS: native SMS intent and one-tap dial (FR12-03) |
+| camera (mobile) | 0.12.2 | BSD-3-Clause | Task-2.2 guided document capture with a guide-frame overlay (FR02-01); microphone and storage permissions removed in the app manifest |
+| image (mobile) | 4.13.1 | MIT | Task-2.2 crop, blur/darkness check and JPEG compression under 500 KB, in pure Dart (FR02-01) |
 | httpx (dev) | 0.28.1 | BSD-3-Clause | Testing |
 | pytest (dev) | 9.2.0 | MIT | PROFILE test runner |
 | pytest-asyncio (dev) | 1.5.0 | Apache-2.0 | Testing |

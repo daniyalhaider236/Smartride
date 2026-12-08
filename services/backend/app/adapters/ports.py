@@ -36,8 +36,14 @@ class IGeocodingProvider(Protocol):
 
 
 class IStorageProvider(Protocol):
+    """Private object storage (Task-2.2, FR02-01). URLs are pre-signed and short-lived; nothing is public."""
+
     async def presign_upload(self, key: str, content_type: str, expires_s: int = 900) -> str: ...
     async def presign_download(self, key: str, expires_s: int = 900) -> str: ...
+
+    async def size(self, key: str) -> int | None:
+        """Bytes stored under `key`, or None if nothing was uploaded."""
+        ...
 
 
 class PushTokenInvalid(Exception):

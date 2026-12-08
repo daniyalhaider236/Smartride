@@ -1,7 +1,13 @@
-<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
     <uses-permission android:name="android.permission.INTERNET"/>
     <!-- Android 13+: ride notices and safety alerts (Task-3.8); the person allows it on the phone. -->
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>
+    <!-- Document scanning (Task-2.2) uses only the camera; the camera plugin's microphone and storage requests are
+         dropped because SmartRide records no audio and keeps scans in memory until upload. -->
+    <uses-permission android:name="android.permission.CAMERA"/>
+    <uses-permission android:name="android.permission.RECORD_AUDIO" tools:node="remove"/>
+    <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" tools:node="remove"/>
     <application
         android:label="SmartRide"
         android:name="${applicationName}"

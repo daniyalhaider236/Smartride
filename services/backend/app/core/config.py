@@ -37,6 +37,15 @@ class Settings(BaseSettings):
 
     timezone: str = "Asia/Karachi"
 
+    # Task-2.2: private document storage (local disk in development; S3/R2 needs an account) and whether only
+    # approved drivers enter matching (default: yes outside development, so demo data keeps working locally).
+    storage_dir: str = str(Path(__file__).resolve().parents[2] / "var" / "storage")
+    require_verified_drivers: bool | None = None
+
+    @property
+    def verified_drivers_only(self) -> bool:
+        return (not self.is_development) if self.require_verified_drivers is None else self.require_verified_drivers
+
     @property
     def is_development(self) -> bool:
         return self.app_env == "development"

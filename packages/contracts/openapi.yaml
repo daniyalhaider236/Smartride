@@ -1,7 +1,7 @@
 openapi: 3.0.3
 info:
   title: SmartRide Prototype API
-  version: 0.1.9
+  version: 0.2.0
   description: >
     Contract for the 30% prototype journey (ADR-0006). Every JSON response is
     wrapped in SuccessEnvelope or ErrorEnvelope (ADR-0001). Real-time messages
@@ -266,6 +266,156 @@ paths:
       description: Trips in progress with their latest position (polled every 5 s; ADR-0010).
       responses:
         "200": { description: Live trips }
+
+  /api/v1/admin/verifications:
+    get:
+      tags: [admin]
+      operationId: adminListVerifications
+      security: [{ staffCookie: [] }]
+      description: Driver verification queue (FR02-02), pending by default.
+      parameters:
+        - { name: status, in: query, schema: { type: string, enum: [pending, approved, rejected] } }
+      responses:
+        "200": { description: Drivers }
+
+  /api/v1/admin/verifications/{driver_id}:
+    get:
+      tags: [admin]
+      operationId: adminVerificationCase
+      security: [{ staffCookie: [] }]
+      description: Submitted fields (CNIC masked) and the list of scans, without URLs (FR02-02).
+      parameters:
+        - { name: driver_id, in: path, required: true, schema: { type: string, format: uuid } }
+      responses:
+        "200": { description: Verification case }
+        "404": { $ref: "#/components/responses/Error" }
+
+  /api/v1/admin/verifications/{driver_id}/documents/{document_id}/reveal:
+    post:
+      tags: [admin]
+      operationId: adminRevealDocument
+      security: [{ staffCookie: [] }]
+      description: >
+        Writes a sensitive_access_log row, then returns a 15-minute signed URL for one scan (FR02-03).
+        safety_officer and super_admin only.
+      parameters:
+        - { name: driver_id, in: path, required: true, schema: { type: string, format: uuid } }
+        - { name: document_id, in: path, required: true, schema: { type: string, format: uuid } }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { type: object, required: [reason], properties: { reason: { type: string, minLength: 3 } } }
+      responses:
+        "200": { description: Signed URL }
+        "403": { $ref: "#/components/responses/Error" }
+
+  /api/v1/admin/verifications/{driver_id}/reveal-cnic:
+    post:
+      tags: [admin]
+      operationId: adminRevealCnic
+      security: [{ staffCookie: [] }]
+      description: Audited reveal of the full CNIC number (FR02-03). safety_officer and super_admin only.
+      parameters:
+        - { name: driver_id, in: path, required: true, schema: { type: string, format: uuid } }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { type: object, required: [reason], properties: { reason: { type: string, minLength: 3 } } }
+      responses:
+        "200": { description: CNIC number }
+        "403": { $ref: "#/components/responses/Error" }
+
+  /api/v1/admin/verifications/{driver_id}/{decision}:
+    post:
+      tags: [admin]
+      operationId: adminDecideVerification
+      security: [{ staffCookie: [] }]
+      description: >
+        Approve, or reject with a canned reason (CNIC_EXPIRED, VEHICLE_MISMATCH, LICENCE_BLURRY); the driver is
+        notified (UC02 steps 5-6). safety_officer and super_admin only.
+      parameters:
+        - { name: driver_id, in: path, required: true, schema: { type: string, format: uuid } }
+        - { name: decision, in: path, required: true, schema: { type: string, enum: [approve, reject] } }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { type: object, properties: { rejection_code: { type: string, nullable: true } } }
+      responses:
+        "200": { description: Updated case }
+        "403": { $ref: "#/components/responses/Error" }
+        "409": { $ref: "#/components/responses/Error" }
+        "422": { $ref: "#/components/responses/Error" }
+
+  /api/v1/me/driver-documents:
+    get:
+      tags: [profile]
+      operationId: getDriverDocuments
+      description: Verification status and which documents are on file (Task-2.2, FR02).
+      responses:
+        "200":
+          description: Status
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: "#/components/schemas/SuccessEnvelope"
+                  - type: object
+                    properties:
+                      data: { $ref: "#/components/schemas/DriverVerification" }
+        "403": { $ref: "#/components/responses/Error" }
+
+  /api/v1/me/driver-documents/upload-url:
+    post:
+      tags: [profile]
+      operationId: createDocumentUploadUrl
+      description: >
+        A 15-minute pre-signed URL for one document (FR02-01). PUT the compressed file (under 500 KB) to it with the
+        same Content-Type. In development the URL is a relative path on this API.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/DocumentUploadRequest" }
+      responses:
+        "200":
+          description: Upload URL
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: "#/components/schemas/SuccessEnvelope"
+                  - type: object
+                    properties:
+                      data: { $ref: "#/components/schemas/DocumentUpload" }
+        "409": { $ref: "#/components/responses/Error" }
+        "422": { $ref: "#/components/responses/Error" }
+
+  /api/v1/me/driver-documents/submit:
+    post:
+      tags: [profile]
+      operationId: submitDriverDocuments
+      description: Sends the uploaded set with the identity fields for review; status becomes pending (UC02 step 3).
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/DocumentsSubmit" }
+      responses:
+        "200":
+          description: Status
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: "#/components/schemas/SuccessEnvelope"
+                  - type: object
+                    properties:
+                      data: { $ref: "#/components/schemas/DriverVerification" }
+        "409": { $ref: "#/components/responses/Error" }
+        "422": { $ref: "#/components/responses/Error" }
 
   /api/v1/me/driver-profile:
     get:
@@ -1019,7 +1169,49 @@ components:
         verification_status:
           type: string
           enum: [unverified, pending, approved, rejected]
-          description: Prototype accepts unverified drivers; document review is deferred.
+          description: Document review (Task-2.2, FR02). Outside development only approved drivers are matched.
+
+    DocumentKind:
+      type: string
+      enum: [cnic_front, cnic_back, licence, vehicle_registration]
+
+    DocumentUploadRequest:
+      type: object
+      required: [kind, content_type]
+      properties:
+        kind: { $ref: "#/components/schemas/DocumentKind" }
+        content_type: { type: string, enum: [image/jpeg, image/png, image/webp, application/pdf] }
+
+    DocumentUpload:
+      type: object
+      required: [key, upload_url, expires_at, max_bytes]
+      properties:
+        key: { type: string }
+        upload_url: { type: string, description: "Pre-signed PUT URL; relative to the API base in development" }
+        expires_at: { type: string, format: date-time }
+        max_bytes: { type: integer }
+
+    DocumentsSubmit:
+      type: object
+      required: [cnic_number, licence_number, documents]
+      properties:
+        cnic_number: { type: string, description: "13 digits, dashes allowed" }
+        licence_number: { type: string }
+        documents:
+          type: object
+          description: Storage key per document kind, from createDocumentUploadUrl
+          additionalProperties: { type: string }
+
+    DriverVerification:
+      type: object
+      required: [status, documents, required]
+      properties:
+        status: { type: string, enum: [unverified, pending, approved, rejected] }
+        submitted_at: { type: string, format: date-time, nullable: true }
+        rejection_code: { type: string, nullable: true }
+        rejection_reason: { type: string, nullable: true }
+        documents: { type: array, items: { $ref: "#/components/schemas/DocumentKind" } }
+        required: { type: array, items: { $ref: "#/components/schemas/DocumentKind" } }
 
     CommuteInput:
       type: object

@@ -48,6 +48,8 @@ dependencies:
   location: ^10.2.0
   firebase_messaging: ^17.1.0
   url_launcher: ^6.3.3
+  camera: ^0.12.2
+  image: ^4.13.1
 
 dev_dependencies:
   flutter_test:

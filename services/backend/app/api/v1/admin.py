@@ -9,14 +9,14 @@ from fastapi import APIRouter, Depends, Query, Request, Response
 from pydantic import BaseModel, ConfigDict, Field
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from app.api.deps import get_now, request_id
+from app.api.deps import get_now, get_storage, request_id
 from app.core.config import get_settings
 from app.core.db import get_session
 from app.core.envelope import AppError, ErrorCode, success_body
 from app.db.models import StaffUser
 from app.domain.auth import staff as staff_auth
 from app.domain.auth.tokens import TokenExpired, TokenInvalid
-from app.services import admin, relay
+from app.services import admin, relay, verification
 
 router = APIRouter(prefix="/admin", tags=["admin"])
 COOKIE = "sr_staff"
@@ -112,3 +112,46 @@ async def reveal_phone(alert_id: uuid.UUID, body: RevealRequest, request: Reques
 @router.get("/fleet")
 async def fleet(request: Request, _: StaffUser = Depends(current_staff), session: AsyncSession = Depends(get_session)):
     return success_body(await admin.fleet(session), request_id(request))
+
+
+# ------------------------------------------------------------ driver verification (Task-2.2, FR02-02/03, UC02)
+
+class DecisionRequest(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    rejection_code: str | None = Field(default=None, max_length=30)
+
+
+@router.get("/verifications")
+async def verifications(request: Request, status: Literal["pending", "approved", "rejected"] = Query("pending"),
+                        _: StaffUser = Depends(current_staff), session: AsyncSession = Depends(get_session)):
+    return success_body(await verification.queue(session, status), request_id(request))
+
+
+@router.get("/verifications/{driver_id}")
+async def verification_case(driver_id: uuid.UUID, request: Request, _: StaffUser = Depends(current_staff),
+                            session: AsyncSession = Depends(get_session)):
+    return success_body(await verification.case(session, driver_id), request_id(request))
+
+
+@router.post("/verifications/{driver_id}/documents/{document_id}/reveal")
+async def reveal_document(driver_id: uuid.UUID, document_id: uuid.UUID, body: RevealRequest, request: Request,
+                          staff: StaffUser = Depends(current_staff), session: AsyncSession = Depends(get_session),
+                          storage=Depends(get_storage)):
+    return success_body(await verification.reveal_document(session, storage, staff, driver_id, document_id,
+                                                           body.reason), request_id(request))
+
+
+@router.post("/verifications/{driver_id}/reveal-cnic")
+async def reveal_cnic(driver_id: uuid.UUID, body: RevealRequest, request: Request,
+                      staff: StaffUser = Depends(current_staff), session: AsyncSession = Depends(get_session)):
+    return success_body(await verification.reveal_cnic(session, staff, driver_id, body.reason), request_id(request))
+
+
+@router.post("/verifications/{driver_id}/{decision}")
+async def decide(driver_id: uuid.UUID, decision: Literal["approve", "reject"], body: DecisionRequest,
+                 request: Request, staff: StaffUser = Depends(current_staff),
+                 session: AsyncSession = Depends(get_session), now: datetime = Depends(get_now)):
+    data = await verification.decide(session, staff, driver_id, decision == "approve", body.rejection_code, now)
+    await session.commit()
+    relay.nudge_if_queued(session)  # the driver hears the outcome right away (UC02 step 6)
+    return success_body(data, request_id(request))

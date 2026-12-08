@@ -19,6 +19,14 @@ def get_identity_provider() -> IIdentityProvider:
     return FirebaseIdentityProvider()
 
 
+def get_storage():
+    """Private document storage (Task-2.2). Local disk until an S3/R2 account exists (project profile section 12)."""
+    from app.adapters.local_storage import LocalDiskStorage
+
+    s = get_settings()
+    return LocalDiskStorage(s.storage_dir, s.jwt_secret.get_secret_value())
+
+
 def get_now() -> datetime:
     """Current UTC instant. Overridden in tests to exercise the 22:00 lock."""
     return datetime.now(UTC)

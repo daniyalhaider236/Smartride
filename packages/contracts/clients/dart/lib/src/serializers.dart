@@ -16,6 +16,7 @@ import 'package:smartride_api/src/model/date.dart';
 
 import 'package:smartride_api/src/model/accept_reassignment_offer200_response.dart';
 import 'package:smartride_api/src/model/account_deleted.dart';
+import 'package:smartride_api/src/model/admin_decide_verification_request.dart';
 import 'package:smartride_api/src/model/admin_login_request.dart';
 import 'package:smartride_api/src/model/admin_reveal_phone_request.dart';
 import 'package:smartride_api/src/model/admin_transition_alert_request.dart';
@@ -25,9 +26,15 @@ import 'package:smartride_api/src/model/commute.dart';
 import 'package:smartride_api/src/model/commute_input.dart';
 import 'package:smartride_api/src/model/confirm_ride200_response.dart';
 import 'package:smartride_api/src/model/create_commute201_response.dart';
+import 'package:smartride_api/src/model/create_document_upload_url200_response.dart';
 import 'package:smartride_api/src/model/delete_me200_response.dart';
+import 'package:smartride_api/src/model/document_kind.dart';
+import 'package:smartride_api/src/model/document_upload.dart';
+import 'package:smartride_api/src/model/document_upload_request.dart';
+import 'package:smartride_api/src/model/documents_submit.dart';
 import 'package:smartride_api/src/model/driver_profile.dart';
 import 'package:smartride_api/src/model/driver_profile_input.dart';
+import 'package:smartride_api/src/model/driver_verification.dart';
 import 'package:smartride_api/src/model/emergency_contact.dart';
 import 'package:smartride_api/src/model/emergency_contacts_input.dart';
 import 'package:smartride_api/src/model/error_code.dart';
@@ -37,6 +44,7 @@ import 'package:smartride_api/src/model/exchange_firebase_token200_response.dart
 import 'package:smartride_api/src/model/firebase_exchange_request.dart';
 import 'package:smartride_api/src/model/geo_point.dart';
 import 'package:smartride_api/src/model/get_availability200_response.dart';
+import 'package:smartride_api/src/model/get_driver_documents200_response.dart';
 import 'package:smartride_api/src/model/get_driver_profile200_response.dart';
 import 'package:smartride_api/src/model/get_emergency_contacts200_response.dart';
 import 'package:smartride_api/src/model/get_health200_response.dart';
@@ -92,6 +100,7 @@ part 'serializers.g.dart';
 @SerializersFor([
   AcceptReassignmentOffer200Response,
   AccountDeleted,
+  AdminDecideVerificationRequest,
   AdminLoginRequest,
   AdminRevealPhoneRequest,
   AdminTransitionAlertRequest,
@@ -101,9 +110,15 @@ part 'serializers.g.dart';
   CommuteInput,$CommuteInput,
   ConfirmRide200Response,
   CreateCommute201Response,
+  CreateDocumentUploadUrl200Response,
   DeleteMe200Response,
+  DocumentKind,
+  DocumentUpload,
+  DocumentUploadRequest,
+  DocumentsSubmit,
   DriverProfile,
   DriverProfileInput,
+  DriverVerification,
   EmergencyContact,
   EmergencyContactsInput,
   ErrorCode,
@@ -113,6 +128,7 @@ part 'serializers.g.dart';
   FirebaseExchangeRequest,
   GeoPoint,
   GetAvailability200Response,
+  GetDriverDocuments200Response,
   GetDriverProfile200Response,
   GetEmergencyContacts200Response,
   GetHealth200Response,
@@ -169,6 +185,10 @@ Serializers serializers = (_$serializers.toBuilder()
         () => ListBuilder<ReassignmentOffer>(),
       )
       ..addBuilderFactory(
+        const FullType(BuiltMap, [FullType(String), FullType(String)]),
+        () => MapBuilder<String, String>(),
+      )
+      ..addBuilderFactory(
         const FullType(BuiltList, [FullType(EmergencyContact)]),
         () => ListBuilder<EmergencyContact>(),
       )
@@ -199,6 +219,10 @@ Serializers serializers = (_$serializers.toBuilder()
       ..addBuilderFactory(
         const FullType(BuiltList, [FullType(Role)]),
         () => ListBuilder<Role>(),
+      )
+      ..addBuilderFactory(
+        const FullType(BuiltList, [FullType(DocumentKind)]),
+        () => ListBuilder<DocumentKind>(),
       )
       ..addBuilderFactory(
         const FullType(BuiltList, [FullType(LocationSample)]),
