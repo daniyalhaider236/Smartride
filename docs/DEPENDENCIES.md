@@ -54,3 +54,27 @@ No security advisory check has been run yet.
 | built_value (dev) | ^8.13.1 | BSD-3-Clause | Supporting (tests deserialise generated models) |
 | Google Services Gradle plugin | 4.6.0 | Apache-2.0 | Firebase config |
 | Plus Jakarta Sans (variable font, bundled) | google/fonts main, fetched 2026-12-05 | SIL OFL 1.1 (`assets/fonts/OFL.txt`) | FDR-0002 |
+
+## Web admin (apps/web-admin, Task-4.8, ADR-0004)
+
+| Package | Version | Licence | Basis |
+|---|---|---|---|
+| @tanstack/react-query | 5.108.6 | MIT | ADR-0004 |
+| @tanstack/react-virtual | 3.14.32 | MIT | Task-4.8 supporting (build/test/virtualised table) |
+| maplibre-gl | 6.21.0 | BSD-3-Clause | ADR-0004 |
+| react | 19.3.1 | MIT | ADR-0004 |
+| react-dom | 19.3.1 | MIT | ADR-0004 |
+| react-map-gl | 8.1.3 | MIT | ADR-0004 |
+| zustand | 5.1.0 | MIT | ADR-0004 |
+| @tailwindcss/vite | 4.3.5 | MIT | ADR-0004 |
+| @testing-library/jest-dom | 8.0.0 | MIT | Task-4.8 supporting (build/test/virtualised table) |
+| @testing-library/react | 16.3.3 | MIT | Task-4.8 supporting (build/test/virtualised table) |
+| @testing-library/user-event | 14.6.14 | MIT | Task-4.8 supporting (build/test/virtualised table) |
+| @types/react | 19.3.3 | MIT | Task-4.8 supporting (build/test/virtualised table) |
+| @types/react-dom | 19.3.0 | MIT | Task-4.8 supporting (build/test/virtualised table) |
+| @vitejs/plugin-react | 6.3.1 | MIT | Task-4.8 supporting (build/test/virtualised table) |
+| jsdom | 29.1.1 | MIT | Task-4.8 supporting (build/test/virtualised table) |
+| tailwindcss | 4.3.5 | MIT | ADR-0004 |
+| typescript | 7.0.2 | Apache-2.0 | ADR-0004 |
+| vite | 8.4.1 | MIT | ADR-0004 |
+| vitest | 5.1.2 | MIT | Task-4.8 supporting (build/test/virtualised table) |

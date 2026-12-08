@@ -2,7 +2,7 @@
 
 from fastapi import APIRouter
 
-from app.api.v1 import auth, availability, commutes, dev, me, rides, safety, trips
+from app.api.v1 import admin, auth, availability, commutes, dev, me, rides, safety, trips
 from app.core.config import get_settings
 
 api_router = APIRouter()
@@ -13,6 +13,7 @@ api_router.include_router(rides.router)
 api_router.include_router(availability.router)
 api_router.include_router(trips.router)
 api_router.include_router(safety.router)
+api_router.include_router(admin.router)
 api_router.include_router(safety.track_router)
 if get_settings().is_development:
     api_router.include_router(dev.router)
