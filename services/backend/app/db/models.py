@@ -59,6 +59,8 @@ class User(Base):
     roles: Mapped[list[str]] = mapped_column(ARRAY(String(10)), nullable=False, server_default="{rider}")
     active_role: Mapped[str] = mapped_column(String(10), nullable=False, server_default="rider")
     is_active: Mapped[bool] = mapped_column(Boolean, nullable=False, server_default=text("true"))
+    # Rider punctuality (FR14-01, ERD USERS.punctuality_score), refreshed nightly from ratings and no-shows.
+    punctuality_score: Mapped[float] = mapped_column(Float, nullable=False, server_default=text("0.9"))
     created_at: Mapped[datetime] = _created()
     updated_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True), server_default=func.now(), onupdate=func.now(), nullable=False
@@ -562,6 +564,29 @@ class FareBid(Base):
     amount_pkr: Mapped[int | None] = mapped_column(Integer)
     deviation: Mapped[float | None] = mapped_column(Float)
     flagged: Mapped[bool] = mapped_column(Boolean, nullable=False, server_default=text("false"))
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False)
+
+
+class Rating(Base):
+    """Append-only two-way rating of one ride (Task-5.9; FR14-01, UC14). One per party per ride."""
+
+    __tablename__ = "ratings"
+    __table_args__ = (
+        UniqueConstraint("ride_id", "rater_id", name="uq_rating_ride_rater"),  # UC14 exception
+        CheckConstraint("stars BETWEEN 1 AND 5", name="ck_rating_stars"),
+        CheckConstraint("rater_role IN ('rider','driver')", name="ck_rating_role"),
+        CheckConstraint("rater_id <> ratee_id", name="ck_rating_not_self"),
+        Index("idx_ratings_ratee_time", "ratee_id", "created_at"),
+    )
+    id: Mapped[uuid.UUID] = _id()
+    ride_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("daily_ride_instances.id", ondelete="CASCADE"),
+                                               nullable=False)
+    trip_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("trips.id", ondelete="CASCADE"), nullable=False)
+    rater_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"), nullable=False)
+    ratee_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"), nullable=False)
+    rater_role: Mapped[str] = mapped_column(String(6), nullable=False)
+    stars: Mapped[int] = mapped_column(SmallInteger, nullable=False)
+    tags: Mapped[list[str]] = mapped_column(ARRAY(String(20)), nullable=False, server_default="{}")
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False)
 
 

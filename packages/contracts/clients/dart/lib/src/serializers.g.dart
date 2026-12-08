@@ -66,6 +66,7 @@ Serializers _$serializers = (Serializers().toBuilder()
       ..add(Leg.serializer)
       ..add(ListCommutes200Response.serializer)
       ..add(ListFares200Response.serializer)
+      ..add(ListPendingRatings200Response.serializer)
       ..add(ListReassignmentOffers200Response.serializer)
       ..add(ListRides200Response.serializer)
       ..add(ListTrips200Response.serializer)
@@ -77,10 +78,17 @@ Serializers _$serializers = (Serializers().toBuilder()
       ..add(MatchingRunResultEngineEnum.serializer)
       ..add(MemberStatus.serializer)
       ..add(Meta.serializer)
+      ..add(PendingRating.serializer)
+      ..add(PendingRatingRaterRoleEnum.serializer)
       ..add(Place.serializer)
       ..add(PushTokenRegistered.serializer)
       ..add(PushTokenRequest.serializer)
       ..add(PushTokenRequestPlatformEnum.serializer)
+      ..add(RateRide201Response.serializer)
+      ..add(Rating.serializer)
+      ..add(RatingInput.serializer)
+      ..add(RatingRaterRoleEnum.serializer)
+      ..add(RatingTag.serializer)
       ..add(ReassignmentOffer.serializer)
       ..add(ReassignmentOfferStatusEnum.serializer)
       ..add(ReassignmentOfferTierEnum.serializer)
@@ -144,6 +152,12 @@ Serializers _$serializers = (Serializers().toBuilder()
           const FullType(BuiltList, const [const FullType(LocationSample)]),
           () => ListBuilder<LocationSample>())
       ..addBuilderFactory(
+          const FullType(BuiltList, const [const FullType(PendingRating)]),
+          () => ListBuilder<PendingRating>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [const FullType(RatingTag)]),
+          () => ListBuilder<RatingTag>())
+      ..addBuilderFactory(
           const FullType(BuiltList, const [const FullType(ReassignmentOffer)]),
           () => ListBuilder<ReassignmentOffer>())
       ..addBuilderFactory(
@@ -152,6 +166,12 @@ Serializers _$serializers = (Serializers().toBuilder()
       ..addBuilderFactory(
           const FullType(BuiltList, const [const FullType(Role)]),
           () => ListBuilder<Role>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [const FullType(String)]),
+          () => ListBuilder<String>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [const FullType(String)]),
+          () => ListBuilder<String>())
       ..addBuilderFactory(
           const FullType(BuiltList, const [const FullType(Trip)]),
           () => ListBuilder<Trip>())

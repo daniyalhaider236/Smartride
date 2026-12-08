@@ -41,6 +41,9 @@ class Pair:
     driver_id: uuid.UUID
     overlap_m: float  # length of the rider's trip that runs along the driver's route
     detour_m: float  # distance of pickup and drop-off from the route
+    # Rider matching priority 0.5..1 (FR14-01, genesis Q3.13): habitually late riders lose contested seats.
+    # 1.0 for new and punctual riders, which leaves fitness and order exactly as before.
+    priority: float = 1.0
 
 
 @dataclass
@@ -61,8 +64,11 @@ class _Problem:
         ri = {r: i for i, r in enumerate(self.rides)}
         vi = {d: j for j, d in enumerate(self.drivers)}
         self.score: dict[tuple[int, int], tuple[float, float]] = {
-            (ri[p.ride_id], vi[p.driver_id]): (p.overlap_m / 1000.0, p.detour_m / 1000.0)
+            (ri[p.ride_id], vi[p.driver_id]): (p.priority * p.overlap_m / 1000.0, p.detour_m / 1000.0)
             for p in pairs if p.driver_id in vi}
+        self.prio = [1.0] * len(self.rides)
+        for p in pairs:
+            self.prio[ri[p.ride_id]] = p.priority
         self.n, self.m = len(self.rides), len(self.drivers)
         self.options = [sorted((j for j in range(self.m) if (i, j) in self.score),
                                key=lambda j, i=i: (self.score[(i, j)][1], j)) for i in range(self.n)]
@@ -100,7 +106,7 @@ class _Problem:
             else:
                 genes[i] = -1
         # Hardest riders first (fewest options), each to the least-detour vehicle with a free seat.
-        for i in sorted(range(self.n), key=lambda i: (len(self.options[i]), i)):
+        for i in sorted(range(self.n), key=lambda i: (len(self.options[i]), -self.prio[i], i)):
             if genes[i] >= 0:
                 continue
             for j in self.options[i]:
